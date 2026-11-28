@@ -61,16 +61,28 @@ collect_measurements() {
   return "$status"
 }
 
+fetch_forecast() {
+  python -m zrakhr fetch --city "$1" --raw-dir "$data_dir/raw/open-meteo/$month" \
+    --db "$data_dir/zrakhr.db"
+}
+
 collect_forecasts() {
-  local city count=0 failed=0
+  local city count=0 failed=0 retry=""
   # Gradovi dolaze iz paketa (zrakhr.cities), da popis postoji samo na jednom mjestu
   while IFS= read -r city; do
     count=$((count + 1))
-    if ! python -m zrakhr fetch --city "$city" --raw-dir "$data_dir/raw/open-meteo/$month" \
-        --db "$data_dir/zrakhr.db"; then
-      failed=$((failed + 1))
+    if ! fetch_forecast "$city"; then
+      retry+="$city"$'\n'
     fi
   done < <(python -c 'from zrakhr.cities import CITIES; print("\n".join(CITIES))')
+  # Open-Meteo zna zastati dulje nego što traju pokušaji jednog dohvata (oko 4 minute; 27.11.2026.
+  # zastoj je trajao oko 5,5 minuta), pa se gradovi koji nisu uspjeli dohvaćaju još jednom, nakon
+  # ostalih gradova. Ponovljeni dohvat u istom satu ne stvara duplikate u bazi.
+  while IFS= read -r city; do
+    if ! fetch_forecast "$city"; then
+      failed=$((failed + 1))
+    fi
+  done < <(printf '%s' "$retry")
   note "open-meteo: prognoze za gradove $count, neuspjelih $failed"
   [[ $count -gt 0 && $failed -eq 0 ]]
 }

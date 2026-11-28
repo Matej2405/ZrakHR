@@ -217,7 +217,8 @@ biti fine-grained, ograničen na ovaj repozitorij i samo s dozvolom _Actions: re
 Poslove i token održava Matej Brodarac na svom računu.
 
 Izvori znaju nekoliko minuta ne odgovarati, pa kolektori neuspjeli upit ponavljaju do četiri
-puta, s čekanjem od 15, 30 i 60 s.
+puta, s čekanjem od 15, 30 i 60 s. Open-Meteo zna zastati i dulje, pa se gradovi čija prognoza
+nije stigla dohvaćaju još jednom, na kraju pokretanja.
 
 Dnevna provjera (`check`) pokreće se iz rasporeda u samom workflowu (06:45 UTC). Učita cijelu
 arhivu u bazu i u log upiše po jedan redak po izvoru za jučerašnji dan (UTC), npr.:
