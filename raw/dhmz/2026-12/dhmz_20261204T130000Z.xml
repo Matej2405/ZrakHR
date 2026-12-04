@@ -110,6 +110,21 @@
 </Podatci>
 </Grad>
 <Grad autom="0">
+<GradIme>Čepić</GradIme>
+<Lat>45.202</Lat>
+<Lon>  14.139 </Lon>
+<Podatci>
+<Temp> 13.0</Temp>
+<Vlaga>49</Vlaga>
+<Tlak>-</Tlak>
+<TlakTend>-</TlakTend>
+<VjetarSmjer>S</VjetarSmjer>
+<VjetarBrzina> 4</VjetarBrzina>
+<Vrijeme>vedro</Vrijeme>
+<VrijemeZnak>1</VrijemeZnak>
+</Podatci>
+</Grad>
+<Grad autom="0">
 <GradIme>Daruvar</GradIme>
 <Lat>45.592</Lat>
 <Lon>17.210 </Lon>
@@ -630,6 +645,21 @@
 <TlakTend>-2.1</TlakTend>
 <VjetarSmjer>SW</VjetarSmjer>
 <VjetarBrzina> 2.5</VjetarBrzina>
+<Vrijeme>vedro</Vrijeme>
+<VrijemeZnak>1</VrijemeZnak>
+</Podatci>
+</Grad>
+<Grad autom="0">
+<GradIme>Poreč</GradIme>
+<Lat>45.222</Lat>
+<Lon> 13.604 </Lon>
+<Podatci>
+<Temp> 12.3</Temp>
+<Vlaga>69</Vlaga>
+<Tlak>-</Tlak>
+<TlakTend>-</TlakTend>
+<VjetarSmjer>W</VjetarSmjer>
+<VjetarBrzina> 2</VjetarBrzina>
 <Vrijeme>vedro</Vrijeme>
 <VrijemeZnak>1</VrijemeZnak>
 </Podatci>
