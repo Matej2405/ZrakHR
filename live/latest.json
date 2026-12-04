@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T20:07:32Z",
+ "generated_at": "2026-12-04T20:44:41Z",
  "trend_metric": "pm10",
  "stations": [
   {
@@ -7,19 +7,19 @@
    "external_id": "155",
    "values": {
     "nitrogen_dioxide": {
-     "value": 51.9,
+     "value": 48.6,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     },
     "pm10": {
-     "value": 76.1,
+     "value": 68.6,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     },
     "pm2_5": {
-     "value": 67.4,
+     "value": 61.0,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     }
    },
    "trend": [
@@ -206,6 +206,10 @@
     [
      "2026-12-04T18:00:00Z",
      76.1
+    ],
+    [
+     "2026-12-04T19:00:00Z",
+     68.6
     ]
    ]
   },
@@ -409,24 +413,24 @@
    "external_id": "157",
    "values": {
     "nitrogen_dioxide": {
-     "value": 38.9,
+     "value": 34.5,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     },
     "ozone": {
-     "value": 3.7,
+     "value": 6.0,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     },
     "pm10": {
-     "value": 57.3,
+     "value": 47.4,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     },
     "pm2_5": {
-     "value": 56.6,
+     "value": 48.1,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     }
    },
    "trend": [
@@ -613,6 +617,10 @@
     [
      "2026-12-04T18:00:00Z",
      57.3
+    ],
+    [
+     "2026-12-04T19:00:00Z",
+     47.4
     ]
    ]
   },
@@ -621,14 +629,14 @@
    "external_id": "159",
    "values": {
     "nitrogen_dioxide": {
-     "value": 2.7,
+     "value": 1.8,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     },
     "ozone": {
-     "value": 91.3,
+     "value": 90.3,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     },
     "pm10": {
      "value": 1.1,
@@ -805,19 +813,19 @@
    "external_id": "160",
    "values": {
     "nitrogen_dioxide": {
-     "value": 26.0,
+     "value": 41.8,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     },
     "ozone": {
-     "value": 28.0,
+     "value": 20.2,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     },
     "pm10": {
-     "value": 33.3,
+     "value": 31.7,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     }
    },
    "trend": [
@@ -1004,6 +1012,10 @@
     [
      "2026-12-04T18:00:00Z",
      33.3
+    ],
+    [
+     "2026-12-04T19:00:00Z",
+     31.7
     ]
    ]
   },
@@ -1012,24 +1024,24 @@
    "external_id": "165",
    "values": {
     "nitrogen_dioxide": {
-     "value": 9.0,
+     "value": 7.6,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     },
     "ozone": {
-     "value": 35.6,
+     "value": 34.6,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     },
     "pm10": {
-     "value": 32.7,
+     "value": 29.5,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     },
     "pm2_5": {
-     "value": 34.4,
+     "value": 31.2,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     }
    },
    "trend": [
@@ -1216,6 +1228,10 @@
     [
      "2026-12-04T18:00:00Z",
      32.7
+    ],
+    [
+     "2026-12-04T19:00:00Z",
+     29.5
     ]
    ]
   },
@@ -1224,14 +1240,14 @@
    "external_id": "275",
    "values": {
     "pm10": {
-     "value": 38.0,
+     "value": 42.5,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T17:00:00Z"
+     "observed_at": "2026-12-04T18:00:00Z"
     },
     "pm2_5": {
-     "value": 37.2,
+     "value": 41.2,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T17:00:00Z"
+     "observed_at": "2026-12-04T18:00:00Z"
     }
    },
    "trend": [
@@ -1406,6 +1422,10 @@
     [
      "2026-12-04T17:00:00Z",
      38.0
+    ],
+    [
+     "2026-12-04T18:00:00Z",
+     42.5
     ]
    ]
   },
@@ -1414,24 +1434,24 @@
    "external_id": "299",
    "values": {
     "nitrogen_dioxide": {
-     "value": 15.8,
+     "value": 25.1,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     },
     "ozone": {
-     "value": 29.6,
+     "value": 21.8,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     },
     "pm10": {
-     "value": 33.7,
+     "value": 29.9,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     },
     "pm2_5": {
-     "value": 31.4,
+     "value": 27.5,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     }
    },
    "trend": [
@@ -1618,6 +1638,10 @@
     [
      "2026-12-04T18:00:00Z",
      33.7
+    ],
+    [
+     "2026-12-04T19:00:00Z",
+     29.9
     ]
    ]
   },
@@ -1626,24 +1650,24 @@
    "external_id": "303",
    "values": {
     "nitrogen_dioxide": {
-     "value": 42.6,
+     "value": 37.6,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     },
     "ozone": {
-     "value": 3.2,
+     "value": 4.1,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     },
     "pm10": {
-     "value": 75.0,
+     "value": 66.0,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     },
     "pm2_5": {
-     "value": 63.0,
+     "value": 55.1,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     }
    },
    "trend": [
@@ -1830,6 +1854,10 @@
     [
      "2026-12-04T18:00:00Z",
      75.0
+    ],
+    [
+     "2026-12-04T19:00:00Z",
+     66.0
     ]
    ]
   },
@@ -1838,24 +1866,24 @@
    "external_id": "304",
    "values": {
     "nitrogen_dioxide": {
-     "value": 50.4,
+     "value": 36.6,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     },
     "ozone": {
-     "value": 39.5,
+     "value": 52.7,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     },
     "pm10": {
-     "value": 52.4,
+     "value": 15.8,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     },
     "pm2_5": {
-     "value": 15.3,
+     "value": 5.7,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     }
    },
    "trend": [
@@ -2042,6 +2070,10 @@
     [
      "2026-12-04T18:00:00Z",
      52.4
+    ],
+    [
+     "2026-12-04T19:00:00Z",
+     15.8
     ]
    ]
   },
@@ -2050,24 +2082,24 @@
    "external_id": "305",
    "values": {
     "nitrogen_dioxide": {
-     "value": 55.5,
+     "value": 19.7,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     },
     "ozone": {
-     "value": 39.5,
+     "value": 65.3,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     },
     "pm10": {
-     "value": 34.3,
+     "value": 17.8,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     },
     "pm2_5": {
-     "value": 9.8,
+     "value": 5.4,
      "unit": "μg/m³",
-     "observed_at": "2026-12-04T18:00:00Z"
+     "observed_at": "2026-12-04T19:00:00Z"
     }
    },
    "trend": [
@@ -2254,6 +2286,10 @@
     [
      "2026-12-04T18:00:00Z",
      34.3
+    ],
+    [
+     "2026-12-04T19:00:00Z",
+     17.8
     ]
    ]
   },
