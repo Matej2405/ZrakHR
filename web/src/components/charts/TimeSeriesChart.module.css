@@ -1,0 +1,142 @@
+.figure {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-6);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.caption {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.caption strong {
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+
+.description,
+.unit {
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+.chartViewport {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  min-width: 44rem;
+  height: auto;
+}
+
+.grid {
+  stroke: var(--color-line);
+  stroke-width: 1;
+}
+
+.axisLabel {
+  fill: var(--color-ink-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.seriesOne {
+  color: var(--color-dhmz);
+}
+
+.seriesTwo {
+  color: light-dark(#c45300, #e69f00);
+}
+
+.seriesThree {
+  color: light-dark(#087f5b, #5ed8ab);
+}
+
+.line {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.seriesTwo .line {
+  stroke-dasharray: 9 5;
+}
+
+.seriesThree .line {
+  stroke-dasharray: 2 6;
+}
+
+.point {
+  fill: var(--color-surface);
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.legendLine {
+  display: inline-block;
+  width: 1.5rem;
+  border-top: 3px solid currentColor;
+}
+
+.legendLine.seriesTwo {
+  border-top-style: dashed;
+}
+
+.legendLine.seriesThree {
+  border-top-style: dotted;
+}
+
+.empty {
+  padding-block: var(--space-8);
+  color: var(--color-ink-muted);
+}
+
+.screenReaderOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 40rem) {
+  .figure {
+    padding: var(--space-4);
+  }
+}
