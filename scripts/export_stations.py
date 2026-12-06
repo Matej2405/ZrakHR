@@ -24,6 +24,7 @@ from typing import Any, TypedDict
 import requests
 
 from zrakhr.cities import CITIES
+from zrakhr.collectors.azo import STATIONS as COLLECTED_AZO_STATIONS
 
 DHMZ_URL = "https://vrijeme.hr/hrvatska_n.xml"
 AZO_URL = "https://iszz.azo.hr/iskzl/rs/postaja/koordinate"
@@ -36,6 +37,10 @@ LON_RANGE = (13.4, 19.5)
 
 logger = logging.getLogger(__name__)
 
+# Samo postaje za koje kolektor zaista sprema mjerenja imaju pridružen grad projekta.
+# Povezivanje po šifri je stabilnije od naziva postaje u portalu.
+COLLECTED_AZO_CITIES = {str(station.id): station.city for station in COLLECTED_AZO_STATIONS}
+
 
 class _StationFields(TypedDict):
     source: str
@@ -46,10 +51,11 @@ class _StationFields(TypedDict):
 
 
 class Station(_StationFields, total=False):
-    """Postaja u izvozu; automatic postoji samo za DHMZ, a network samo za AZO."""
+    """Postaja u izvozu; automatic je DHMZ-ov, a network i city AZO-ovi podaci."""
 
     automatic: bool
     network: str
+    city: str
 
 
 def parse_number(text: str | None) -> float | None:
@@ -99,14 +105,18 @@ def parse_azo(response: dict[str, Any]) -> list[Station]:
         lon = parse_number(row[column["degreesYDecimal"]])
         if not name or lat is None or lon is None:
             continue
-        stations.append(Station(
+        item = Station(
             source="azo",
             external_id=str(station_id),
             name=name,
             lat=lat,
             lon=lon,
             network=(row[column["mreza"]] or "").strip(),
-        ))
+        )
+        city = COLLECTED_AZO_CITIES.get(str(station_id))
+        if city is not None:
+            item["city"] = city
+        stations.append(item)
     return stations
 
 

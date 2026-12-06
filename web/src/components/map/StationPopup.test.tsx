@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router'
 import { describe, expect, it } from 'vitest'
 
 import { liveIndex, type LiveStation } from '../../api/live'
@@ -12,7 +13,11 @@ const LIVE = liveIndex(LIVE_SNAPSHOT)
 function renderPopupFor(stations: Station[], live?: ReadonlyMap<string, LiveStation>) {
   const [location] = groupByLocation(stations)
   if (!location) throw new Error('Primjer mora imati barem jednu postaju')
-  render(<StationPopup location={location} live={live} />)
+  render(
+    <MemoryRouter basename="/ZrakHR" initialEntries={['/ZrakHR/karta']}>
+      <StationPopup location={location} live={live} />
+    </MemoryRouter>,
+  )
 }
 
 describe('StationPopup', () => {
@@ -64,5 +69,14 @@ describe('StationPopup', () => {
 
     expect(screen.getByText('ZAGREB-1')).toBeInTheDocument()
     expect(screen.queryByText(/^Mjereno/)).not.toBeInTheDocument()
+  })
+
+  it('poveznica na detalj postaje kodira identifikator i poštuje baznu putanju', () => {
+    renderPopupFor([{ ...MAKSIMIR, external_id: 'Slavonski Brod', name: 'Slavonski Brod' }])
+
+    expect(screen.getByRole('link', { name: 'Detalji postaje Slavonski Brod' })).toHaveAttribute(
+      'href',
+      '/ZrakHR/postaja/dhmz/Slavonski%20Brod',
+    )
   })
 })

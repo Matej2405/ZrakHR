@@ -22,9 +22,26 @@ describe('parseLiveSnapshot', () => {
 
   it('odbija točku trenda bez vremena i vrijednosti', () => {
     const [first] = LIVE_SNAPSHOT.stations
-    const data = { ...LIVE_SNAPSHOT, stations: [{ ...first, trend: [['2026-11-24T07:00:00Z']] }] }
+    const data = {
+      ...LIVE_SNAPSHOT,
+      stations: [{ ...first, trends: { pm2_5: [['2026-11-24T07:00:00Z']] } }],
+    }
 
-    expect(() => parseLiveSnapshot(data)).toThrow('stations[0].trend[0]')
+    expect(() => parseLiveSnapshot(data)).toThrow('stations[0].trends.pm2_5[0]')
+  })
+
+  it('prihvaća snimku prije polja trends, s PM10 u polju trend', () => {
+    const legacy = {
+      generated_at: '2026-11-24T08:05:00Z',
+      trend_metric: 'pm10',
+      stations: [
+        { source: 'azo', external_id: '299', values: {}, trend: [['2026-11-24T07:00:00Z', 62.4]] },
+      ],
+    }
+
+    expect(parseLiveSnapshot(legacy).stations[0]?.trends).toEqual({
+      pm10: [['2026-11-24T07:00:00Z', 62.4]],
+    })
   })
 })
 

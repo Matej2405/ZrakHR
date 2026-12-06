@@ -350,7 +350,8 @@
       "name": "OSIJEK-1",
       "lat": 45.558792,
       "lon": 18.698769,
-      "network": "Državna mreža za trajno praćenje kvalitete zraka"
+      "network": "Državna mreža za trajno praćenje kvalitete zraka",
+      "city": "Osijek"
     },
     {
       "source": "azo",
@@ -358,7 +359,8 @@
       "name": "OSIJEK-2",
       "lat": 45.557722,
       "lon": 18.730861,
-      "network": "Državna mreža za trajno praćenje kvalitete zraka"
+      "network": "Državna mreža za trajno praćenje kvalitete zraka",
+      "city": "Osijek"
     },
     {
       "source": "azo",
@@ -502,7 +504,8 @@
       "name": "RIJEKA-2",
       "lat": 45.320794,
       "lon": 14.483511,
-      "network": "Državna mreža za trajno praćenje kvalitete zraka"
+      "network": "Državna mreža za trajno praćenje kvalitete zraka",
+      "city": "Rijeka"
     },
     {
       "source": "azo",
@@ -542,7 +545,8 @@
       "name": "SLAVONSKI BROD-1",
       "lat": 45.159472,
       "lon": 17.9951,
-      "network": "Državna mreža za trajno praćenje kvalitete zraka"
+      "network": "Državna mreža za trajno praćenje kvalitete zraka",
+      "city": "Slavonski Brod"
     },
     {
       "source": "azo",
@@ -550,7 +554,8 @@
       "name": "SLAVONSKI BROD-2",
       "lat": 45.149114,
       "lon": 18.02345,
-      "network": "Državna mreža za trajno praćenje kvalitete zraka"
+      "network": "Državna mreža za trajno praćenje kvalitete zraka",
+      "city": "Slavonski Brod"
     },
     {
       "source": "azo",
@@ -558,7 +563,8 @@
       "name": "SPLIT-2",
       "lat": 43.518333,
       "lon": 16.442222,
-      "network": "Državna mreža za trajno praćenje kvalitete zraka"
+      "network": "Državna mreža za trajno praćenje kvalitete zraka",
+      "city": "Split"
     },
     {
       "source": "azo",
@@ -566,7 +572,8 @@
       "name": "SPLIT-3",
       "lat": 43.504167,
       "lon": 16.453333,
-      "network": "Državna mreža za trajno praćenje kvalitete zraka"
+      "network": "Državna mreža za trajno praćenje kvalitete zraka",
+      "city": "Split"
     },
     {
       "source": "azo",
@@ -790,7 +797,8 @@
       "name": "ZAGREB-1",
       "lat": 45.800492,
       "lon": 15.974278,
-      "network": "Državna mreža za trajno praćenje kvalitete zraka"
+      "network": "Državna mreža za trajno praćenje kvalitete zraka",
+      "city": "Zagreb"
     },
     {
       "source": "azo",
@@ -798,7 +806,8 @@
       "name": "ZAGREB-2",
       "lat": 45.823717,
       "lon": 16.035825,
-      "network": "Državna mreža za trajno praćenje kvalitete zraka"
+      "network": "Državna mreža za trajno praćenje kvalitete zraka",
+      "city": "Zagreb"
     },
     {
       "source": "azo",
@@ -806,7 +815,8 @@
       "name": "ZAGREB-3",
       "lat": 45.764947,
       "lon": 16.006469,
-      "network": "Državna mreža za trajno praćenje kvalitete zraka"
+      "network": "Državna mreža za trajno praćenje kvalitete zraka",
+      "city": "Zagreb"
     },
     {
       "source": "azo",
@@ -814,7 +824,8 @@
       "name": "ZAGREB-4",
       "lat": 45.774444,
       "lon": 15.931111,
-      "network": "Državna mreža za trajno praćenje kvalitete zraka"
+      "network": "Državna mreža za trajno praćenje kvalitete zraka",
+      "city": "Zagreb"
     },
     {
       "source": "azo",

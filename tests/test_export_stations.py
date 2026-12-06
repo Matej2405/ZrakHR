@@ -41,7 +41,7 @@ AZO_RESPONSE = {
         {"name": "mreza"},
         {"name": "degreesXDecimal"},
     ],
-    "ids": ["160", "273", "999"],
+    "ids": ["155", "273", "999"],
     "data": [
         ["15,977778", "ZAGREB-1", "Državna mreža za trajno praćenje kvalitete zraka", "45,800556"],
         ["14,442222", " RIJEKA-2 ", "Državna mreža za trajno praćenje kvalitete zraka", "45,327778"],
@@ -95,11 +95,12 @@ def test_azo_reads_columns_by_name_and_skips_missing_coordinates() -> None:
     assert parse_azo(AZO_RESPONSE) == [
         {
             "source": "azo",
-            "external_id": "160",
+            "external_id": "155",
             "name": "ZAGREB-1",
             "lat": 45.800556,
             "lon": 15.977778,
             "network": "Državna mreža za trajno praćenje kvalitete zraka",
+            "city": "Zagreb",
         },
         {
             "source": "azo",
@@ -142,6 +143,7 @@ def test_export_sorts_stations_and_lists_project_cities() -> None:
         "Slavonski Brod",
     ]
     assert export["cities"][0] == {"name": "Zagreb", "lat": 45.815, "lon": 15.9819}
+    assert [s.get("city") for s in export["stations"]] == [None, "Zagreb", None, None]
 
 
 def test_export_drops_stations_outside_croatia(caplog: pytest.LogCaptureFixture) -> None:
