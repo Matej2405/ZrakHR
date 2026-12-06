@@ -24,6 +24,8 @@ export interface AzoStation extends StationFields {
   source: 'azo'
   /** Mjerna mreža kojoj postaja pripada, npr. državna ili lokalna mreža grada */
   network: string
+  /** Grad projekta samo za postaje čija mjerenja AZO kolektor prikuplja */
+  city?: string
 }
 
 export type Station = DhmzStation | AzoStation
@@ -77,7 +79,12 @@ function parseStation(value: unknown, path: string): Station {
       return { source: 'dhmz', ...fields, automatic }
     }
     case 'azo':
-      return { source: 'azo', ...fields, network: text(SUBJECT, value, 'network', path) }
+      return {
+        source: 'azo',
+        ...fields,
+        network: text(SUBJECT, value, 'network', path),
+        ...(value.city === undefined ? {} : { city: text(SUBJECT, value, 'city', path) }),
+      }
     default:
       return invalid(SUBJECT, `${path}.source`, '"dhmz" ili "azo"')
   }
