@@ -1,0 +1,82 @@
+.back {
+  width: fit-content;
+  color: var(--color-dhmz);
+  font-weight: 650;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(17rem, 22rem) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.singleColumn {
+  width: min(100%, 40rem);
+}
+
+.content {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.card {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.card h2 {
+  font-size: var(--text-md);
+}
+
+.metadata,
+.values {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.metadata > div,
+.value {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.metadata dt,
+.value dt,
+.value time,
+.timestamp {
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+.metadata dd,
+.value dd {
+  margin: 0;
+}
+
+.value dd {
+  display: grid;
+  gap: var(--space-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart {
+  min-width: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.timestamp {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 48rem) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
