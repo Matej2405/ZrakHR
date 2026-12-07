@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Hrvatska>
+<DatumTermin>
+<Datum>07.12.2026</Datum>
+<Termin>02</Termin>
+</DatumTermin>
+<Grad autom="0">
+<GradIme>Dubrovnik-aerodrom</GradIme>
+<Lat>42.563</Lat>
+<Lon>18.270 </Lon>
+<Podatci>
+<Temp>  2.8</Temp>
+<Vlaga>32</Vlaga>
+<Tlak>1031.6</Tlak>
+<TlakTend>+0.4</TlakTend>
+<VjetarSmjer>NE</VjetarSmjer>
+<VjetarBrzina>10</VjetarBrzina>
+<Vrijeme>vedro, vjetrovito</Vrijeme>
+<VrijemeZnak>1n</VrijemeZnak>
+</Podatci>
+</Grad>
+<Grad autom="0">
+<GradIme>Pula-aerodrom</GradIme>
+<Lat>44.896</Lat>
+<Lon>13.932 </Lon>
+<Podatci>
+<Temp>  3.7</Temp>
+<Vlaga>58</Vlaga>
+<Tlak>1034.8</Tlak>
+<TlakTend>+0.5</TlakTend>
+<VjetarSmjer>NE</VjetarSmjer>
+<VjetarBrzina> 4</VjetarBrzina>
+<Vrijeme>vedro</Vrijeme>
+<VrijemeZnak>1n</VrijemeZnak>
+</Podatci>
+</Grad>
+<Grad autom="0">
+<GradIme>Rijeka-aerodrom</GradIme>
+<Lat>45.224</Lat>
+<Lon>14.582 </Lon>
+<Podatci>
+<Temp>  1.6</Temp>
+<Vlaga>58</Vlaga>
+<Tlak>1036.2</Tlak>
+<TlakTend>0.0</TlakTend>
+<VjetarSmjer>N</VjetarSmjer>
+<VjetarBrzina> 7</VjetarBrzina>
+<Vrijeme>umjereno oblačno</Vrijeme>
+<VrijemeZnak>3n</VrijemeZnak>
+</Podatci>
+</Grad>
+<Grad autom="0">
+<GradIme>Split-aerodrom</GradIme>
+<Lat>43.539</Lat>
+<Lon>16.301 </Lon>
+<Podatci>
+<Temp>  3.5</Temp>
+<Vlaga>30</Vlaga>
+<Tlak>1032.8</Tlak>
+<TlakTend>0.0</TlakTend>
+<VjetarSmjer>N</VjetarSmjer>
+<VjetarBrzina> 3</VjetarBrzina>
+<Vrijeme>vedro</Vrijeme>
+<VrijemeZnak>1n</VrijemeZnak>
+</Podatci>
+</Grad>
+<Grad autom="0">
+<GradIme>Zadar-aerodrom</GradIme>
+<Lat>44.097</Lat>
+<Lon>15.363 </Lon>
+<Podatci>
+<Temp>  1.6</Temp>
+<Vlaga>43</Vlaga>
+<Tlak>1033.8</Tlak>
+<TlakTend>+0.4</TlakTend>
+<VjetarSmjer>E</VjetarSmjer>
+<VjetarBrzina> 3</VjetarBrzina>
+<Vrijeme>vedro</Vrijeme>
+<VrijemeZnak>1n</VrijemeZnak>
+</Podatci>
+</Grad>
+<Grad autom="0">
+<GradIme>Zagreb-aerodrom</GradIme>
+<Lat>45.729</Lat>
+<Lon>16.054 </Lon>
+<Podatci>
+<Temp> -5.8</Temp>
+<Vlaga>96</Vlaga>
+<Tlak>1041.8</Tlak>
+<TlakTend>-0.2</TlakTend>
+<VjetarSmjer>SW</VjetarSmjer>
+<VjetarBrzina> 1</VjetarBrzina>
+<Vrijeme>umjereno oblačno</Vrijeme>
+<VrijemeZnak>3n</VrijemeZnak>
+</Podatci>
+</Grad>
+</Hrvatska>
