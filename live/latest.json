@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T14:07:45Z",
+ "generated_at": "2026-12-07T15:01:42Z",
  "trend_metric": "pm10",
  "stations": [
   {
@@ -23,10 +23,6 @@
     }
    },
    "trend": [
-    [
-     "2026-12-05T15:00:00Z",
-     58.2
-    ],
     [
      "2026-12-05T16:00:00Z",
      47.4
@@ -154,10 +150,6 @@
     }
    },
    "trend": [
-    [
-     "2026-12-05T15:00:00Z",
-     49.2
-    ],
     [
      "2026-12-05T16:00:00Z",
      31.6
@@ -358,10 +350,6 @@
     }
    },
    "trend": [
-    [
-     "2026-12-05T15:00:00Z",
-     42.9
-    ],
     [
      "2026-12-05T16:00:00Z",
      50.2
@@ -571,10 +559,6 @@
    },
    "trend": [
     [
-     "2026-12-05T15:00:00Z",
-     0.1
-    ],
-    [
      "2026-12-05T16:00:00Z",
      0.6
     ],
@@ -777,10 +761,6 @@
     }
    },
    "trend": [
-    [
-     "2026-12-05T15:00:00Z",
-     22.6
-    ],
     [
      "2026-12-05T16:00:00Z",
      20.1
@@ -990,10 +970,6 @@
    },
    "trend": [
     [
-     "2026-12-05T15:00:00Z",
-     9.2
-    ],
-    [
      "2026-12-05T16:00:00Z",
      16.0
     ],
@@ -1192,10 +1168,6 @@
    },
    "trend": [
     [
-     "2026-12-05T15:00:00Z",
-     19.2
-    ],
-    [
      "2026-12-05T16:00:00Z",
      26.3
     ],
@@ -1383,10 +1355,6 @@
     }
    },
    "trend": [
-    [
-     "2026-12-05T15:00:00Z",
-     17.8
-    ],
     [
      "2026-12-05T16:00:00Z",
      14.4
@@ -1596,10 +1564,6 @@
    },
    "trend": [
     [
-     "2026-12-05T15:00:00Z",
-     52.7
-    ],
-    [
      "2026-12-05T16:00:00Z",
      58.6
     ],
@@ -1808,10 +1772,6 @@
    },
    "trend": [
     [
-     "2026-12-05T15:00:00Z",
-     5.1
-    ],
-    [
      "2026-12-05T16:00:00Z",
      10.6
     ],
@@ -2019,10 +1979,6 @@
     }
    },
    "trend": [
-    [
-     "2026-12-05T15:00:00Z",
-     14.2
-    ],
     [
      "2026-12-05T16:00:00Z",
      26.1
@@ -2298,34 +2254,34 @@
    "external_id": "Bjelovar",
    "values": {
     "pressure_msl": {
-     "value": 1039.5,
+     "value": 1039.0,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -1.0,
+     "value": -0.9,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 72.0,
+     "value": 76.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 1.8,
+     "value": 0.7,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 225.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 1.3,
+     "value": 2.0,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -2335,29 +2291,29 @@
    "external_id": "Bosiljevo",
    "values": {
     "pressure_msl": {
-     "value": 1039.3,
+     "value": 1039.4,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -1.4,
+     "value": -1.0,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 2.3,
+     "value": 2.0,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 225.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 1.0,
+     "value": 0.6,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -2411,34 +2367,34 @@
    "external_id": "Crikvenica",
    "values": {
     "pressure_msl": {
-     "value": 1034.7,
+     "value": 1034.8,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.9,
+     "value": -0.7,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 34.0,
+     "value": 46.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 10.6,
+     "value": 10.5,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 225.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 0.9,
+     "value": 2.0,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -2448,34 +2404,34 @@
    "external_id": "Crni Lug - NP Risnjak",
    "values": {
     "pressure_msl": {
-     "value": 1037.4,
+     "value": 1037.7,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.8,
+     "value": -0.3,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 72.0,
+     "value": 77.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 2.4,
+     "value": 1.7,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
-     "value": 180.0,
+     "value": 135.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 0.8,
+     "value": 1.1,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -2485,34 +2441,34 @@
    "external_id": "Daruvar",
    "values": {
     "pressure_msl": {
-     "value": 1040.4,
+     "value": 1040.8,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.6,
+     "value": -0.1,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 96.0,
+     "value": 73.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": -1.0,
+     "value": 0.6,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
-     "value": 135.0,
+     "value": 180.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 1.8,
+     "value": 0.9,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -2544,34 +2500,34 @@
    "external_id": "Dubrovnik",
    "values": {
     "pressure_msl": {
-     "value": 1031.1,
+     "value": 1032.1,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.6,
+     "value": -0.5,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 17.0,
+     "value": 31.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 11.5,
+     "value": 10.8,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
-     "value": 225.0,
+     "value": 315.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
      "value": 2.2,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -2583,32 +2539,32 @@
     "pressure_msl": {
      "value": 1031.9,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.6,
+     "value": -0.4,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 44.0,
+     "value": 43.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 8.2,
+     "value": 8.3,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
-     "value": 270.0,
+     "value": 225.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
      "value": 1.0,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -2618,34 +2574,34 @@
    "external_id": "Gospić",
    "values": {
     "pressure_msl": {
-     "value": 1036.1,
+     "value": 1036.9,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -1.4,
+     "value": -0.1,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 53.0,
+     "value": 58.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 1.6,
+     "value": 2.5,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 270.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 1.2,
+     "value": 0.8,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -2682,29 +2638,29 @@
    "external_id": "Hrvatska Kostajnica",
    "values": {
     "pressure_msl": {
-     "value": 1039.9,
+     "value": 1039.7,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -1.2,
+     "value": -1.0,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 0.5,
+     "value": 1.4,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
-     "value": 45.0,
+     "value": 135.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 1.4,
+     "value": 0.9,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -2714,34 +2670,34 @@
    "external_id": "Hvar",
    "values": {
     "pressure_msl": {
-     "value": 1032.8,
+     "value": 1032.6,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.7,
+     "value": -0.6,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 39.0,
+     "value": 37.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 11.1,
+     "value": 10.0,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 225.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 1.5,
+     "value": 1.2,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -2805,34 +2761,34 @@
    "external_id": "Karlovac",
    "values": {
     "pressure_msl": {
-     "value": 1039.1,
+     "value": 1039.6,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -1.4,
+     "value": -1.1,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 62.0,
+     "value": 72.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 2.2,
+     "value": 1.8,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
-     "value": 180.0,
+     "value": 90.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 1.3,
+     "value": 0.9,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -2842,34 +2798,34 @@
    "external_id": "Knin",
    "values": {
     "pressure_msl": {
-     "value": 1032.0,
+     "value": 1032.2,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.5,
+     "value": -0.6,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 24.0,
+     "value": 14.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 9.3,
+     "value": 9.1,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 315.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 6.0,
+     "value": 4.8,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -2918,27 +2874,27 @@
     "pressure_msl": {
      "value": 1039.0,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -1.3,
+     "value": -0.7,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 2.2,
+     "value": 1.8,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 225.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 3.9,
+     "value": 3.6,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -2948,34 +2904,34 @@
    "external_id": "Krapina",
    "values": {
     "pressure_msl": {
-     "value": 1039.2,
+     "value": 1039.1,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -1.5,
+     "value": -1.0,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 69.0,
+     "value": 68.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 2.5,
+     "value": 2.1,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
-     "value": 225.0,
+     "value": 135.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 0.7,
+     "value": 0.9,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -2985,34 +2941,34 @@
    "external_id": "Križevci",
    "values": {
     "pressure_msl": {
-     "value": 1039.6,
+     "value": 1038.9,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -1.2,
+     "value": -0.8,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 62.0,
+     "value": 65.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 2.2,
+     "value": 1.9,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 225.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 2.3,
+     "value": 2.2,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -3022,34 +2978,34 @@
    "external_id": "Kutjevo",
    "values": {
     "pressure_msl": {
-     "value": 1041.4,
+     "value": 1040.5,
      "unit": "hPa",
-     "observed_at": "2026-12-07T11:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.3,
+     "value": -0.8,
      "unit": "hPa",
-     "observed_at": "2026-12-07T11:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 68.0,
+     "value": 74.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 1.1,
+     "value": 1.0,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 225.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 2.3,
+     "value": 2.2,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -3064,19 +3020,19 @@
      "observed_at": "2026-12-07T13:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.6,
+     "value": -0.5,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 40.0,
+     "value": 39.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 7.5,
+     "value": 7.6,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 90.0,
@@ -3147,32 +3103,32 @@
     "pressure_msl": {
      "value": 1038.5,
      "unit": "hPa",
-     "observed_at": "2026-12-07T12:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -1.5,
+     "value": -0.7,
      "unit": "hPa",
-     "observed_at": "2026-12-07T12:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 77.0,
+     "value": 72.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 2.2,
+     "value": -0.4,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
-     "value": 45.0,
+     "value": 225.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 0.6,
+     "value": 1.7,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -3182,34 +3138,34 @@
    "external_id": "Makarska",
    "values": {
     "pressure_msl": {
-     "value": 1032.2,
+     "value": 1032.8,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.8,
+     "value": -0.2,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 50.0,
+     "value": 48.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 8.0,
+     "value": 8.6,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
-     "value": 135.0,
+     "value": 225.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 1.0,
+     "value": 0.8,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -3221,32 +3177,32 @@
     "pressure_msl": {
      "value": 1033.4,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.6,
+     "value": -0.9,
      "unit": "hPa",
-     "observed_at": "2026-12-07T12:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 45.0,
+     "value": 42.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 9.7,
+     "value": 9.3,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
-     "value": 0.0,
+     "value": 45.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
      "value": 1.9,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -3256,34 +3212,34 @@
    "external_id": "Mali Lošinj - Ćunski",
    "values": {
     "pressure_msl": {
-     "value": 1033.5,
+     "value": 1033.4,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -1.2,
+     "value": -1.0,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 41.0,
+     "value": 39.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 11.1,
+     "value": 10.1,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
-     "value": 45.0,
+     "value": 0.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 2.4,
+     "value": 4.2,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -3295,32 +3251,32 @@
     "pressure_msl": {
      "value": 1034.5,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.8,
+     "value": -0.4,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 27.0,
+     "value": 32.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 12.7,
+     "value": 11.9,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
-     "value": 45.0,
+     "value": 90.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 1.5,
+     "value": 1.3,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -3332,32 +3288,32 @@
     "pressure_msl": {
      "value": 1033.6,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.8,
+     "value": -0.4,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 49.0,
+     "value": 46.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 11.4,
+     "value": 11.6,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
-     "value": 315.0,
+     "value": 0.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 1.9,
+     "value": 1.6,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -3436,19 +3392,19 @@
      "observed_at": "2026-12-07T13:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.9,
+     "value": 0.0,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 62.0,
+     "value": 69.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 1.6,
+     "value": 0.5,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 135.0,
@@ -3458,7 +3414,7 @@
     "wind_speed_10m": {
      "value": 0.7,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -3468,34 +3424,34 @@
    "external_id": "Opatija",
    "values": {
     "pressure_msl": {
-     "value": 1031.9,
+     "value": 1032.0,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.9,
+     "value": -0.6,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 62.0,
+     "value": 53.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 8.2,
+     "value": 9.6,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 225.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 0.9,
+     "value": 1.8,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -3542,14 +3498,14 @@
    "external_id": "Otočac",
    "values": {
     "relative_humidity_2m": {
-     "value": 53.0,
+     "value": 56.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 3.8,
+     "value": 4.2,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -3591,34 +3547,34 @@
    "external_id": "Parg-Čabar",
    "values": {
     "pressure_tendency": {
-     "value": -0.8,
+     "value": -0.3,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 92.0,
+     "value": 87.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "surface_pressure": {
-     "value": 932.4,
+     "value": 932.1,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 0.9,
+     "value": 1.6,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
-     "value": 225.0,
+     "value": 180.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 1.1,
+     "value": 1.7,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -3630,32 +3586,32 @@
     "pressure_msl": {
      "value": 1034.0,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": 0.4,
+     "value": -0.6,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 39.0,
+     "value": 40.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
      "value": 10.1,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 90.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 0.6,
+     "value": 1.2,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -3667,27 +3623,27 @@
     "pressure_msl": {
      "value": 1039.4,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -1.1,
+     "value": -0.9,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 1.4,
+     "value": 0.1,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 180.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 0.5,
+     "value": 0.9,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -3697,34 +3653,34 @@
    "external_id": "Ploče",
    "values": {
     "pressure_msl": {
-     "value": 1032.3,
+     "value": 1032.5,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -1.3,
+     "value": -0.9,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 34.0,
+     "value": 31.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 8.8,
+     "value": 8.6,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
-     "value": 225.0,
+     "value": 0.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 3.7,
+     "value": 0.4,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -3734,34 +3690,34 @@
    "external_id": "Porer - svjetionik",
    "values": {
     "pressure_msl": {
-     "value": 1033.6,
+     "value": 1033.3,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
      "value": -0.7,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 49.0,
+     "value": 52.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 11.8,
+     "value": 11.9,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
-     "value": 315.0,
+     "value": 135.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 2.2,
+     "value": 2.1,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -3800,32 +3756,32 @@
     "pressure_msl": {
      "value": 1037.9,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -1.3,
+     "value": -0.9,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 61.0,
+     "value": 66.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 2.2,
+     "value": 1.7,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
-     "value": 180.0,
+     "value": 225.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 1.4,
+     "value": 2.7,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -3835,34 +3791,34 @@
    "external_id": "Prevlaka",
    "values": {
     "pressure_msl": {
-     "value": 1032.3,
+     "value": 1032.4,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.5,
+     "value": -0.3,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 51.0,
+     "value": 54.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 9.7,
+     "value": 9.5,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 270.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 3.8,
+     "value": 4.3,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -3896,32 +3852,32 @@
     "pressure_msl": {
      "value": 1034.0,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.9,
+     "value": -0.4,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
      "value": 40.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 11.8,
+     "value": 11.1,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 45.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 5.0,
+     "value": 4.0,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -3931,34 +3887,34 @@
    "external_id": "RC Bilogora",
    "values": {
     "pressure_msl": {
-     "value": 1039.1,
+     "value": 1038.9,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.8,
+     "value": -1.0,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 87.0,
+     "value": 89.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": -0.3,
+     "value": -0.6,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 225.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 3.9,
+     "value": 4.6,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -3968,34 +3924,34 @@
    "external_id": "RC Gorice (kod Nove Gradiške)",
    "values": {
     "pressure_msl": {
-     "value": 1038.6,
+     "value": 1038.5,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -1.1,
+     "value": -1.0,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 70.0,
+     "value": 64.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 1.5,
+     "value": 1.8,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
-     "value": 225.0,
+     "value": 270.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 1.9,
+     "value": 1.7,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -4007,32 +3963,32 @@
     "pressure_msl": {
      "value": 1039.3,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -1.1,
+     "value": -0.7,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 64.0,
+     "value": 63.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 0.9,
+     "value": 1.6,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 270.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 2.5,
+     "value": 1.2,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -4044,32 +4000,32 @@
     "pressure_msl": {
      "value": 1038.8,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.8,
+     "value": -0.4,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 62.0,
+     "value": 57.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 2.6,
+     "value": 2.4,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 225.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 1.8,
+     "value": 2.0,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -4079,34 +4035,34 @@
    "external_id": "RC Puntijarka",
    "values": {
     "pressure_tendency": {
-     "value": -0.3,
+     "value": -0.4,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
      "value": 88.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "surface_pressure": {
-     "value": 917.2,
+     "value": 917.1,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": -0.3,
+     "value": -1.5,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 45.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 4.1,
+     "value": 4.8,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -4116,34 +4072,34 @@
    "external_id": "Rab",
    "values": {
     "pressure_msl": {
-     "value": 1032.7,
+     "value": 1033.6,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.8,
+     "value": -0.6,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 39.0,
+     "value": 36.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 12.1,
+     "value": 12.2,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
-     "value": 135.0,
+     "value": 225.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 1.7,
+     "value": 1.3,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -4180,34 +4136,34 @@
    "external_id": "Rašćane",
    "values": {
     "pressure_msl": {
-     "value": 1031.6,
+     "value": 1031.8,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.8,
+     "value": 0.0,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 24.0,
+     "value": 26.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
      "value": 6.7,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
-     "value": 135.0,
+     "value": 180.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 2.6,
+     "value": 1.4,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -4219,32 +4175,32 @@
     "pressure_msl": {
      "value": 1034.5,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.8,
+     "value": -0.5,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 48.0,
+     "value": 42.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 10.9,
+     "value": 11.2,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
-     "value": 180.0,
+     "value": 225.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 1.5,
+     "value": 1.3,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -4254,34 +4210,34 @@
    "external_id": "Rijeka-aerodrom",
    "values": {
     "pressure_msl": {
-     "value": 1034.5,
+     "value": 1034.7,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.8,
+     "value": -0.6,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 41.0,
+     "value": 43.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 10.3,
+     "value": 9.5,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 0.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 6.0,
+     "value": 5.0,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -4318,34 +4274,34 @@
    "external_id": "Senj",
    "values": {
     "pressure_msl": {
-     "value": 1035.0,
+     "value": 1034.7,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -1.0,
+     "value": -1.3,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 43.0,
+     "value": 33.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 6.8,
+     "value": 8.4,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
-     "value": 0.0,
+     "value": 315.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 4.0,
+     "value": 3.5,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -4382,34 +4338,34 @@
    "external_id": "Sisak",
    "values": {
     "pressure_msl": {
-     "value": 1040.2,
+     "value": 1039.8,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -1.4,
+     "value": -1.1,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 83.0,
+     "value": 82.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": -0.5,
+     "value": -0.7,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 225.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 1.6,
+     "value": 1.0,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -4431,34 +4387,34 @@
    "external_id": "Slavonski Brod",
    "values": {
     "pressure_msl": {
-     "value": 1038.5,
+     "value": 1038.4,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -1.1,
+     "value": -0.9,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 65.0,
+     "value": 63.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 2.3,
+     "value": 1.8,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 225.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 2.5,
+     "value": 2.2,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -4470,32 +4426,32 @@
     "pressure_msl": {
      "value": 1032.3,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.9,
+     "value": -0.4,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 36.0,
+     "value": 38.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 8.1,
+     "value": 7.9,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 225.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
      "value": 2.0,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -4532,34 +4488,34 @@
    "external_id": "Split-aerodrom",
    "values": {
     "pressure_msl": {
-     "value": 1032.8,
+     "value": 1032.7,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.9,
+     "value": -0.6,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 32.0,
+     "value": 36.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 9.6,
+     "value": 9.4,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
-     "value": 180.0,
+     "value": 225.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 1.0,
+     "value": 3.0,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -4569,34 +4525,34 @@
    "external_id": "Sv. Ivan na pučini - svjetionik",
    "values": {
     "pressure_msl": {
-     "value": 1034.4,
+     "value": 1034.5,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.9,
+     "value": -0.5,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 53.0,
+     "value": 55.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
      "value": 11.9,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 270.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 3.8,
+     "value": 3.3,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -4633,34 +4589,34 @@
    "external_id": "Varaždin",
    "values": {
     "pressure_msl": {
-     "value": 1038.0,
+     "value": 1038.2,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -1.7,
+     "value": -1.0,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 64.0,
+     "value": 65.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 3.7,
+     "value": 3.1,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 180.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 1.9,
+     "value": 1.7,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -4672,32 +4628,32 @@
     "pressure_msl": {
      "value": 1039.8,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
      "value": -0.9,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 90.0,
+     "value": 94.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 0.1,
+     "value": -0.3,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 225.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 3.3,
+     "value": 2.7,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -4707,34 +4663,34 @@
    "external_id": "Vukovar-Grabovo",
    "values": {
     "pressure_msl": {
-     "value": 1037.8,
+     "value": 1037.7,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -1.1,
+     "value": -0.7,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 60.0,
+     "value": 65.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 1.5,
+     "value": 1.4,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
-     "value": 270.0,
+     "value": 225.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 2.7,
+     "value": 2.3,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -4746,32 +4702,32 @@
     "pressure_msl": {
      "value": 1033.4,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -1.1,
+     "value": -0.8,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 49.0,
+     "value": 37.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 10.9,
+     "value": 11.0,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 315.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 1.9,
+     "value": 1.8,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -4783,32 +4739,32 @@
     "pressure_msl": {
      "value": 1033.4,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.9,
+     "value": -0.6,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 33.0,
+     "value": 43.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 9.3,
+     "value": 8.8,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
-     "value": 315.0,
+     "value": 270.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
      "value": 2.0,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -4855,34 +4811,34 @@
    "external_id": "Zagreb-Maksimir",
    "values": {
     "pressure_msl": {
-     "value": 1039.1,
+     "value": 1039.0,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -1.1,
+     "value": -0.9,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 60.0,
+     "value": 65.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 2.1,
+     "value": 1.7,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 225.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 2.0,
+     "value": 1.6,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -4894,32 +4850,32 @@
     "pressure_msl": {
      "value": 1039.5,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -1.3,
+     "value": -1.1,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 71.0,
+     "value": 73.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 1.6,
+     "value": 1.1,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 180.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
      "value": 3.0,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -4934,29 +4890,29 @@
      "observed_at": "2026-12-07T13:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 35.0,
+     "value": 99.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "surface_pressure": {
-     "value": 849.8,
+     "value": 836.4,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": -1.6,
+     "value": -2.8,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 90.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 3.9,
+     "value": 4.8,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -5015,34 +4971,34 @@
    "external_id": "Šibenik",
    "values": {
     "pressure_msl": {
-     "value": 1032.6,
+     "value": 1032.4,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": 0.9,
+     "value": -0.9,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 31.0,
+     "value": 21.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 10.2,
+     "value": 10.4,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
      "value": 0.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 2.5,
+     "value": 2.0,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -5052,24 +5008,24 @@
    "external_id": "Štrigova",
    "values": {
     "pressure_msl": {
-     "value": 1038.3,
+     "value": 1038.5,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -1.2,
+     "value": -0.6,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 63.0,
+     "value": 73.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 4.1,
+     "value": 2.1,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
@@ -5081,32 +5037,32 @@
     "pressure_msl": {
      "value": 1032.8,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.9,
+     "value": -0.6,
      "unit": "hPa",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 43.0,
+     "value": 46.0,
      "unit": "%",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "temperature_2m": {
-     "value": 7.2,
+     "value": 6.9,
      "unit": "°C",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_direction_10m": {
-     "value": 135.0,
+     "value": 270.0,
      "unit": "°",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 0.6,
+     "value": 1.3,
      "unit": "m/s",
-     "observed_at": "2026-12-07T13:00:00Z"
+     "observed_at": "2026-12-07T14:00:00Z"
     }
    },
    "trend": []
