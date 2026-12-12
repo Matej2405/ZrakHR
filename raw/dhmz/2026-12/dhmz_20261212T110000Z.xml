@@ -679,87 +679,21 @@
 <VrijemeZnak>1</VrijemeZnak>
 </Podatci>
 </Grad>
-
-       DRŽAVNI HIDROMETEOROLOŠKI ZAVOD RH
-       Odjel za pomorsku meteorologiju
-       Split, Glagoljaška 11
-       tel:021 401380; fax:021 401382
-       e-mail:pmc@cirus.dhz.hr
-       12.12.2026
-
-             Vremensko izvješće PMC-Split za Jadran za obalne radio postaje/Navtex
-
-       Objavljeno: 12.12.2026   u 10 UTC
-
-
-
-       1 Upozorenje
-
-       Na južnom i srednjem Jadranu mjestimice udari N i NE vjetra 35-50
-       čvorova, sasvim će oslabiti. U noći i sutra na sjevernom Jadranu
-       mjestimice magla.
-
-       2 Stanje
-
-       Nad Jadranom sa zapada jača anticiklonalni greben.
-
-
-
-
-       3 Vremenska prognoza za sljedeća 24 sata, vrijedi do: 13.12.2026 u 10 UTC
-
-
-
-       Sjeverni Jadran
-
-       N i NW u okretanju na S i SW vjetar 4-12 čvorova. More 1-2. Vidljivost
-       10-20 km, u noći i ujutro mjestimice manje od 1 km zbog magle, naročito
-       na sjeveroistoku područja. Pretežno vedro, sutra umjereno oblačno.
-
-
-
-
-       Srednji Jadran
-
-       N i NE vjetar 12-22, na jugu područja do 28 čvorova, postupno će
-       slabiti na 4-10, na jugu područja do 14 čvorova sredinom noći, te sutra
-       sasvim oslabiti. Sutra sredinom dana S i SW vjetar 4-12, na otvorenom
-       moru do 16 čvorova. More 3-4 u smirivanju na 2-3. Vidljivost 20 km.
-       Pretežno vedro.
-
-
-       Južni Jadran
-
-       N i NE vjetar 12-28 čvorova, postupno će slabiti na 10-20, na krajnjem
-       jugu do 24 čvora sredinom noći, te zatim sutra dalje slabiti i okretati
-       na N i NW 4-10, na krajnjem jugu do 20 čvorova. More 3-4 u smirivanju
-       na 2-3, samo se na krajnjem jugu može zadržati 4. Vidljivost 20 km.
-       Pretežno vedro.
-
-
-       Vrijeme na Jadranu u 09 UTC
-
-
-
-                                  Vrijeme na Jadranu
-
-
-      Postaja     Vjetar (čv)      More      Vid.(km)     Vrijeme    Tlak (hPa)
-
-      Rijeka           C 0          2           35      VEDRO            1016
-
-      Senj             E 8          2           40      VEDRO            1016
-
-      M.Lošinj
-
-      Zadar            N 8          2           40      VEDRO            1016
-
-      Split            NE 12        2           50      VEDRO            1014
-
-      Palagruža        N 28         4           50      1/4 OBLAČNO      1014
-
-      Dubrovnik        N 12         2           30      1/4 OBLAČNO      1010
-
+<Grad autom="1">
+<GradIme>Sv. Ivan na pučini - svjetionik</GradIme>
+<Lat>45.043</Lat>
+<Lon> 13.614 </Lon>
+<Podatci>
+<Temp> 12.6</Temp>
+<Vlaga>54</Vlaga>
+<Tlak>1017.7</Tlak>
+<TlakTend>+1.7</TlakTend>
+<VjetarSmjer>SW</VjetarSmjer>
+<VjetarBrzina> 4.0</VjetarBrzina>
+<Vrijeme>slab vjetar</Vrijeme>
+<VrijemeZnak>-</VrijemeZnak>
+</Podatci>
+</Grad>
 <Grad autom="0">
 <GradIme>Senj</GradIme>
 <Lat>44.993</Lat>
