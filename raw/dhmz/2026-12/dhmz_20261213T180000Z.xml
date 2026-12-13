@@ -19,19 +19,19 @@
 <VrijemeZnak>6</VrijemeZnak>
 </Podatci>
 </Grad>
-<Grad autom="1">
+<Grad autom="0">
 <GradIme>Bjelovar</GradIme>
 <Lat>45.910</Lat>
 <Lon>16.869 </Lon>
 <Podatci>
-<Temp>  4.2</Temp>
-<Vlaga>76</Vlaga>
-<Tlak>1015.1</Tlak>
-<TlakTend>0.0</TlakTend>
+<Temp>  4.3</Temp>
+<Vlaga>75</Vlaga>
+<Tlak>1016.6</Tlak>
+<TlakTend>-</TlakTend>
 <VjetarSmjer>S</VjetarSmjer>
 <VjetarBrzina> 0.9</VjetarBrzina>
-<Vrijeme>lahor</Vrijeme>
-<VrijemeZnak>-</VrijemeZnak>
+<Vrijeme>potpuno oblačno</Vrijeme>
+<VrijemeZnak>6</VrijemeZnak>
 </Podatci>
 </Grad>
 <Grad autom="1">
