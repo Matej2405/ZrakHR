@@ -20,7 +20,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 from pydantic import BaseModel, ConfigDict
 
-from zrakhr import db
+from zrakhr import db, quality
 from zrakhr.cities import CITIES
 
 # Zadani raspon mjerenja kad from i to nisu zadani
@@ -166,17 +166,23 @@ def cities() -> list[CityOut]:
     return [_city(name) for name in CITIES]
 
 
-def _measurement_query(station: int | None, city: str | None, metric: str | None,
-                       start: datetime | None, end: datetime | None) -> tuple[str, list[object]]:
-    """FROM i WHERE za mjerenja jedne postaje ili svih postaja grada u rasponu [from, to)."""
-    if (station is None) == (city is None):
-        raise HTTPException(422, "zadaj točno jedno od: station, city")
+def _time_range(start: datetime | None, end: datetime | None) -> tuple[datetime, datetime]:
+    """Raspon [from, to) uz zadane vrijednosti (zadnja 24 h); oba vremena moraju imati zonu."""
     end = end or datetime.now(timezone.utc)
     start = start or end - DEFAULT_RANGE
     if start.tzinfo is None or end.tzinfo is None:
         raise HTTPException(422, "from i to moraju imati vremensku zonu, npr. 2026-12-01T00:00:00Z")
     if start >= end:
         raise HTTPException(422, "from mora biti prije to")
+    return start, end
+
+
+def _measurement_query(station: int | None, city: str | None, metric: str | None,
+                       start: datetime | None, end: datetime | None) -> tuple[str, list[object]]:
+    """FROM i WHERE za mjerenja jedne postaje ili svih postaja grada u rasponu [from, to)."""
+    if (station is None) == (city is None):
+        raise HTTPException(422, "zadaj točno jedno od: station, city")
+    start, end = _time_range(start, end)
     sql = (" FROM measurements AS m JOIN stations AS s ON s.id = m.station_id"
            " WHERE m.observed_at >= ? AND m.observed_at < ?")
     params: list[object] = [db.utc(start), db.utc(end)]
@@ -336,4 +342,18 @@ def health(conn: Conn) -> Health:
         sources.append(SourceHealth(source=source, last_run=_run(last), last_success=_run(last_ok), runs_24h=runs,
                                     failed_24h=failed, success_rate_24h=(runs - failed) / runs if runs else None))
     return Health(generated_at=db.utc(now), sources=sources)
+
+
+@router.get("/quality", response_model=list[quality.StationQuality], tags=["stanje"])
+def quality_stats(conn: Conn, start: From = None, end: To = None,
+                  source: Annotated[str | None, Query(description="dhmz ili azo")] = None,
+                  ) -> list[quality.StationQuality]:
+    """Po postaji: sati s mjerenjima, praznine i sumnjive vrijednosti u rasponu (zadano zadnja 24 h).
+
+    Sumnjiva je vrijednost izvan fizičkog raspona ili s |z| > 4 prema prethodna 24 sata iste metrike.
+    """
+    start, end = _time_range(start, end)
+    if source is not None and db.SOURCES.get(source) != "measurement":
+        raise HTTPException(422, "source mora biti izvor mjerenja: dhmz ili azo")
+    return quality.quality_report(conn, start, end, source)
 

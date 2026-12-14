@@ -155,6 +155,7 @@ zrakhr fetch --city "Slavonski Brod"
 zrakhr stations                  # postaje u bazi; --source dhmz|azo|... za jedan izvor
 zrakhr import --raw-dir data/raw # učitava arhivu sirovih odgovora u bazu
 zrakhr check                     # jesu li jučer u bazi svi sati mjerenja i sve prognoze
+zrakhr quality --from 2026-12-01 --to 2026-12-07   # praznine i sumnjive vrijednosti po postaji
 zrakhr serve                     # REST API na http://127.0.0.1:8000, dokumentacija na /docs
 zrakhr live                      # snimka zadnjih mjerenja za dashboard, data/live/latest.json
 ```
@@ -213,6 +214,20 @@ pytest
 
 Virtualno okruženje se isključuje naredbom `deactivate`.
 
+### Kvaliteta mjerenja
+
+`zrakhr quality` za dane od `--from` do `--to` (UTC, zadano jučer) ispisuje po postaji koliko sati
+ima mjerenja, praznine (sate bez ijednog mjerenja) i sumnjive vrijednosti. Sumnjiva je vrijednost
+izvan fizičkog raspona metrike ili ona koja od prethodna 24 sata iste postaje i metrike odstupa
+za više od 4 standardne devijacije (z-vrijednost). Z-vrijednost se računa tek uz barem 18
+vrijednosti u prethodna 24 sata, raspršenje je najmanje 1 % raspona metrike (da mala promjena
+mirne vrijednosti ne bude sumnjiva), a smjer vjetra se ne ocjenjuje jer je kružan. Isto vraća
+`GET /quality` za stranicu stanja.
+
+Praznine DHMZ-ovih postaja većinom nisu greške prikupljanja: feed u svakom satu ima istih oko 61
+postaje, a dodatne postaje samo u klimatološkim terminima (oko 86 u 06 UTC, 78 u 12 UTC i 72 u
+20 UTC), pa npr. Zagreb-Grič ima mjerenja za oko pola sati u danu.
+
 ### REST API
 
 `zrakhr serve` pokreće REST API nad bazom (zadano `data/zrakhr.db`, `--port` i `--host` za
@@ -228,6 +243,7 @@ Sva vremena su u UTC-u (`2026-12-01T06:00:00Z`), a `from` i `to` moraju imati vr
 | `GET /forecasts?city=&metric=&issued=`                    | jedno pokretanje prognoze za grad, zadano zadnje                              |
 | `GET /search?q=`                                          | gradovi i postaje po dijelu naziva, bez obzira na dijakritike (`gric`)       |
 | `GET /health`                                             | po izvoru zadnje i zadnje uspješno prikupljanje te uspješnost u zadnja 24 h   |
+| `GET /quality?from=&to=&source=`                          | po postaji sati s mjerenjima, praznine i sumnjive vrijednosti (kao `quality`) |
 
 Bez `from` i `to` mjerenja su za zadnja 24 sata. API samo čita bazu; puni je prikupljanje ili
 `zrakhr import`.
