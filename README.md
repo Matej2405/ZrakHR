@@ -150,6 +150,7 @@ zrakhr db init                   # stvara SQLite bazu data/zrakhr.db
 zrakhr collect --source dhmz     # tekući sat DHMZ-ovih mjerenja
 zrakhr collect --source azo      # AZO-ova mjerenja od jučer do danas
 zrakhr collect --source azo --since 2026-10-01   # AZO-ova povijest od 1.10.
+zrakhr backfill --city Zagreb --from 2026-11-01 --to 2026-11-30   # samo dani koji nedostaju
 zrakhr fetch --city Zagreb       # Open-Meteo prognoza za jedan grad
 zrakhr fetch --city "Slavonski Brod"
 zrakhr stations                  # postaje u bazi; --source dhmz|azo|... za jedan izvor
@@ -217,6 +218,20 @@ pytest
 
 Virtualno okruženje se isključuje naredbom `deactivate`.
 
+### Dohvat povijesti
+
+`zrakhr backfill --city <grad> --from <dan> [--to <dan>]` dohvaća AZO-ova mjerenja postaja grada
+za dane (lokalno vrijeme, `--to` zadano danas) koji u bazi nisu potpuni, tj. nemaju svih 24 sata
+za postaju i tvar; potpuni dani se ne traže ponovno, a već spremljeni sati se ne spremaju dvaput.
+Sirovi odgovor sprema se kao kod `collect` (`--raw-dir`), a dohvat se bilježi kao pokretanje
+izvora `azo`. DHMZ objavljuje samo tekući sat, pa povijest postoji samo za AZO. Dan kojem na
+portalu nedostaje sat ili ima odbačenu vrijednost ostaje nepotpun i dohvaća se pri svakom pokretanju.
+
+Isto radi `POST /backfill` s tijelom `{"city": "Zagreb", "from": "2026-11-01", "to": "2026-11-30"}`:
+odgovor `202` nosi `id` posla, a `GET /backfill/{id}` stanje (`queued`, `running`, `done` ili
+`failed`) i ishod. Poslovi se izvode jedan po jedan, razdoblje je najviše 92 dana, a popis
+poslova se čuva samo dok poslužitelj radi.
+
 ### Kvaliteta mjerenja
 
 `zrakhr quality` za dane od `--from` do `--to` (UTC, zadano jučer) ispisuje po postaji koliko sati
@@ -248,6 +263,7 @@ Sva vremena su u UTC-u (`2026-12-01T06:00:00Z`), a `from` i `to` moraju imati vr
 | `GET /health`                                             | po izvoru zadnje i zadnje uspješno prikupljanje te uspješnost u zadnja 24 h   |
 | `GET /quality?from=&to=&source=`                          | po postaji sati s mjerenjima, praznine i sumnjive vrijednosti (kao `quality`) |
 | `GET /events`                                             | Server-Sent Events: događaj `collection` po završenom prikupljanju            |
+| `POST /backfill`, `GET /backfill/{id}`                    | posao dohvata AZO-ove povijesti grada (kao `zrakhr backfill`) i njegovo stanje |
 
 Bez `from` i `to` mjerenja su za zadnja 24 sata. API samo čita bazu; puni je prikupljanje ili
 `zrakhr import`.

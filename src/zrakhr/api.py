@@ -7,24 +7,29 @@ su u UTC-u u obliku 2026-11-17T22:00:00Z, kao u bazi.
 
 import asyncio
 import csv
+import dataclasses
 import io
 import json
 import sqlite3
+import threading
 import time
 import unicodedata
+import uuid
 from collections.abc import AsyncIterator, Awaitable, Callable, Iterator
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response, StreamingResponse
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
-from zrakhr import db, quality
+from zrakhr import backfill, db, quality
 from zrakhr.cities import CITIES
+from zrakhr.collectors.azo import TIMEZONE as AZO_TIMEZONE
 
 # Zadani raspon mjerenja kad from i to nisu zadani
 DEFAULT_RANGE = timedelta(hours=24)
@@ -43,6 +48,10 @@ EVENTS_POLL_S = 2.0
 EVENTS_HEARTBEAT_S = 15.0
 EVENTS_SETTLE = timedelta(seconds=2)
 EVENTS_RETRY_MS = 5000
+
+# POST /backfill: najdulje razdoblje jednog zahtjeva; poslovi idu jedan po jedan, jer portal AZO-a
+# odbija prečeste upite
+MAX_BACKFILL_DAYS = 92
 
 router = APIRouter()
 
@@ -124,8 +133,11 @@ def get_conn(request: Request) -> Iterator[sqlite3.Connection]:
 Conn = Annotated[sqlite3.Connection, Depends(get_conn)]
 
 
-def create_app(db_path: Path = db.DEFAULT_PATH) -> FastAPI:
-    """Aplikacija nad zadanom bazom; baza i tablice se stvaraju ako ne postoje."""
+def create_app(db_path: Path = db.DEFAULT_PATH, raw_dir: Path = Path("data/raw")) -> FastAPI:
+    """Aplikacija nad zadanom bazom; baza i tablice se stvaraju ako ne postoje.
+
+    raw_dir je mapa za sirove odgovore poslova dohvata unatrag (POST /backfill).
+    """
     with closing(db.connect(db_path)):
         pass
     app = FastAPI(
@@ -135,8 +147,13 @@ def create_app(db_path: Path = db.DEFAULT_PATH) -> FastAPI:
         version="0.1.0",
     )
     app.state.db_path = db_path
-    # Podaci su javni i samo se čitaju, pa ih dashboard smije dohvaćati s bilo koje adrese
-    app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET"])
+    app.state.raw_dir = raw_dir
+    app.state.jobs = {}
+    app.state.jobs_lock = threading.Lock()
+    app.state.backfill_executor = ThreadPoolExecutor(max_workers=1)
+    # Podaci su javni, pa ih dashboard smije dohvaćati s bilo koje adrese; POST samo za /backfill
+    app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST"],
+                       allow_headers=["Content-Type"])
     app.include_router(router)
     return app
 
@@ -431,4 +448,78 @@ async def events(request: Request, last_event_id: Annotated[str | None, Header()
     cursor = parse_event_id(last_event_id) or await asyncio.to_thread(_latest_cursor, db_path)
     return StreamingResponse(event_stream(db_path, cursor, request.is_disconnected), media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
+class BackfillRequest(Model):
+    model_config = ConfigDict(use_attribute_docstrings=True, populate_by_name=True)
+
+    source: Literal["azo"] = "azo"
+    """Izvor s poviješću; DHMZ objavljuje samo tekući sat."""
+    city: str
+    start: date = Field(alias="from")
+    """Prvi dan (lokalno vrijeme)."""
+    end: date | None = Field(default=None, alias="to")
+    """Zadnji dan, uključen; zadano danas."""
+
+
+class BackfillJob(Model):
+    model_config = ConfigDict(use_attribute_docstrings=True, populate_by_name=True)
+
+    id: str
+    status: Literal["queued", "running", "done", "failed"]
+    """failed znači da posao nije završio; nedohvaćeni nizovi završenog posla su u result.failed."""
+    city: str
+    start: date = Field(alias="from")
+    end: date = Field(alias="to")
+    result: backfill.BackfillResult | None = None
+    error: str | None = None
+
+
+def _run_job(app: FastAPI, job_id: str) -> None:
+    """Izvodi posao u zasebnom threadu, s vlastitom vezom na bazu."""
+    jobs: dict[str, BackfillJob] = app.state.jobs
+    with app.state.jobs_lock:
+        job = jobs[job_id].model_copy(update={"status": "running"})
+        jobs[job_id] = job
+    try:
+        with closing(db.connect(app.state.db_path)) as conn:
+            result = backfill.run_backfill(conn, job.city, job.start, job.end, app.state.raw_dir)
+        # Putanja na disku poslužitelja ne ide van
+        update: dict[str, Any] = {"status": "done", "result": dataclasses.replace(result, raw_path=None)}
+    except Exception as exc:  # greška posla ide u njegov status i ne smije srušiti thread
+        update = {"status": "failed", "error": repr(exc)}
+    with app.state.jobs_lock:
+        jobs[job_id] = jobs[job_id].model_copy(update=update)
+
+
+@router.post("/backfill", response_model=BackfillJob, status_code=202, tags=["prikupljanje"])
+def start_backfill(request: Request, body: BackfillRequest) -> BackfillJob:
+    """Pokreće dohvat AZO-ove povijesti grada za dane koji u bazi nisu potpuni; stanje daje GET /backfill/{id}.
+
+    Poslovi se izvode jedan po jedan, a razdoblje je najviše 92 dana. Već spremljeni dani se ne
+    dohvaćaju ponovno, a ponovljeni zapisi se ne spremaju dvaput.
+    """
+    _require_city(body.city)
+    today = datetime.now(timezone.utc).astimezone(AZO_TIMEZONE).date()
+    end = body.end or today
+    if not body.start <= end <= today:
+        raise HTTPException(422, f"treba vrijediti from <= to <= danas ({today})")
+    if (end - body.start).days + 1 > MAX_BACKFILL_DAYS:
+        raise HTTPException(422, f"razdoblje je dulje od {MAX_BACKFILL_DAYS} dana")
+    app = request.app
+    job = BackfillJob(id=uuid.uuid4().hex, status="queued", city=body.city, start=body.start, end=end)
+    with app.state.jobs_lock:
+        app.state.jobs[job.id] = job
+    app.state.backfill_executor.submit(_run_job, app, job.id)
+    return job
+
+
+@router.get("/backfill/{job_id}", response_model=BackfillJob, tags=["prikupljanje"])
+def backfill_status(request: Request, job_id: str) -> BackfillJob:
+    """Stanje posla dohvata unatrag; poslovi se čuvaju dok poslužitelj radi."""
+    with request.app.state.jobs_lock:
+        job = request.app.state.jobs.get(job_id)
+    if job is None:
+        raise HTTPException(404, "nepoznat posao")
+    return job
 
