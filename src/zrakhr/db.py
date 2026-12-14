@@ -15,7 +15,7 @@ from zrakhr.collectors import Record
 DEFAULT_PATH = Path("data/zrakhr.db")
 
 # Povećava se uz svaku promjenu sheme; stara baza tada traži migraciju
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 # Izvori i jesu li mjerenja ili prognoze; nazivi su isti kao atribut source kolektora
 SOURCES = {
@@ -39,6 +39,8 @@ CREATE TABLE IF NOT EXISTS stations (
     lat REAL,
     lon REAL,
     city TEXT,  -- grad projekta kojem postaja pripada; puni se pridruživanjem postaja gradovima
+    -- Za AZO-ovu postaju najbliža DHMZ-ova postaja (zrakhr.matching), da se zrak i vrijeme uspoređuju
+    weather_station_id INTEGER REFERENCES stations (id),
     UNIQUE (source, external_id)
 );
 
@@ -106,6 +108,8 @@ def init_db(conn: sqlite3.Connection) -> None:
     if version > SCHEMA_VERSION:
         raise RuntimeError(f"baza ima shemu verzije {version}, a kod podržava {SCHEMA_VERSION}")
     conn.executescript(SCHEMA)
+    if 0 < version < 2:  # verzija 2: stupac weather_station_id; nova baza ga dobiva u SCHEMA
+        conn.execute("ALTER TABLE stations ADD COLUMN weather_station_id INTEGER REFERENCES stations (id)")
     conn.executemany("INSERT OR IGNORE INTO sources (name, kind) VALUES (?, ?)", SOURCES.items())
     conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
     conn.commit()

@@ -15,7 +15,7 @@ from typing import Any
 
 import requests
 
-from zrakhr import archive, db, live
+from zrakhr import archive, db, live, matching
 from zrakhr.cities import CITIES, City
 from zrakhr.collectors import (
     AzoCollector,
@@ -135,6 +135,7 @@ def collect_dhmz(args: argparse.Namespace) -> int:
         path = args.raw_dir / f"{collector.source}_{utc_stamp(snapshot.observed_at)}.xml"
         path.write_bytes(xml)
         stored = archive.store_dhmz(conn, snapshot)
+        matching.match_stations(conn)
         db.finish_run(conn, run, ok=True, records=stored, rejected=len(snapshot.rejected))
 
     print(f"{collector.source} {snapshot.observed_at.isoformat()}: postaje {snapshot.stations}, "
@@ -179,6 +180,7 @@ def collect_azo(args: argparse.Namespace) -> int:
             db.finish_run(conn, run, ok=False, message=f"neobradiv odgovor: {exc!r}")
             return 1
         stored = archive.store_azo(conn, snapshot)
+        matching.match_stations(conn)
         db.finish_run(conn, run, ok=not failed, records=stored, rejected=len(snapshot.rejected),
                       message=f"nedohvaćeni nizovi: {', '.join(failed)}" if failed else None)
 
@@ -212,6 +214,7 @@ def cmd_import(args: argparse.Namespace) -> int:
         return 2
     with closing(db.connect(args.db)) as conn:
         stats = archive.import_raw(conn, args.raw_dir)
+        matching.match_stations(conn)
     for source, item in stats.items():
         print(f"{source}: datoteke {item.files}, novih u bazi {item.stored}, neučitane {item.failed}")
     if not stats:
@@ -242,21 +245,27 @@ def cmd_check(args: argparse.Namespace) -> int:
 
 
 def cmd_stations(args: argparse.Namespace) -> int:
-    """Ispisuje postaje iz baze, po izvoru i nazivu; postaje se upisuju pri prikupljanju."""
-    query = "SELECT source, external_id, name, city, lat, lon FROM stations"
+    """Ispisuje postaje iz baze, po izvoru i nazivu, a uz AZO-ove i pridruženu DHMZ-ovu postaju."""
+    query = """
+        SELECT s.source, s.external_id, s.name, s.city, s.lat, s.lon, w.name, w.lat, w.lon
+        FROM stations AS s LEFT JOIN stations AS w ON w.id = s.weather_station_id
+    """
     params: tuple[str, ...] = ()
     if args.source:
-        query += " WHERE source = ?"
+        query += " WHERE s.source = ?"
         params = (args.source,)
     with closing(db.connect(args.db)) as conn:
-        rows = conn.execute(query + " ORDER BY source, name", params).fetchall()
+        rows = conn.execute(query + " ORDER BY s.source, s.name", params).fetchall()
     if not rows:
         print(f"u bazi {args.db} nema postaja; upisuju se pri prikupljanju (zrakhr collect, zrakhr fetch)")
         return 0
-    print(f"{'izvor':<22}  {'oznaka':<25}  {'naziv':<25}  {'grad':<15}  {'lat':>9}  {'lon':>9}")
-    for source, external_id, name, city, lat, lon in rows:
-        coords = f"{lat:>9.4f}  {lon:>9.4f}" if lat is not None and lon is not None else ""
-        print(f"{source:<22}  {external_id:<25}  {name or '':<25}  {city or '':<15}  {coords}".rstrip())
+    print(f"{'izvor':<22}  {'oznaka':<25}  {'naziv':<25}  {'grad':<15}  {'lat':>9}  {'lon':>9}  DHMZ-ova postaja")
+    for source, external_id, name, city, lat, lon, w_name, w_lat, w_lon in rows:
+        coords = f"{lat:>9.4f}  {lon:>9.4f}" if lat is not None and lon is not None else " " * 20
+        weather = ""
+        if w_name is not None:
+            weather = f"{w_name} ({matching.distance_km(lat, lon, w_lat, w_lon):.1f} km)"
+        print(f"{source:<22}  {external_id:<25}  {name or '':<25}  {city or '':<15}  {coords}  {weather}".rstrip())
     print(f"postaje: {len(rows)}")
     return 0
 
