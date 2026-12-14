@@ -8,6 +8,7 @@ import pytest
 
 from zrakhr import db
 from zrakhr.__main__ import main
+from zrakhr.collectors import DhmzCollector
 from zrakhr.matching import Match, distance_km, match_stations
 
 
@@ -91,3 +92,36 @@ def test_without_dhmz_stations_nothing_changes(tmp_path: Path) -> None:
         db.save_station(conn, "azo", "155", "ZAGREB-1", 45.800492, 15.974278, "Zagreb")
 
         assert match_stations(conn) == []
+
+
+def hourly(location: str, hours: range) -> list[dict[str, object]]:
+    return [{"source": "dhmz", "location": location, "metric": "temperature_2m", "value": 5.0, "unit": "°C",
+             "timestamp": f"2026-12-{1 + h // 24:02d}T{h % 24:02d}:00:00+00:00"} for h in hours]
+
+
+def test_station_reporting_every_hour_wins_over_a_nearer_one(conn: sqlite3.Connection) -> None:
+    """Grič je bliži ZAGREB-1, ali javlja samo svaki treći sat, pa par postaje Maksimir (5 km)."""
+    db.insert_measurements(conn, hourly("Zagreb-Maksimir", range(48)) + hourly("Zagreb-Grič", range(0, 48, 3)))
+
+    matches = {m.station: m.weather_station for m in match_stations(conn)}
+
+    assert matches["ZAGREB-1"] == "Zagreb-Maksimir"
+    assert matches["ZAGREB-2"] == "Zagreb-Maksimir"
+
+
+def test_without_a_day_of_history_the_nearest_station_is_used(conn: sqlite3.Connection) -> None:
+    db.insert_measurements(conn, hourly("Zagreb-Maksimir", range(5)) + hourly("Zagreb-Grič", range(0, 5, 3)))
+
+    assert {m.station: m.weather_station for m in match_stations(conn)}["ZAGREB-1"] == "Zagreb-Grič"
+
+
+def test_split_marjan_alias_is_the_same_station() -> None:
+    """DHMZ u nekim satima Split-Marjan naziva Split-Marjan-Marjan; to je ista postaja."""
+    xml = ("<Hrvatska><DatumTermin><Datum>13.12.2026</Datum><Termin>2</Termin></DatumTermin>"
+           "<Grad autom=\"0\"><GradIme>Split-Marjan-Marjan</GradIme><Lat>43.508</Lat><Lon>16.426</Lon>"
+           "<Podatci><Temp> 9.0</Temp></Podatci></Grad></Hrvatska>").encode()
+
+    snapshot = DhmzCollector().parse(xml)
+
+    assert {r["location"] for r in snapshot.records} == {"Split-Marjan"}
+    assert set(snapshot.coordinates) == {"Split-Marjan"}
