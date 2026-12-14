@@ -5,19 +5,22 @@ a puni je prikupljanje (``zrakhr collect``, ``zrakhr fetch``) ili ``zrakhr impor
 su u UTC-u u obliku 2026-11-17T22:00:00Z, kao u bazi.
 """
 
+import asyncio
 import csv
 import io
+import json
 import sqlite3
+import time
 import unicodedata
-from collections.abc import Iterator
+from collections.abc import AsyncIterator, Awaitable, Callable, Iterator
 from contextlib import closing
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query, Request
+from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import Response
+from fastapi.responses import Response, StreamingResponse
 from pydantic import BaseModel, ConfigDict
 
 from zrakhr import db, quality
@@ -32,6 +35,14 @@ SEARCH_LIMIT = 20
 # Pokretanje koje toliko dugo nije završilo prekinuto je (npr. srušio se proces), pa se broji kao neuspjelo
 STALE_RUN = timedelta(hours=1)
 HEALTH_WINDOW = timedelta(hours=24)
+
+# /events: koliko često se gleda je li neko prikupljanje završilo, kad se šalje znak da je veza
+# živa i koliko preglednik čeka prije ponovnog spajanja. Pokretanje se šalje tek kad je završilo
+# prije barem 2 s, da pokretanje završeno u istoj sekundi kao prethodno ne ostane preskočeno.
+EVENTS_POLL_S = 2.0
+EVENTS_HEARTBEAT_S = 15.0
+EVENTS_SETTLE = timedelta(seconds=2)
+EVENTS_RETRY_MS = 5000
 
 router = APIRouter()
 
@@ -356,4 +367,68 @@ def quality_stats(conn: Conn, start: From = None, end: To = None,
     if source is not None and db.SOURCES.get(source) != "measurement":
         raise HTTPException(422, "source mora biti izvor mjerenja: dhmz ili azo")
     return quality.quality_report(conn, start, end, source)
+
+
+Cursor = tuple[str, int]
+"""Zadnji poslani događaj: (finished_at, id) pokretanja; pokretanja završavaju i izvan redoslijeda id-a."""
+
+
+def _latest_cursor(db_path: Path) -> Cursor:
+    with closing(sqlite3.connect(db_path)) as conn:
+        row = conn.execute("SELECT finished_at, id FROM collection_runs WHERE finished_at IS NOT NULL"
+                           " ORDER BY finished_at DESC, id DESC LIMIT 1").fetchone()
+    return (row[0], row[1]) if row else ("", 0)
+
+
+def _finished_runs(db_path: Path, cursor: Cursor, before: str) -> list[dict[str, Any]]:
+    """Pokretanja završena nakon cursor, a prije before, po vremenu završetka."""
+    with closing(sqlite3.connect(db_path)) as conn:
+        conn.row_factory = sqlite3.Row
+        rows = conn.execute(
+            "SELECT id, source, status, started_at, finished_at, records, rejected, message FROM collection_runs"
+            " WHERE finished_at IS NOT NULL AND finished_at < ? AND (finished_at > ? OR (finished_at = ? AND id > ?))"
+            " ORDER BY finished_at, id", (before, cursor[0], cursor[0], cursor[1]))
+        return [dict(row) for row in rows]
+
+
+def parse_event_id(value: str | None) -> Cursor | None:
+    """Last-Event-ID oblika 2026-12-14T21:00:05Z/123 ili None ako ga nema ili nije takav."""
+    if not value or "/" not in value:
+        return None
+    finished_at, _, run_id = value.rpartition("/")
+    return (finished_at, int(run_id)) if run_id.isdigit() else None
+
+
+async def event_stream(db_path: Path, cursor: Cursor, is_disconnected: Callable[[], Awaitable[bool]],
+                       poll: float = EVENTS_POLL_S, heartbeat: float = EVENTS_HEARTBEAT_S) -> AsyncIterator[str]:
+    """Događaj collection za svako završeno prikupljanje nakon cursor, uz komentar svakih heartbeat s."""
+    yield f"retry: {EVENTS_RETRY_MS}\n\n"
+    last_sent = time.monotonic()
+    while not await is_disconnected():
+        before = db.utc(datetime.now(timezone.utc) - EVENTS_SETTLE)
+        for run in await asyncio.to_thread(_finished_runs, db_path, cursor, before):
+            cursor = (run["finished_at"], run["id"])
+            yield (f"id: {cursor[0]}/{cursor[1]}\nevent: collection\n"
+                   f"data: {json.dumps(run, ensure_ascii=False)}\n\n")
+            last_sent = time.monotonic()
+        if time.monotonic() - last_sent >= heartbeat:
+            yield ": veza je živa\n\n"
+            last_sent = time.monotonic()
+        await asyncio.sleep(poll)
+
+
+@router.get("/events", tags=["stanje"], response_class=StreamingResponse,
+            responses={200: {"content": {"text/event-stream": {}},
+                             "description": "Server-Sent Events: događaj collection po završenom prikupljanju"}})
+async def events(request: Request, last_event_id: Annotated[str | None, Header()] = None) -> StreamingResponse:
+    """Događaj `collection` nekoliko sekundi nakon svakog završenog prikupljanja (EventSource u pregledniku).
+
+    Podaci događaja su redak iz collection_runs (izvor, status, broj novih zapisa, greška). Nova
+    veza dobiva samo buduća prikupljanja; preglednik nakon prekida šalje Last-Event-ID i dobiva
+    ona propuštena. Svakih 15 s stiže komentar, da proxy ne zatvori tihu vezu.
+    """
+    db_path = request.app.state.db_path
+    cursor = parse_event_id(last_event_id) or await asyncio.to_thread(_latest_cursor, db_path)
+    return StreamingResponse(event_stream(db_path, cursor, request.is_disconnected), media_type="text/event-stream",
+                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
