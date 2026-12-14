@@ -56,7 +56,7 @@ HNB-ova tečajna lista izbačena je iz projekta.
 Skriptni dio je središnji dio projekta: prikupljanje, čišćenje, pohrana i analiza podataka
 napisani su u Pythonu i Bashu.
 
-- **Python 3.10+**: kolektori (`requests`), čišćenje i normalizacija, pohrana u SQLite, REST API
+- **Python 3.11+**: kolektori (`requests`), čišćenje i normalizacija, pohrana u SQLite, REST API
   (FastAPI) i SSE, analitika
 - **Bash i PowerShell**: skripte za pokretanje i periodičko izvršavanje (`scripts/collect.sh` za
   cron i GitHub Actions)
@@ -113,7 +113,7 @@ Tiketi po iteracijama i njihovo stanje su na [GitHub Projectu](https://github.co
 
 ## Pokretanje
 
-Potreban je Python 3.10 ili noviji (provjera: `python3 --version`).
+Potreban je Python 3.11 ili noviji (provjera: `python3 --version`).
 
 macOS / Linux (Bash):
 
@@ -325,7 +325,7 @@ Svaki pull request pokreće provjere za dio repozitorija koji mijenja:
 
 | Workflow | Provjere                                                            |
 | -------- | ------------------------------------------------------------------- |
-| Python   | pytest na Pythonu 3.10 do 3.15                                      |
+| Python   | pytest na Pythonu 3.11 do 3.15                                      |
 | Web      | lint, provjera tipova, testovi s pokrivenošću i build               |
 | Scripts  | ShellCheck za Bash skripte i actionlint za same workflowe           |
 | PR title | naslov PR-a prati Conventional Commits (`feat:`, `fix:`, `docs:` …) |
