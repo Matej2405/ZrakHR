@@ -19,13 +19,12 @@ export interface LiveStation {
   external_id: string
   /** Zadnja vrijednost po metrici, npr. pm10 ili temperature_2m */
   values: Record<string, LiveValue>
-  /** Parovi [vrijeme, vrijednost] metrike trenda (PM10) za zadnjih 48 sati */
-  trend: [string, number][]
+  /** Satni parovi [vrijeme, vrijednost] za zadnjih 48 sati po metrici, npr. pm10 i pm2_5 */
+  trends: Record<string, [string, number][]>
 }
 
 export interface LiveSnapshot {
   generated_at: string
-  trend_metric: string
   stations: LiveStation[]
 }
 
@@ -74,12 +73,33 @@ function parseTrendPoint(point: unknown, path: string): [string, number] {
   return [time, value]
 }
 
-function parseStation(value: unknown, path: string): LiveStation {
+function parseTrend(points: unknown, path: string): [string, number][] {
+  if (!Array.isArray(points)) invalid(SUBJECT, path, 'popis')
+  return points.map((point: unknown, index) => parseTrendPoint(point, `${path}[${String(index)}]`))
+}
+
+function parseTrends(
+  station: Record<string, unknown>,
+  path: string,
+  legacyMetric: string,
+): Record<string, [string, number][]> {
+  const { trends, trend } = station
+  // Snimka prije polja trends nosi jedan niz, trend, za metriku iz trend_metric (PM10).
+  if (trends === undefined) return { [legacyMetric]: parseTrend(trend, `${path}.trend`) }
+  if (!isObject(trends)) invalid(SUBJECT, `${path}.trends`, 'objekt')
+  return Object.fromEntries(
+    Object.entries(trends).map(([metric, points]) => [
+      metric,
+      parseTrend(points, `${path}.trends.${metric}`),
+    ]),
+  )
+}
+
+function parseStation(value: unknown, path: string, legacyMetric: string): LiveStation {
   if (!isObject(value)) invalid(SUBJECT, path, 'objekt')
-  const { source, values, trend } = value
+  const { source, values } = value
   if (source !== 'dhmz' && source !== 'azo') invalid(SUBJECT, `${path}.source`, '"dhmz" ili "azo"')
   if (!isObject(values)) invalid(SUBJECT, `${path}.values`, 'objekt')
-  if (!Array.isArray(trend)) invalid(SUBJECT, `${path}.trend`, 'popis')
   return {
     source,
     external_id: text(SUBJECT, value, 'external_id', path),
@@ -89,22 +109,20 @@ function parseStation(value: unknown, path: string): LiveStation {
         parseValue(item, `${path}.values.${metric}`),
       ]),
     ),
-    trend: trend.map((point: unknown, index) =>
-      parseTrendPoint(point, `${path}.trend[${String(index)}]`),
-    ),
+    trends: parseTrends(value, path, legacyMetric),
   }
 }
 
 /** Provjerava oblik snimke, jer dolazi izvan aplikacije; greška navodi točno polje. */
 export function parseLiveSnapshot(data: unknown): LiveSnapshot {
   if (!isObject(data)) invalid(SUBJECT, 'snimka', 'objekt')
-  const { stations } = data
+  const { stations, trend_metric: legacyMetric } = data
   if (!Array.isArray(stations)) invalid(SUBJECT, 'stations', 'popis')
+  const metric = typeof legacyMetric === 'string' ? legacyMetric : 'pm10'
   return {
     generated_at: text(SUBJECT, data, 'generated_at', 'snimka'),
-    trend_metric: text(SUBJECT, data, 'trend_metric', 'snimka'),
     stations: stations.map((station: unknown, index) =>
-      parseStation(station, `stations[${String(index)}]`),
+      parseStation(station, `stations[${String(index)}]`, metric),
     ),
   }
 }

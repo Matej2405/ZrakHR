@@ -259,7 +259,7 @@ Na Windowsima skripta radi u Git Bashu ili WSL-u.
 
 Dashboard nema poslužitelja. Nakon svakog DHMZ i AZO prikupljanja workflow gradi bazu iz arhive i
 naredbom `zrakhr live` zapisuje `live/latest.json` u granu `data`: zadnju vrijednost svake postaje
-i veličine iz zadnja 24 sata te PM10 za zadnjih 48 sati. Dashboard snimku čita izravno s
+i veličine iz zadnja 24 sata te PM10 i PM2.5 za zadnjih 48 sati. Dashboard snimku čita izravno s
 `raw.githubusercontent.com` i provjerava je svakih 10 minuta, pa nova mjerenja stižu bez ponovnog
 učitavanja stranice i bez novog deploya. Ako snimka nije dostupna, karta i dalje prikazuje postaje.
 Za lokalni razvoj adresa snimke mijenja se varijablom `VITE_LIVE_URL`.

@@ -78,6 +78,17 @@ def test_pm10_trend_covers_last_48_hours(conn: sqlite3.Connection) -> None:
     assert station(build_snapshot(conn, NOW), "dhmz", "Zagreb-Maksimir")["trend"] == []
 
 
+def test_trends_cover_pm10_and_pm2_5(conn: sqlite3.Connection) -> None:
+    """Graf po gradovima dobiva 48-satne nizove PM10 i PM2.5; metrika bez mjerenja nema niz."""
+    snapshot = build_snapshot(conn, NOW)
+
+    assert station(snapshot, "azo", "155")["trends"] == {
+        "pm10": [["2026-11-24T06:00:00Z", 28.0], ["2026-11-24T07:00:00Z", 31.0]],
+        "pm2_5": [["2026-11-24T07:00:00Z", 20.5]],
+    }
+    assert station(snapshot, "dhmz", "Zagreb-Maksimir")["trends"] == {}
+
+
 def test_stations_without_recent_measurements_are_left_out(conn: sqlite3.Connection) -> None:
     """Vrijednost starija od 24 sata nije trenutna, pa postaje nema u snimci."""
     snapshot = build_snapshot(conn, NOW)

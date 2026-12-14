@@ -136,6 +136,16 @@
   margin: 0;
 }
 
+.leaflet-container a.zr-popup-detail {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 2rem;
+  align-items: center;
+  margin-top: var(--space-2);
+  color: var(--color-dhmz);
+  font-weight: 650;
+}
+
 .zr-popup p {
   margin: 0;
   color: var(--color-ink-muted);

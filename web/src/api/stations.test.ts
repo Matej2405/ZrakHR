@@ -9,6 +9,7 @@ const AZO = {
   lat: 45.800556,
   lon: 15.977778,
   network: 'Državna mreža za trajno praćenje kvalitete zraka',
+  city: 'Zagreb',
 }
 
 const DHMZ = {
@@ -45,6 +46,15 @@ describe('parseStationsExport', () => {
     const data = { ...EXPORT, stations: [AZO, { ...DHMZ, lat: null }] }
 
     expect(() => parseStationsExport(data)).toThrow('stations[1].lat')
+  })
+
+  it('grad AZO postaje može izostati, ali mora biti tekst kad je naveden', () => {
+    expect(
+      parseStationsExport({ ...EXPORT, stations: [{ ...AZO, city: undefined }] }).stations[0],
+    ).not.toHaveProperty('city')
+    expect(() => parseStationsExport({ ...EXPORT, stations: [{ ...AZO, city: 42 }] })).toThrow(
+      'stations[0].city',
+    )
   })
 
   it('odbija izvoz bez popisa postaja', () => {

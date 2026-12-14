@@ -59,7 +59,6 @@ export const STATIONS_EXPORT: StationsExport = {
  */
 export const LIVE_SNAPSHOT: LiveSnapshot = {
   generated_at: '2026-11-24T08:05:00Z',
-  trend_metric: 'pm10',
   stations: [
     {
       source: 'azo',
@@ -68,11 +67,14 @@ export const LIVE_SNAPSHOT: LiveSnapshot = {
         pm10: { value: 62.4, unit: UG, observed_at: '2026-11-24T07:00:00Z' },
         pm2_5: { value: 41, unit: UG, observed_at: '2026-11-24T07:00:00Z' },
       },
-      trend: [
-        ['2026-11-24T05:00:00Z', 48.1],
-        ['2026-11-24T06:00:00Z', 55],
-        ['2026-11-24T07:00:00Z', 62.4],
-      ],
+      trends: {
+        pm10: [
+          ['2026-11-24T05:00:00Z', 48.1],
+          ['2026-11-24T06:00:00Z', 55],
+          ['2026-11-24T07:00:00Z', 62.4],
+        ],
+        pm2_5: [['2026-11-24T07:00:00Z', 41]],
+      },
     },
     {
       source: 'dhmz',
@@ -84,7 +86,7 @@ export const LIVE_SNAPSHOT: LiveSnapshot = {
         wind_direction_10m: { value: 225, unit: '°', observed_at: '2026-11-24T08:00:00Z' },
         pressure_tendency: { value: 0.8, unit: 'hPa', observed_at: '2026-11-24T06:00:00Z' },
       },
-      trend: [],
+      trends: {},
     },
   ],
 }

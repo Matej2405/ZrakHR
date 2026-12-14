@@ -1,24 +1,12 @@
+import { Link } from 'react-router'
+
 import { liveKey, type LiveStation } from '../../api/live'
 import { SOURCE_LABELS } from './constants'
 import { formatCoordinates, formatShortTime, formatValue } from './format'
 import type { StationLocation } from './locations'
+import { METRIC_LABELS } from './metricLabels'
 import { pm10Band } from './pm10'
 import { Sparkline } from './Sparkline'
-
-// Redoslijed i nazivi metrika u oblačiću; najprije zagađenje, zatim vrijeme
-const METRIC_LABELS: [string, string][] = [
-  ['pm10', 'PM10'],
-  ['pm2_5', 'PM2,5'],
-  ['nitrogen_dioxide', 'NO₂'],
-  ['ozone', 'O₃'],
-  ['temperature_2m', 'Temperatura'],
-  ['relative_humidity_2m', 'Vlažnost'],
-  ['wind_speed_10m', 'Vjetar'],
-  ['wind_direction_10m', 'Smjer vjetra'],
-  ['pressure_msl', 'Tlak'],
-  ['surface_pressure', 'Tlak na visini postaje'],
-  ['pressure_tendency', 'Promjena tlaka (3 h)'],
-]
 
 const NO_LIVE: ReadonlyMap<string, LiveStation> = new Map()
 
@@ -51,7 +39,7 @@ function LiveValues({ live }: { live: LiveStation }) {
           </div>
         ))}
       </dl>
-      {pm10 && <Sparkline points={live.trend} unit={pm10.unit} />}
+      {pm10 && <Sparkline points={live.trends.pm10 ?? []} unit={pm10.unit} />}
     </div>
   )
 }
@@ -89,6 +77,13 @@ export function StationPopup({ location, live = NO_LIVE }: StationPopupProps) {
               )}
             </dl>
             {measured && <LiveValues live={measured} />}
+            <Link
+              className="zr-popup-detail"
+              to={`/postaja/${station.source}/${encodeURIComponent(station.external_id)}`}
+              aria-label={`Detalji postaje ${station.name}`}
+            >
+              Detalji postaje →
+            </Link>
           </div>
         )
       })}
