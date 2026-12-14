@@ -1,5 +1,7 @@
 """Testovi HTTP dohvata s ponavljanjem (HttpSource), bez mreže."""
 
+import logging
+
 import pytest
 import requests
 
@@ -13,9 +15,10 @@ class Source(HttpSource):
 class FakeResponse:
     """Odgovor s odabranim HTTP statusom."""
 
-    def __init__(self, status_code: int) -> None:
+    def __init__(self, status_code: int, text: str = "") -> None:
         self.status_code = status_code
         self.content = b"<ok/>"
+        self.text = text
 
     def raise_for_status(self) -> None:
         if self.status_code >= 400:
@@ -53,3 +56,16 @@ def test_client_error_is_not_retried(monkeypatch: pytest.MonkeyPatch) -> None:
     with pytest.raises(requests.HTTPError):
         Source(retries=3, backoff=0)._get("https://example.org", None, lambda r: r.content)
     assert len(calls) == 1
+
+
+def test_rate_limit_reason_is_logged(monkeypatch: pytest.MonkeyPatch,
+                                     caplog: pytest.LogCaptureFixture) -> None:
+    """Kod HTTP 429 log prenosi razlog iz odgovora, jer izvor u njemu navodi koji je limit premašen."""
+    reason = '{"error":true,"reason":"Hourly API request limit exceeded. Please try again in the next hour."}'
+    monkeypatch.setattr(requests, "get", lambda url, **_: FakeResponse(429, text=reason))
+
+    with caplog.at_level(logging.WARNING), pytest.raises(requests.HTTPError):
+        Source(retries=2, backoff=0)._get("https://example.org", None, lambda r: r.content)
+
+    assert [r.levelname for r in caplog.records] == ["WARNING", "ERROR"]
+    assert all("Hourly API request limit exceeded" in r.getMessage() for r in caplog.records)

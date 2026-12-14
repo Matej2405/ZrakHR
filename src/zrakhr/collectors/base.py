@@ -56,11 +56,11 @@ class HttpSource:
             except requests.RequestException as exc:
                 if attempt >= self.retries or not _is_retryable(exc):
                     logger.error("%s: dohvat nije uspio (pokušaj %d/%d): %s",
-                                 self.source, attempt, self.retries, exc)
+                                 self.source, attempt, self.retries, _describe(exc))
                     raise
                 delay = self.backoff * 2 ** (attempt - 1)
                 logger.warning("%s: pokušaj %d/%d nije uspio (%s), ponavljam za %.0f s",
-                               self.source, attempt, self.retries, exc, delay)
+                               self.source, attempt, self.retries, _describe(exc), delay)
                 time.sleep(delay)
                 attempt += 1
             else:
@@ -90,3 +90,11 @@ def _is_retryable(exc: requests.RequestException) -> bool:
     if exc.response is None:
         return True
     return exc.response.status_code == 429 or exc.response.status_code >= 500
+
+
+def _describe(exc: requests.RequestException) -> str:
+    """Opis greške za log; kod HTTP 429 dodaje tijelo odgovora, gdje izvor navodi koji je limit premašen."""
+    response = exc.response
+    if response is not None and response.status_code == 429 and response.text:
+        return f"{exc}; odgovor: {response.text.strip()[:300]}"
+    return str(exc)
