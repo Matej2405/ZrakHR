@@ -176,27 +176,30 @@ pa se odbacuju vrijednosti izvan mogućeg raspona (npr. negativne koncentracije)
 kolektor čeka 2 s, jer portal odbija prečeste upite, pa jedno prikupljanje traje oko minutu i pol.
 
 Kvaliteta zraka i vrijeme mjere se na različitim postajama, pa se svakoj AZO-ovoj postaji
-pridružuje najbliža DHMZ-ova postaja unutar 10 km (`stations.weather_station_id`), a DHMZ-ove
-postaje unutar 10 km od središta grada dobivaju grad (`stations.city`), kao krugovi na karti.
-Parovi se računaju nakon svakog prikupljanja i učitavanja arhive iz svih postaja koje je baza
-vidjela, a ispisuje ih `zrakhr stations --source azo`. Parovi iz arhive do 14.12.2026.:
+pridružuje DHMZ-ova postaja (`stations.weather_station_id`): najbliža unutar 15 km koja je u
+zadnjih 14 dana javila barem 90 % sati. Dio DHMZ-ovih postaja javlja se samo u klimatološkim
+terminima (npr. Zagreb-Grič u oko pola sati, Bilje u 11 %), a mjerenja zraka su satna, pa bi
+najbliža postaja često bila bez vremena. Bez dana povijesti u bazi bira se jednostavno najbliža.
+DHMZ-ove postaje unutar 10 km od središta grada dobivaju grad (`stations.city`), kao krugovi na
+karti. Parovi se računaju nakon svakog prikupljanja i učitavanja arhive, a ispisuje ih
+`zrakhr stations --source azo`. Parovi iz arhive za prosinac 2026.:
 
 | Grad           | AZO-ova postaja  | DHMZ-ova postaja | Udaljenost |
 | -------------- | ---------------- | ---------------- | ---------: |
-| Zagreb         | ZAGREB-1         | Zagreb-Grič      |     1,5 km |
+| Zagreb         | ZAGREB-1         | Zagreb-Maksimir  |     5,2 km |
 | Zagreb         | ZAGREB-2         | Zagreb-Maksimir  |     0,2 km |
 | Zagreb         | ZAGREB-3         | Zagreb-aerodrom  |     5,4 km |
-| Zagreb         | ZAGREB-4         | Zagreb-Grič      |     5,4 km |
+| Zagreb         | ZAGREB-4         | Zagreb-Maksimir  |     9,6 km |
 | Rijeka         | RIJEKA-2         | Rijeka           |     3,6 km |
 | Split          | SPLIT-2          | Split-Marjan     |     1,7 km |
 | Split          | SPLIT-3          | Split-Marjan     |     2,2 km |
-| Osijek         | OSIJEK-1         | Bilje            |     6,4 km |
-| Osijek         | OSIJEK-2         | Bilje            |     5,7 km |
+| Osijek         | OSIJEK-1         | RC Osijek-Čepin  |    12,4 km |
+| Osijek         | OSIJEK-2         | RC Osijek-Čepin  |    14,6 km |
 | Slavonski Brod | SLAVONSKI BROD-1 | Slavonski Brod   |     0,1 km |
 | Slavonski Brod | SLAVONSKI BROD-2 | Slavonski Brod   |     2,5 km |
 
-Osijek nema DHMZ-ovu postaju u gradu, pa obje osječke AZO-ove postaje dobivaju vrijeme iz Bilja,
-oko 7 km od središta.
+Osijek nema DHMZ-ovu postaju koja javlja svaki sat bliže od Čepina. DHMZ istu postaju Split-Marjan
+u nekim satima naziva Split-Marjan-Marjan; kolektor oba naziva sprema kao Split-Marjan.
 
 `fetch` sprema sirove odgovore u `data/raw/<izvor>_<grad>_<vrijeme dohvata>.json`, a prognozu
 vremena (iste veličine koje mjeri DHMZ, vjetar u m/s) i CAMS prognozu PM10 i PM2.5 u tablicu
