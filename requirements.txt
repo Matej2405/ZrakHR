@@ -1,4 +1,8 @@
 requests>=2.34.2
+# REST API (zrakhr serve); httpx2 treba FastAPI-jevom TestClientu u testovima
+fastapi>=0.168.1
+uvicorn>=0.57.0
+httpx2>=2.18.1
 pytest>=9.2.0
 # Windows nema bazu vremenskih zona koju zoneinfo treba (Europe/Zagreb u DHMZ kolektoru)
 tzdata; sys_platform == "win32"

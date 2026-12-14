@@ -94,7 +94,7 @@ koje ne prođu provjeru (npr. vlažnost 0 %) odbacuju se i bilježe s razlogom.
 | `src/zrakhr/`        | Python paket: kolektori (`collectors/`), gradovi, naredbeni redak |
 | `scripts/`           | Bash skripte za prikupljanje i pokretanje                         |
 | `tests/`             | pytest testovi i primjeri stvarnih podataka (`tests/fixtures/`)   |
-| `api/`               | REST API i SSE                                                    |
+| `src/zrakhr/api.py`  | REST API (FastAPI), pokreće ga `zrakhr serve`                     |
 | `web/`               | web dashboard                                                     |
 | `docs/`              | izvješća za kontrolne točke i dokumentacija                       |
 | `.github/workflows/` | provjere, satno prikupljanje i objava dashboarda                  |
@@ -155,6 +155,7 @@ zrakhr fetch --city "Slavonski Brod"
 zrakhr stations                  # postaje u bazi; --source dhmz|azo|... za jedan izvor
 zrakhr import --raw-dir data/raw # učitava arhivu sirovih odgovora u bazu
 zrakhr check                     # jesu li jučer u bazi svi sati mjerenja i sve prognoze
+zrakhr serve                     # REST API na http://127.0.0.1:8000, dokumentacija na /docs
 zrakhr live                      # snimka zadnjih mjerenja za dashboard, data/live/latest.json
 ```
 
@@ -211,6 +212,24 @@ pytest
 ```
 
 Virtualno okruženje se isključuje naredbom `deactivate`.
+
+### REST API
+
+`zrakhr serve` pokreće REST API nad bazom (zadano `data/zrakhr.db`, `--port` i `--host` za
+drugu adresu). Interaktivna dokumentacija (OpenAPI) je na `/docs`, a shema na `/openapi.json`.
+Sva vremena su u UTC-u (`2026-12-01T06:00:00Z`), a `from` i `to` moraju imati vremensku zonu.
+
+| Endpoint                                                  | Što vraća                                                                     |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `GET /stations?source=&city=`                             | postaje s gradom i, za AZO, najbližom DHMZ-ovom postajom (`weather_station_id`) |
+| `GET /cities`                                             | gradovi projekta sa središtem                                                 |
+| `GET /measurements?station=\|city=&metric=&from=&to=`     | mjerenja postaje ili svih postaja grada, u stranicama (`limit`, `offset`)    |
+| `GET /measurements.csv?...`                               | isti upit kao CSV, s izvorom i nazivom postaje                                |
+| `GET /forecasts?city=&metric=&issued=`                    | jedno pokretanje prognoze za grad, zadano zadnje                              |
+| `GET /search?q=`                                          | gradovi i postaje po dijelu naziva, bez obzira na dijakritike (`gric`)       |
+
+Bez `from` i `to` mjerenja su za zadnja 24 sata. API samo čita bazu; puni je prikupljanje ili
+`zrakhr import`.
 
 ## Prikupljanje podataka
 

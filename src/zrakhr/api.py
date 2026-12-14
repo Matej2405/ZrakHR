@@ -1,0 +1,272 @@
+"""REST API nad bazom: postaje, gradovi, mjerenja, prognoze, pretraga i CSV izvoz.
+
+Pokreće se naredbom ``zrakhr serve``; dokumentacija (OpenAPI) je na /docs. API samo čita bazu,
+a puni je prikupljanje (``zrakhr collect``, ``zrakhr fetch``) ili ``zrakhr import``. Sva vremena
+su u UTC-u u obliku 2026-11-17T22:00:00Z, kao u bazi.
+"""
+
+import csv
+import io
+import sqlite3
+import unicodedata
+from collections.abc import Iterator
+from contextlib import closing
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import Response
+from pydantic import BaseModel, ConfigDict
+
+from zrakhr import db
+from zrakhr.cities import CITIES
+
+# Zadani raspon mjerenja kad from i to nisu zadani
+DEFAULT_RANGE = timedelta(hours=24)
+MAX_PAGE = 10_000
+# CSV izvoz nema stranice, pa ima gornju granicu; to je oko godinu dana satnih podataka 11 postaja
+MAX_CSV_ROWS = 100_000
+SEARCH_LIMIT = 20
+
+router = APIRouter()
+
+
+class Model(BaseModel):
+    """Opisi polja (docstring ispod polja) idu u OpenAPI shemu."""
+
+    model_config = ConfigDict(use_attribute_docstrings=True)
+
+
+class StationOut(Model):
+    id: int
+    source: str
+    external_id: str
+    name: str
+    lat: float | None
+    lon: float | None
+    city: str | None
+    weather_station_id: int | None = None
+    """Samo za AZO-ove postaje: id najbliže DHMZ-ove postaje (vrijeme uz kvalitetu zraka)."""
+
+
+class CityOut(Model):
+    name: str
+    lat: float
+    lon: float
+
+
+class MeasurementOut(Model):
+    station_id: int
+    metric: str
+    observed_at: str
+    value: float
+    unit: str
+
+
+class MeasurementPage(Model):
+    total: int
+    """Broj mjerenja za upit, bez obzira na stranicu."""
+    limit: int
+    offset: int
+    items: list[MeasurementOut]
+
+
+class ForecastOut(Model):
+    source: str
+    metric: str
+    valid_time: str
+    lead_hours: int
+    value: float
+    unit: str
+
+
+class ForecastRun(Model):
+    city: str
+    issue_time: str | None
+    """Vrijeme izdavanja prognoze; None ako za grad još nema prognoze."""
+    items: list[ForecastOut]
+
+
+class SearchResult(Model):
+    cities: list[CityOut]
+    stations: list[StationOut]
+
+
+STATION_COLUMNS = "s.id, s.source, s.external_id, s.name, s.lat, s.lon, s.city, s.weather_station_id"
+
+
+def get_conn(request: Request) -> Iterator[sqlite3.Connection]:
+    """Veza na bazu za jedan zahtjev; FastAPI je može koristiti iz drugog threada, pa nije vezana uz thread."""
+    conn = sqlite3.connect(request.app.state.db_path, check_same_thread=False)
+    conn.row_factory = sqlite3.Row
+    try:
+        yield conn
+    finally:
+        conn.close()
+
+
+Conn = Annotated[sqlite3.Connection, Depends(get_conn)]
+
+
+def create_app(db_path: Path = db.DEFAULT_PATH) -> FastAPI:
+    """Aplikacija nad zadanom bazom; baza i tablice se stvaraju ako ne postoje."""
+    with closing(db.connect(db_path)):
+        pass
+    app = FastAPI(
+        title="ZrakHR API",
+        description="Mjerenja vremena (DHMZ) i kvalitete zraka (AZO) te Open-Meteo prognoze za "
+                    "hrvatske gradove. Vremena su u UTC-u.",
+        version="0.1.0",
+    )
+    app.state.db_path = db_path
+    # Podaci su javni i samo se čitaju, pa ih dashboard smije dohvaćati s bilo koje adrese
+    app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET"])
+    app.include_router(router)
+    return app
+
+
+def _station(row: sqlite3.Row) -> StationOut:
+    return StationOut(**dict(row))
+
+
+def _city(name: str) -> CityOut:
+    city = CITIES[name]
+    return CityOut(name=city.name, lat=city.latitude, lon=city.longitude)
+
+
+def _require_city(name: str) -> str:
+    if name not in CITIES:
+        raise HTTPException(404, f"nepoznat grad {name!r}; gradovi su na /cities")
+    return name
+
+
+@router.get("/stations", response_model=list[StationOut], tags=["postaje"])
+def stations(conn: Conn, source: Annotated[str | None, Query(description="npr. dhmz ili azo")] = None,
+             city: str | None = None) -> list[StationOut]:
+    """Sve poznate postaje, po izvoru i nazivu; source i city sužavaju popis."""
+    query = f"SELECT {STATION_COLUMNS} FROM stations AS s WHERE 1 = 1"
+    params: list[str] = []
+    if source is not None:
+        query += " AND s.source = ?"
+        params.append(source)
+    if city is not None:
+        query += " AND s.city = ?"
+        params.append(_require_city(city))
+    return [_station(row) for row in conn.execute(query + " ORDER BY s.source, s.name", params)]
+
+
+@router.get("/cities", response_model=list[CityOut], tags=["postaje"])
+def cities() -> list[CityOut]:
+    """Gradovi projekta sa središtem; postaje grada daje /stations?city=."""
+    return [_city(name) for name in CITIES]
+
+
+def _measurement_query(station: int | None, city: str | None, metric: str | None,
+                       start: datetime | None, end: datetime | None) -> tuple[str, list[object]]:
+    """FROM i WHERE za mjerenja jedne postaje ili svih postaja grada u rasponu [from, to)."""
+    if (station is None) == (city is None):
+        raise HTTPException(422, "zadaj točno jedno od: station, city")
+    end = end or datetime.now(timezone.utc)
+    start = start or end - DEFAULT_RANGE
+    if start.tzinfo is None or end.tzinfo is None:
+        raise HTTPException(422, "from i to moraju imati vremensku zonu, npr. 2026-12-01T00:00:00Z")
+    if start >= end:
+        raise HTTPException(422, "from mora biti prije to")
+    sql = (" FROM measurements AS m JOIN stations AS s ON s.id = m.station_id"
+           " WHERE m.observed_at >= ? AND m.observed_at < ?")
+    params: list[object] = [db.utc(start), db.utc(end)]
+    if station is not None:
+        sql += " AND m.station_id = ?"
+        params.append(station)
+    else:
+        sql += " AND s.city = ?"
+        params.append(_require_city(str(city)))
+    if metric is not None:
+        sql += " AND m.metric = ?"
+        params.append(metric)
+    return sql, params
+
+
+From = Annotated[datetime | None, Query(alias="from", description="početak (uključen), zadano: to − 24 h")]
+To = Annotated[datetime | None, Query(alias="to", description="kraj (nije uključen), zadano: sada")]
+StationParam = Annotated[int | None, Query(description="id postaje iz /stations")]
+CityParam = Annotated[str | None, Query(description="naziv grada iz /cities: sve postaje grada")]
+MetricParam = Annotated[str | None, Query(description="npr. pm10, temperature_2m")]
+
+
+@router.get("/measurements", response_model=MeasurementPage, tags=["mjerenja"])
+def measurements(conn: Conn, station: StationParam = None, city: CityParam = None,
+                 metric: MetricParam = None, start: From = None, end: To = None,
+                 limit: Annotated[int, Query(ge=1, le=MAX_PAGE)] = 1000,
+                 offset: Annotated[int, Query(ge=0)] = 0) -> MeasurementPage:
+    """Mjerenja jedne postaje (station) ili grada (city) u rasponu, po vremenu, u stranicama."""
+    sql, params = _measurement_query(station, city, metric, start, end)
+    total = conn.execute("SELECT count(*)" + sql, params).fetchone()[0]
+    rows = conn.execute(
+        "SELECT m.station_id, m.metric, m.observed_at, m.value, m.unit" + sql
+        + " ORDER BY m.observed_at, m.station_id, m.metric LIMIT ? OFFSET ?", [*params, limit, offset])
+    return MeasurementPage(total=total, limit=limit, offset=offset,
+                           items=[MeasurementOut(**dict(row)) for row in rows])
+
+
+@router.get("/measurements.csv", tags=["mjerenja"], response_class=Response,
+            responses={200: {"content": {"text/csv": {}}, "description": "CSV s zaglavljem"}})
+def measurements_csv(conn: Conn, station: StationParam = None, city: CityParam = None,
+                     metric: MetricParam = None, start: From = None, end: To = None) -> Response:
+    """Isti upit kao /measurements, kao CSV za tablične programe, s izvorom i nazivom postaje."""
+    sql, params = _measurement_query(station, city, metric, start, end)
+    rows = conn.execute(
+        "SELECT s.source, s.name, m.station_id, m.metric, m.observed_at, m.value, m.unit" + sql
+        + " ORDER BY m.observed_at, m.station_id, m.metric LIMIT ?", [*params, MAX_CSV_ROWS])
+    out = io.StringIO()
+    writer = csv.writer(out, lineterminator="\r\n")
+    writer.writerow(["source", "station", "station_id", "metric", "observed_at", "value", "unit"])
+    writer.writerows(tuple(row) for row in rows)
+    return Response(out.getvalue(), media_type="text/csv; charset=utf-8",
+                    headers={"Content-Disposition": 'attachment; filename="zrakhr-mjerenja.csv"'})
+
+
+@router.get("/forecasts", response_model=ForecastRun, tags=["prognoze"])
+def forecasts(conn: Conn, city: str, metric: MetricParam = None,
+              issued: Annotated[datetime | None, Query(
+                  description="vrijeme izdavanja (puni sat); zadano: zadnja prognoza za grad")] = None,
+              ) -> ForecastRun:
+    """Jedno pokretanje prognoze za grad: sve Open-Meteo prognoze vremena i kvalitete zraka."""
+    _require_city(city)
+    if issued is None:
+        issue_time = conn.execute(
+            "SELECT max(f.issue_time) FROM forecasts AS f JOIN stations AS s ON s.id = f.station_id"
+            " WHERE s.city = ?", (city,)).fetchone()[0]
+    else:
+        if issued.tzinfo is None:
+            raise HTTPException(422, "issued mora imati vremensku zonu, npr. 2026-12-01T06:00:00Z")
+        issue_time = db.utc(issued)
+    sql = ("SELECT s.source, f.metric, f.valid_time, f.lead_hours, f.value, f.unit"
+           " FROM forecasts AS f JOIN stations AS s ON s.id = f.station_id"
+           " WHERE s.city = ? AND f.issue_time = ?")
+    params: list[object] = [city, issue_time]
+    if metric is not None:
+        sql += " AND f.metric = ?"
+        params.append(metric)
+    rows = conn.execute(sql + " ORDER BY f.valid_time, s.source, f.metric", params)
+    return ForecastRun(city=city, issue_time=issue_time, items=[ForecastOut(**dict(row)) for row in rows])
+
+
+def _fold(text: str) -> str:
+    """Za pretragu bez obzira na velika slova i dijakritike: 'Grič' -> 'gric'."""
+    decomposed = unicodedata.normalize("NFKD", text.replace("đ", "d").replace("Đ", "D"))
+    return "".join(c for c in decomposed if not unicodedata.combining(c)).casefold()
+
+
+@router.get("/search", response_model=SearchResult, tags=["postaje"])
+def search(conn: Conn, q: Annotated[str, Query(min_length=1, description="dio naziva, npr. gric")]
+           ) -> SearchResult:
+    """Gradovi i postaje čiji naziv (ili oznaka postaje) sadrži q, bez obzira na dijakritike."""
+    needle = _fold(q.strip())
+    found_cities = [_city(name) for name in CITIES if needle in _fold(name)]
+    rows = conn.execute(f"SELECT {STATION_COLUMNS} FROM stations AS s ORDER BY s.name, s.source")
+    found_stations = [_station(row) for row in rows
+                      if needle in _fold(row["name"]) or needle in _fold(row["external_id"])]
+    return SearchResult(cities=found_cities[:SEARCH_LIMIT], stations=found_stations[:SEARCH_LIMIT])
