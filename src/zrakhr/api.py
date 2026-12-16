@@ -29,6 +29,9 @@ MAX_PAGE = 10_000
 # CSV izvoz nema stranice, pa ima gornju granicu; to je oko godinu dana satnih podataka 11 postaja
 MAX_CSV_ROWS = 100_000
 SEARCH_LIMIT = 20
+# Pokretanje koje toliko dugo nije završilo prekinuto je (npr. srušio se proces), pa se broji kao neuspjelo
+STALE_RUN = timedelta(hours=1)
+HEALTH_WINDOW = timedelta(hours=24)
 
 router = APIRouter()
 
@@ -270,3 +273,67 @@ def search(conn: Conn, q: Annotated[str, Query(min_length=1, description="dio na
     found_stations = [_station(row) for row in rows
                       if needle in _fold(row["name"]) or needle in _fold(row["external_id"])]
     return SearchResult(cities=found_cities[:SEARCH_LIMIT], stations=found_stations[:SEARCH_LIMIT])
+
+
+class RunOut(Model):
+    started_at: str
+    finished_at: str | None
+    status: str
+    """ok, failed ili running; running starije od sat vremena smatra se prekinutim."""
+    duration_s: float | None
+    records: int
+    """Novi zapisi u bazi; ponovljeni se ne broje."""
+    rejected: int
+    message: str | None
+    """Poruka o grešci ili djelomičnom neuspjehu."""
+
+
+class SourceHealth(Model):
+    source: str
+    last_run: RunOut | None
+    last_success: RunOut | None
+    runs_24h: int
+    """Završena ili prekinuta pokretanja u zadnja 24 sata; ona koja upravo traju se ne broje."""
+    failed_24h: int
+    success_rate_24h: float | None
+    """Udio uspješnih pokretanja (0 do 1); None ako u zadnja 24 sata nije bilo pokretanja."""
+
+
+class Health(Model):
+    generated_at: str
+    sources: list[SourceHealth]
+
+
+def _run(row: sqlite3.Row | None) -> RunOut | None:
+    if row is None:
+        return None
+    duration = None
+    if row["finished_at"] is not None:
+        duration = (datetime.fromisoformat(row["finished_at"]) - datetime.fromisoformat(row["started_at"])).total_seconds()
+    return RunOut(started_at=row["started_at"], finished_at=row["finished_at"], status=row["status"],
+                  duration_s=duration, records=row["records"], rejected=row["rejected"], message=row["message"])
+
+
+@router.get("/health", response_model=Health, tags=["stanje"])
+def health(conn: Conn) -> Health:
+    """Stanje prikupljanja po izvoru: zadnje i zadnje uspješno pokretanje te uspješnost u zadnja 24 sata.
+
+    Čita tablicu collection_runs, pa pokazuje pokretanja koja su pisala u ovu bazu.
+    """
+    now = datetime.now(timezone.utc)
+    stale, since = db.utc(now - STALE_RUN), db.utc(now - HEALTH_WINDOW)
+    columns = "started_at, finished_at, status, records, rejected, message"
+    sources = []
+    for source in db.SOURCES:
+        last = conn.execute(f"SELECT {columns} FROM collection_runs WHERE source = ? ORDER BY started_at DESC, id DESC"
+                            " LIMIT 1", (source,)).fetchone()
+        last_ok = conn.execute(f"SELECT {columns} FROM collection_runs WHERE source = ? AND status = 'ok'"
+                               " ORDER BY started_at DESC, id DESC LIMIT 1", (source,)).fetchone()
+        runs, failed = conn.execute(
+            "SELECT count(*), coalesce(sum(status = 'failed' OR status = 'running'), 0) FROM collection_runs"
+            " WHERE source = ? AND started_at >= ? AND (status != 'running' OR started_at < ?)",
+            (source, since, stale)).fetchone()
+        sources.append(SourceHealth(source=source, last_run=_run(last), last_success=_run(last_ok), runs_24h=runs,
+                                    failed_24h=failed, success_rate_24h=(runs - failed) / runs if runs else None))
+    return Health(generated_at=db.utc(now), sources=sources)
+

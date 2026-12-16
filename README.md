@@ -230,9 +230,15 @@ Sva vremena su u UTC-u (`2026-12-01T06:00:00Z`), a `from` i `to` moraju imati vr
 | `GET /measurements.csv?...`                               | isti upit kao CSV, s izvorom i nazivom postaje                                |
 | `GET /forecasts?city=&metric=&issued=`                    | jedno pokretanje prognoze za grad, zadano zadnje                              |
 | `GET /search?q=`                                          | gradovi i postaje po dijelu naziva, bez obzira na dijakritike (`gric`)       |
+| `GET /health`                                             | po izvoru zadnje i zadnje uspješno prikupljanje te uspješnost u zadnja 24 h   |
 
 Bez `from` i `to` mjerenja su za zadnja 24 sata. API samo čita bazu; puni je prikupljanje ili
 `zrakhr import`.
+
+`/health` čita tablicu `collection_runs`, u koju svako prikupljanje upisuje početak, kraj, status,
+broj novih zapisa i grešku. Zato pokazuje stanje samo kad API i prikupljanje koriste istu bazu
+(npr. cron na istom računalu); baza izgrađena s `zrakhr import` nema pokretanja. Pokretanje koje
+nije završilo ni nakon sat vremena broji se kao neuspjelo.
 
 ## Prikupljanje podataka
 
