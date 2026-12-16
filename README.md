@@ -247,6 +247,7 @@ Sva vremena su u UTC-u (`2026-12-01T06:00:00Z`), a `from` i `to` moraju imati vr
 | `GET /search?q=`                                          | gradovi i postaje po dijelu naziva, bez obzira na dijakritike (`gric`)       |
 | `GET /health`                                             | po izvoru zadnje i zadnje uspješno prikupljanje te uspješnost u zadnja 24 h   |
 | `GET /quality?from=&to=&source=`                          | po postaji sati s mjerenjima, praznine i sumnjive vrijednosti (kao `quality`) |
+| `GET /events`                                             | Server-Sent Events: događaj `collection` po završenom prikupljanju            |
 
 Bez `from` i `to` mjerenja su za zadnja 24 sata. API samo čita bazu; puni je prikupljanje ili
 `zrakhr import`.
@@ -255,6 +256,12 @@ Bez `from` i `to` mjerenja su za zadnja 24 sata. API samo čita bazu; puni je pr
 broj novih zapisa i grešku. Zato pokazuje stanje samo kad API i prikupljanje koriste istu bazu
 (npr. cron na istom računalu); baza izgrađena s `zrakhr import` nema pokretanja. Pokretanje koje
 nije završilo ni nakon sat vremena broji se kao neuspjelo.
+
+`/events` je tok za `EventSource` u pregledniku: nekoliko sekundi nakon svakog prikupljanja koje
+piše u bazu API-ja stiže događaj `collection` s retkom iz `collection_runs` (izvor, status, broj
+novih zapisa), pa dashboard zna kad treba osvježiti podatke. Nakon prekida preglednik se sam
+spaja ponovno i dobiva propuštene događaje (`Last-Event-ID`), a svakih 15 s stiže komentar da
+veza ostane otvorena.
 
 ## Prikupljanje podataka
 

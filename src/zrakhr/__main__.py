@@ -306,7 +306,8 @@ def cmd_serve(args: argparse.Namespace) -> int:
 
     from zrakhr.api import create_app
 
-    uvicorn.run(create_app(args.db), host=args.host, port=args.port,
+    # Otvorene /events veze ne smiju zauvijek zadržati gašenje poslužitelja
+    uvicorn.run(create_app(args.db), host=args.host, port=args.port, timeout_graceful_shutdown=5,
                 log_level="info" if args.verbose else "warning")
     return 0
 
