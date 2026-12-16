@@ -134,7 +134,8 @@ def test_search_ignores_case_and_diacritics(client: TestClient) -> None:
 def test_openapi_documents_every_endpoint(client: TestClient) -> None:
     paths = client.get("/openapi.json").json()["paths"]
 
-    assert set(paths) >= {"/stations", "/cities", "/measurements", "/measurements.csv", "/forecasts", "/search"}
+    assert set(paths) >= {"/stations", "/cities", "/measurements", "/measurements.csv", "/forecasts", "/search",
+                          "/health", "/quality", "/events"}
     assert client.get("/docs").status_code == 200
 
 
