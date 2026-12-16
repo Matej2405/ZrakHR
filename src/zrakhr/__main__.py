@@ -270,6 +270,17 @@ def cmd_stations(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_serve(args: argparse.Namespace) -> int:
+    """Pokreće REST API nad bazom; dokumentacija je na http://<host>:<port>/docs."""
+    import uvicorn  # samo ova naredba treba poslužitelj
+
+    from zrakhr.api import create_app
+
+    uvicorn.run(create_app(args.db), host=args.host, port=args.port,
+                log_level="info" if args.verbose else "warning")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Definira naredbe i argumente CLI-ja."""
     # Opcije zajedničke svim naredbama, da rade i iza naziva naredbe (zrakhr collect -v ...)
@@ -317,6 +328,12 @@ def build_parser() -> argparse.ArgumentParser:
     snapshot.add_argument("--out", type=Path, default=Path("data/live/latest.json"),
                           help="izlazna datoteka (zadano: data/live/latest.json)")
     snapshot.set_defaults(func=cmd_live)
+
+    serve = commands.add_parser("serve", parents=[common], help="pokreni REST API (dokumentacija na /docs)")
+    serve.add_argument("--host", default="127.0.0.1",
+                       help="adresa poslužitelja; 0.0.0.0 za pristup s drugih računala (zadano: 127.0.0.1)")
+    serve.add_argument("--port", type=int, default=8000, help="port (zadano: 8000)")
+    serve.set_defaults(func=cmd_serve)
 
     stations = commands.add_parser("stations", parents=[common], help="ispiši postaje poznate bazi")
     stations.add_argument("--source", choices=db.SOURCES, help="samo postaje ovog izvora")
