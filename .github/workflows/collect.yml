@@ -55,12 +55,16 @@ jobs:
       - run: scripts/collect.sh "$WHAT" data-branch
       # Snimka zadnjih mjerenja za dashboard (#61). Baza se gradi iz cijele arhive, pa snimka ima
       # oba izvora i kad je ovo pokretanje donijelo samo jedan. Dashboard je čita izravno s
-      # raw.githubusercontent.com, pa se osvježava bez novog deploya.
+      # raw.githubusercontent.com, pa se osvježava bez novog deploya. Import vraća 1 i kad nije
+      # učitao samo neku datoteku arhive; snimka se tada svejedno piše, a korak ostaje crven (#81).
       - name: Live snapshot for the dashboard
         if: ${{ !cancelled() && (env.WHAT == 'dhmz' || env.WHAT == 'azo') }}
         run: |
-          python -m zrakhr import --raw-dir data-branch/raw --db "$RUNNER_TEMP/live.db"
+          status=0
+          python -m zrakhr import --raw-dir data-branch/raw --db "$RUNNER_TEMP/live.db" || status=$?
+          if (( status > 1 )); then exit "$status"; fi
           python -m zrakhr live --db "$RUNNER_TEMP/live.db" --out data-branch/live/latest.json
+          exit "$status"
       # Sprema i kad prikupljanje djelomično padne (jedan grad bez prognoze, neobradiv DHMZ feed
       # spremljen kao *_neobradeno.xml), da te datoteke ne propadnu; job svejedno ostaje crven
       - name: Commit to the data branch
