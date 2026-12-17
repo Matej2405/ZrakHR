@@ -10,6 +10,7 @@ import csv
 import dataclasses
 import io
 import json
+import secrets
 import sqlite3
 import threading
 import time
@@ -25,6 +26,7 @@ from typing import Annotated, Any, Literal
 from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response, StreamingResponse
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, ConfigDict, Field
 
 from zrakhr import backfill, db, quality
@@ -139,10 +141,12 @@ def get_conn(request: Request) -> Iterator[sqlite3.Connection]:
 Conn = Annotated[sqlite3.Connection, Depends(get_conn)]
 
 
-def create_app(db_path: Path = db.DEFAULT_PATH, raw_dir: Path = Path("data/raw")) -> FastAPI:
+def create_app(db_path: Path = db.DEFAULT_PATH, raw_dir: Path = Path("data/raw"),
+               backfill_token: str | None = None) -> FastAPI:
     """Aplikacija nad zadanom bazom; baza i tablice se stvaraju ako ne postoje.
 
-    raw_dir je mapa za sirove odgovore poslova dohvata unatrag (POST /backfill).
+    raw_dir je mapa za sirove odgovore poslova dohvata unatrag (POST /backfill). Uz backfill_token
+    (na javnom poslužitelju) POST /backfill traži zaglavlje Authorization: Bearer <token>.
     """
     with closing(db.connect(db_path)):
         pass
@@ -154,11 +158,12 @@ def create_app(db_path: Path = db.DEFAULT_PATH, raw_dir: Path = Path("data/raw")
     )
     app.state.db_path = db_path
     app.state.raw_dir = raw_dir
+    app.state.backfill_token = backfill_token
     app.state.jobs = {}
     app.state.jobs_lock = threading.Lock()
     app.state.backfill_executor = ThreadPoolExecutor(max_workers=1)
     app.add_middleware(CORSMiddleware, allow_origins=DASHBOARD_ORIGINS, allow_methods=["GET", "POST"],
-                       allow_headers=["Content-Type"])
+                       allow_headers=["Content-Type", "Authorization"])
     app.include_router(router)
     return app
 
@@ -500,13 +505,23 @@ def _run_job(app: FastAPI, job_id: str) -> None:
         jobs[job_id] = jobs[job_id].model_copy(update=update)
 
 
+BackfillAuth = Annotated[HTTPAuthorizationCredentials | None, Depends(HTTPBearer(
+    auto_error=False, description="token iz ZRAKHR_BACKFILL_TOKEN; traži ga samo poslužitelj koji ga ima"))]
+
+
 @router.post("/backfill", response_model=BackfillJob, status_code=202, tags=["prikupljanje"])
-def start_backfill(request: Request, body: BackfillRequest) -> BackfillJob:
+def start_backfill(request: Request, body: BackfillRequest, credentials: BackfillAuth) -> BackfillJob:
     """Pokreće dohvat AZO-ove povijesti grada za dane koji u bazi nisu potpuni; stanje daje GET /backfill/{id}.
 
     Odjednom radi najviše jedan posao (dok traje, novi zahtjev dobiva 409), a razdoblje je najviše
     92 dana. Već spremljeni dani se ne dohvaćaju ponovno, a ponovljeni zapisi se ne spremaju dvaput.
+    Javni poslužitelj (postavljen ZRAKHR_BACKFILL_TOKEN) traži Authorization: Bearer <token>.
     """
+    token = request.app.state.backfill_token
+    if token is not None and (
+            credentials is None or not secrets.compare_digest(credentials.credentials.encode(), token.encode())):
+        raise HTTPException(401, "POST /backfill traži token: Authorization: Bearer <token>",
+                            headers={"WWW-Authenticate": "Bearer"})
     _require_city(body.city)
     today = datetime.now(timezone.utc).astimezone(AZO_TIMEZONE).date()
     end = body.end or today

@@ -18,6 +18,8 @@ data/raw/*
 !data/raw/.gitkeep
 data/live/
 *.db
+*.db-wal
+*.db-shm
 
 # macOS
 .DS_Store

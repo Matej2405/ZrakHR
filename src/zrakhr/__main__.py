@@ -6,6 +6,7 @@ Izlazni kodovi: 0 ako je sve uspjelo, 1 ako izvor nije uspio, 2 za pogrešnu upo
 import argparse
 import json
 import logging
+import os
 import sys
 import xml.etree.ElementTree as ET
 from contextlib import closing
@@ -327,8 +328,10 @@ def cmd_serve(args: argparse.Namespace) -> int:
 
     from zrakhr.api import create_app
 
+    # Token za POST /backfill dolazi iz okoline (na Fly.io kao secret), da se ne vidi u popisu procesa
+    app = create_app(args.db, args.raw_dir, os.environ.get("ZRAKHR_BACKFILL_TOKEN") or None)
     # Otvorene /events veze ne smiju zauvijek zadržati gašenje poslužitelja
-    uvicorn.run(create_app(args.db, args.raw_dir), host=args.host, port=args.port, timeout_graceful_shutdown=5,
+    uvicorn.run(app, host=args.host, port=args.port, timeout_graceful_shutdown=5,
                 log_level="info" if args.verbose else "warning")
     return 0
 
