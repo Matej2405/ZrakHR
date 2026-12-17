@@ -91,6 +91,13 @@ def test_wrong_measurement_queries_are_rejected(client: TestClient, params: dict
     assert client.get("/measurements", params=params).status_code == 422
 
 
+def test_quality_range_is_at_most_31_days(client: TestClient) -> None:
+    """Izvještaj prolazi svaki sat raspona za svaku postaju, pa dulji raspon odbija prije računanja."""
+    month = {"from": "2026-11-01T00:00:00Z", "to": "2026-12-02T00:00:00Z"}
+    assert client.get("/quality", params=month).status_code == 200
+    assert client.get("/quality", params={**month, "to": "2026-12-02T00:00:01Z"}).status_code == 422
+
+
 def test_unknown_city_is_404(client: TestClient) -> None:
     assert client.get("/measurements", params={"city": "Pula"}).status_code == 404
     assert client.get("/forecasts", params={"city": "Pula"}).status_code == 404

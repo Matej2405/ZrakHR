@@ -31,6 +31,8 @@ DEFAULT_RANGE = timedelta(hours=24)
 MAX_PAGE = 10_000
 # CSV izvoz nema stranice, pa ima gornju granicu; to je oko godinu dana satnih podataka 11 postaja
 MAX_CSV_ROWS = 100_000
+# /quality prolazi svaki sat raspona za svaku postaju, pa i raspon ima gornju granicu
+MAX_QUALITY_RANGE = timedelta(days=31)
 SEARCH_LIMIT = 20
 # Pokretanje koje toliko dugo nije završilo prekinuto je (npr. srušio se proces), pa se broji kao neuspjelo
 STALE_RUN = timedelta(hours=1)
@@ -359,11 +361,14 @@ def health(conn: Conn) -> Health:
 def quality_stats(conn: Conn, start: From = None, end: To = None,
                   source: Annotated[str | None, Query(description="dhmz ili azo")] = None,
                   ) -> list[quality.StationQuality]:
-    """Po postaji: sati s mjerenjima, praznine i sumnjive vrijednosti u rasponu (zadano zadnja 24 h).
+    """Po postaji: sati s mjerenjima, praznine i sumnjive vrijednosti u rasponu (zadano zadnja 24 h,
+    najviše 31 dan).
 
     Sumnjiva je vrijednost izvan fizičkog raspona ili s |z| > 4 prema prethodna 24 sata iste metrike.
     """
     start, end = _time_range(start, end)
+    if end - start > MAX_QUALITY_RANGE:
+        raise HTTPException(422, "raspon za /quality smije biti najviše 31 dan")
     if source is not None and db.SOURCES.get(source) != "measurement":
         raise HTTPException(422, "source mora biti izvor mjerenja: dhmz ili azo")
     return quality.quality_report(conn, start, end, source)
