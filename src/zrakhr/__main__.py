@@ -15,7 +15,7 @@ from typing import Any
 
 import requests
 
-from zrakhr import archive, db, live, matching, quality
+from zrakhr import archive, backfill, db, live, matching, quality
 from zrakhr.cities import CITIES, City
 from zrakhr.collectors import (
     AzoCollector,
@@ -198,6 +198,27 @@ def collect_azo(args: argparse.Namespace) -> int:
     return 1 if failed else 0
 
 
+def cmd_backfill(args: argparse.Namespace) -> int:
+    """Dohvaća AZO-ovu povijest grada za dane od --from do --to koji u bazi nisu potpuni.
+
+    Vraća 1 ako neki niz nije dohvaćen i 2 za pogrešnu upotrebu.
+    """
+    today = datetime.now(timezone.utc).astimezone(AZO_TIMEZONE).date()
+    end = args.end or today
+    if not args.start <= end <= today:
+        logger.error("treba vrijediti --from <= --to <= danas (%s)", today)
+        return 2
+    with closing(db.connect(args.db)) as conn:
+        result = backfill.run_backfill(conn, args.city, args.start, end, args.raw_dir)
+    print(f"azo {result.city} {result.start} do {result.end}: nizovi {result.series} (već potpunih "
+          f"{result.complete}), dohvaćeni dani {result.days}, zapisi {result.records}, odbačene vrijednosti "
+          f"{result.rejected}, novih u bazi {result.stored}"
+          + (f", nedohvaćeni nizovi {', '.join(result.failed)}" if result.failed else ""))
+    if result.raw_path:
+        print(f"  sirovi odgovor: {result.raw_path}")
+    return 1 if result.failed else 0
+
+
 def cmd_db_init(args: argparse.Namespace) -> int:
     """Stvara bazu i tablice; na postojećoj bazi ništa ne mijenja."""
     with closing(db.connect(args.db)) as conn:
@@ -307,7 +328,7 @@ def cmd_serve(args: argparse.Namespace) -> int:
     from zrakhr.api import create_app
 
     # Otvorene /events veze ne smiju zauvijek zadržati gašenje poslužitelja
-    uvicorn.run(create_app(args.db), host=args.host, port=args.port, timeout_graceful_shutdown=5,
+    uvicorn.run(create_app(args.db, args.raw_dir), host=args.host, port=args.port, timeout_graceful_shutdown=5,
                 log_level="info" if args.verbose else "warning")
     return 0
 
@@ -360,6 +381,18 @@ def build_parser() -> argparse.ArgumentParser:
                           help="izlazna datoteka (zadano: data/live/latest.json)")
     snapshot.set_defaults(func=cmd_live)
 
+    history = commands.add_parser("backfill", parents=[common],
+                                  help="dohvati AZO-ovu povijest grada za dane koji u bazi nisu potpuni")
+    history.add_argument("--source", choices=("azo",), default="azo",
+                         help="izvor s poviješću; DHMZ objavljuje samo tekući sat (zadano: azo)")
+    history.add_argument("--city", required=True, choices=CITIES, help="naziv grada")
+    history.add_argument("--from", dest="start", required=True, type=date.fromisoformat,
+                         help="prvi dan (lokalno vrijeme), npr. 2026-11-01")
+    history.add_argument("--to", dest="end", type=date.fromisoformat, help="zadnji dan, uključen (zadano: danas)")
+    history.add_argument("--raw-dir", type=Path, default=Path("data/raw"),
+                         help="mapa za sirove odgovore (zadano: data/raw)")
+    history.set_defaults(func=cmd_backfill)
+
     report = commands.add_parser("quality", parents=[common],
                                  help="sati bez mjerenja i sumnjive vrijednosti po postaji")
     report.add_argument("--from", dest="start", type=date.fromisoformat,
@@ -374,6 +407,8 @@ def build_parser() -> argparse.ArgumentParser:
     serve.add_argument("--host", default="127.0.0.1",
                        help="adresa poslužitelja; 0.0.0.0 za pristup s drugih računala (zadano: 127.0.0.1)")
     serve.add_argument("--port", type=int, default=8000, help="port (zadano: 8000)")
+    serve.add_argument("--raw-dir", type=Path, default=Path("data/raw"),
+                       help="mapa za sirove odgovore dohvata unatrag, POST /backfill (zadano: data/raw)")
     serve.set_defaults(func=cmd_serve)
 
     stations = commands.add_parser("stations", parents=[common], help="ispiši postaje poznate bazi")
