@@ -49,9 +49,13 @@ EVENTS_HEARTBEAT_S = 15.0
 EVENTS_SETTLE = timedelta(seconds=2)
 EVENTS_RETRY_MS = 5000
 
-# POST /backfill: najdulje razdoblje jednog zahtjeva; poslovi idu jedan po jedan, jer portal AZO-a
-# odbija prečeste upite
+# POST /backfill: najdulje razdoblje jednog zahtjeva; odjednom postoji najviše jedan posao, jer
+# portal AZO-a odbija prečeste upite
 MAX_BACKFILL_DAYS = 92
+
+# Preglednik smije slati zahtjeve samo sa stranica dashboarda (GitHub Pages, Vite dev i preview), da
+# druga otvorena stranica ne može pokrenuti backfill; curl i skripte CORS ionako ne gledaju
+DASHBOARD_ORIGINS = ["https://matej2405.github.io", "http://localhost:5173", "http://localhost:4173"]
 
 router = APIRouter()
 
@@ -151,8 +155,7 @@ def create_app(db_path: Path = db.DEFAULT_PATH, raw_dir: Path = Path("data/raw")
     app.state.jobs = {}
     app.state.jobs_lock = threading.Lock()
     app.state.backfill_executor = ThreadPoolExecutor(max_workers=1)
-    # Podaci su javni, pa ih dashboard smije dohvaćati s bilo koje adrese; POST samo za /backfill
-    app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST"],
+    app.add_middleware(CORSMiddleware, allow_origins=DASHBOARD_ORIGINS, allow_methods=["GET", "POST"],
                        allow_headers=["Content-Type"])
     app.include_router(router)
     return app
@@ -496,8 +499,8 @@ def _run_job(app: FastAPI, job_id: str) -> None:
 def start_backfill(request: Request, body: BackfillRequest) -> BackfillJob:
     """Pokreće dohvat AZO-ove povijesti grada za dane koji u bazi nisu potpuni; stanje daje GET /backfill/{id}.
 
-    Poslovi se izvode jedan po jedan, a razdoblje je najviše 92 dana. Već spremljeni dani se ne
-    dohvaćaju ponovno, a ponovljeni zapisi se ne spremaju dvaput.
+    Odjednom radi najviše jedan posao (dok traje, novi zahtjev dobiva 409), a razdoblje je najviše
+    92 dana. Već spremljeni dani se ne dohvaćaju ponovno, a ponovljeni zapisi se ne spremaju dvaput.
     """
     _require_city(body.city)
     today = datetime.now(timezone.utc).astimezone(AZO_TIMEZONE).date()
@@ -509,6 +512,9 @@ def start_backfill(request: Request, body: BackfillRequest) -> BackfillJob:
     app = request.app
     job = BackfillJob(id=uuid.uuid4().hex, status="queued", city=body.city, start=body.start, end=end)
     with app.state.jobs_lock:
+        active = next((j for j in app.state.jobs.values() if j.status in ("queued", "running")), None)
+        if active is not None:
+            raise HTTPException(409, f"backfill {active.id} još nije završio; stanje daje GET /backfill/{active.id}")
         app.state.jobs[job.id] = job
     app.state.backfill_executor.submit(_run_job, app, job.id)
     return job

@@ -229,8 +229,10 @@ portalu nedostaje sat ili ima odbačenu vrijednost ostaje nepotpun i dohvaća se
 
 Isto radi `POST /backfill` s tijelom `{"city": "Zagreb", "from": "2026-11-01", "to": "2026-11-30"}`:
 odgovor `202` nosi `id` posla, a `GET /backfill/{id}` stanje (`queued`, `running`, `done` ili
-`failed`) i ishod. Poslovi se izvode jedan po jedan, razdoblje je najviše 92 dana, a popis
-poslova se čuva samo dok poslužitelj radi.
+`failed`) i ishod. Odjednom radi najviše jedan posao (dok traje, novi zahtjev dobiva `409` s
+`id`-om tog posla), razdoblje je najviše 92 dana, a popis poslova se čuva samo dok poslužitelj radi.
+Iz preglednika API prima zahtjeve samo sa stranica dashboarda (GitHub Pages te `localhost:5173` i
+`localhost:4173` za lokalni razvoj).
 
 ### Kvaliteta mjerenja
 

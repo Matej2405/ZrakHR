@@ -118,6 +118,39 @@ def test_backfill_job_through_the_api(tmp_path: Path, portal: list[Any]) -> None
     with sqlite3.connect(tmp_path / "zrakhr.db") as conn:
         assert conn.execute("SELECT source, status FROM collection_runs").fetchall() == [("azo", "ok")]
 
+    # Završen posao ne priječi sljedeći
+    again = client.post("/backfill", json={"city": "Split", "from": "2026-11-01", "to": "2026-11-30"})
+    assert again.status_code == 202
+    assert wait_for(client, again.json()["id"])["status"] == "done"
+
+
+def test_only_one_backfill_at_a_time(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Dok jedan posao čeka ili radi, novi se odbija, pa red i upiti prema portalu ne rastu bez granice."""
+    app = create_app(tmp_path / "zrakhr.db")
+    monkeypatch.setattr(app.state.backfill_executor, "submit", lambda *_: None)  # posao ostaje u redu
+    client = TestClient(app)
+    body = {"city": "Split", "from": "2026-11-01", "to": "2026-11-30"}
+
+    first = client.post("/backfill", json=body)
+    second = client.post("/backfill", json=body)
+
+    assert first.status_code == 202
+    assert second.status_code == 409
+    assert first.json()["id"] in second.json()["detail"]
+
+
+@pytest.mark.parametrize(("origin", "allowed"), [
+    ("https://matej2405.github.io", True),
+    ("http://localhost:5173", True),
+    ("https://primjer.com", False),
+])
+def test_only_the_dashboard_may_start_a_backfill_from_a_browser(tmp_path: Path, origin: str, allowed: bool) -> None:
+    """Druga stranica otvorena u pregledniku ne smije pokrenuti dohvat na lokalnom poslužitelju."""
+    preflight = TestClient(create_app(tmp_path / "zrakhr.db")).options("/backfill", headers={
+        "Origin": origin, "Access-Control-Request-Method": "POST", "Access-Control-Request-Headers": "Content-Type"})
+
+    assert preflight.headers.get("access-control-allow-origin") == (origin if allowed else None)
+
 
 @pytest.mark.parametrize("body", [
     {"city": "Split", "from": "2026-11-10", "to": "2026-11-01"},
