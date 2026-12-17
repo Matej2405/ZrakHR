@@ -11,8 +11,12 @@ archive="$data/archive"
 # nije uspio), sljedeće pokretanje pokušava ponovno.
 if [[ ! -f "$data/.imported" ]]; then
   (
-    if [[ ! -d "$archive/.git" ]]; then
-      git clone --quiet --depth 1 --single-branch --branch data https://github.com/Matej2405/ZrakHR.git "$archive"
+    # Klon nastaje u privremenoj mapi i ime arhive dobiva tek kad je potpun, pa se prekinuti klon
+    # ne uvozi kao arhiva, nego se pri sljedećem pokretanju klonira ponovno
+    if [[ ! -d "$archive" ]]; then
+      rm -rf "$archive.tmp"
+      git clone --quiet --depth 1 --single-branch --branch data https://github.com/Matej2405/ZrakHR.git "$archive.tmp"
+      mv "$archive.tmp" "$archive"
     fi
     python -m zrakhr import --raw-dir "$archive/raw" --db "$data/zrakhr.db" && touch "$data/.imported"
   ) &
