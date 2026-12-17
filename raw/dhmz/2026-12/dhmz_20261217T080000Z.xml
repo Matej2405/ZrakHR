@@ -35,6 +35,21 @@
 </Podatci>
 </Grad>
 <Grad autom="1">
+<GradIme>Bosiljevo</GradIme>
+<Lat>45.419</Lat>
+<Lon>15.287 </Lon>
+<Podatci>
+<Temp> 1.9</Temp>
+<Vlaga>0</Vlaga>
+<Tlak>1024.4</Tlak>
+<TlakTend>-0.2</TlakTend>
+<VjetarSmjer>SW</VjetarSmjer>
+<VjetarBrzina> 0.7</VjetarBrzina>
+<Vrijeme>lahor</Vrijeme>
+<VrijemeZnak>-</VrijemeZnak>
+</Podatci>
+</Grad>
+<Grad autom="1">
 <GradIme>Crikvenica</GradIme>
 <Lat>45.173</Lat>
 <Lon>14.689 </Lon>
@@ -46,6 +61,21 @@
 <VjetarSmjer>N</VjetarSmjer>
 <VjetarBrzina> 1.0</VjetarBrzina>
 <Vrijeme>lahor</Vrijeme>
+<VrijemeZnak>-</VrijemeZnak>
+</Podatci>
+</Grad>
+<Grad autom="1">
+<GradIme>Crni Lug - NP Risnjak</GradIme>
+<Lat>45.421</Lat>
+<Lon>14.692 </Lon>
+<Podatci>
+<Temp> 6.4</Temp>
+<Vlaga>98</Vlaga>
+<Tlak>1024.1</Tlak>
+<TlakTend>+0.2</TlakTend>
+<VjetarSmjer>N</VjetarSmjer>
+<VjetarBrzina> 2.2</VjetarBrzina>
+<Vrijeme>povjetarac</Vrijeme>
 <VrijemeZnak>-</VrijemeZnak>
 </Podatci>
 </Grad>
@@ -139,6 +169,21 @@
 <VrijemeZnak>4</VrijemeZnak>
 </Podatci>
 </Grad>
+<Grad autom="1">
+<GradIme>Hrvatska Kostajnica</GradIme>
+<Lat>45.230</Lat>
+<Lon>16.544 </Lon>
+<Podatci>
+<Temp> 0.8</Temp>
+<Vlaga>0</Vlaga>
+<Tlak>1025.1</Tlak>
+<TlakTend>0.0</TlakTend>
+<VjetarSmjer>SW</VjetarSmjer>
+<VjetarBrzina> 1.1</VjetarBrzina>
+<Vrijeme>lahor</Vrijeme>
+<VrijemeZnak>-</VrijemeZnak>
+</Podatci>
+</Grad>
 <Grad autom="0">
 <GradIme>Hvar</GradIme>
 <Lat>43.171</Lat>
@@ -197,6 +242,21 @@
 <VjetarBrzina> 2</VjetarBrzina>
 <Vrijeme>pretežno oblačno</Vrijeme>
 <VrijemeZnak>4</VrijemeZnak>
+</Podatci>
+</Grad>
+<Grad autom="1">
+<GradIme>Koprivnica</GradIme>
+<Lat>46.169</Lat>
+<Lon>16.814 </Lon>
+<Podatci>
+<Temp> 6.8</Temp>
+<Vlaga>0</Vlaga>
+<Tlak>1022.0</Tlak>
+<TlakTend>-0.3</TlakTend>
+<VjetarSmjer>SW</VjetarSmjer>
+<VjetarBrzina> 7.1</VjetarBrzina>
+<Vrijeme>umjeren vjetar</Vrijeme>
+<VrijemeZnak>-</VrijemeZnak>
 </Podatci>
 </Grad>
 <Grad autom="0">
@@ -259,6 +319,21 @@
 <VrijemeZnak>4</VrijemeZnak>
 </Podatci>
 </Grad>
+<Grad autom="1">
+<GradIme>Ličko Lešće</GradIme>
+<Lat>44.81</Lat>
+<Lon>   15.311 </Lon>
+<Podatci>
+<Temp> 7.5</Temp>
+<Vlaga>90</Vlaga>
+<Tlak>1025.6</Tlak>
+<TlakTend>-0.5</TlakTend>
+<VjetarSmjer>SE</VjetarSmjer>
+<VjetarBrzina> 3.4</VjetarBrzina>
+<Vrijeme>slab vjetar</Vrijeme>
+<VrijemeZnak>-</VrijemeZnak>
+</Podatci>
+</Grad>
 <Grad autom="0">
 <GradIme>Makarska</GradIme>
 <Lat>43.288</Lat>
@@ -285,6 +360,36 @@
 <TlakTend>-0.6</TlakTend>
 <VjetarSmjer>S</VjetarSmjer>
 <VjetarBrzina> 3.9</VjetarBrzina>
+<Vrijeme>slab vjetar</Vrijeme>
+<VrijemeZnak>-</VrijemeZnak>
+</Podatci>
+</Grad>
+<Grad autom="1">
+<GradIme>Mali Lošinj - Ćunski</GradIme>
+<Lat>44.565</Lat>
+<Lon>  14.437 </Lon>
+<Podatci>
+<Temp> 12.5</Temp>
+<Vlaga>87</Vlaga>
+<Tlak>1025.8</Tlak>
+<TlakTend>-0.5</TlakTend>
+<VjetarSmjer>SE</VjetarSmjer>
+<VjetarBrzina> 2.3</VjetarBrzina>
+<Vrijeme>povjetarac</Vrijeme>
+<VrijemeZnak>-</VrijemeZnak>
+</Podatci>
+</Grad>
+<Grad autom="1">
+<GradIme>Monte Kope</GradIme>
+<Lat>44.812</Lat>
+<Lon>13.873 </Lon>
+<Podatci>
+<Temp> 11.9</Temp>
+<Vlaga>97</Vlaga>
+<Tlak>1025.1</Tlak>
+<TlakTend>-0.6</TlakTend>
+<VjetarSmjer>S</VjetarSmjer>
+<VjetarBrzina> 3.4</VjetarBrzina>
 <Vrijeme>slab vjetar</Vrijeme>
 <VrijemeZnak>-</VrijemeZnak>
 </Podatci>
@@ -334,6 +439,21 @@
 <VrijemeZnak>4</VrijemeZnak>
 </Podatci>
 </Grad>
+<Grad autom="1">
+<GradIme>Otočac</GradIme>
+<Lat>44.868</Lat>
+<Lon> 15.227 </Lon>
+<Podatci>
+<Temp> -1.2</Temp>
+<Vlaga>100</Vlaga>
+<Tlak>-</Tlak>
+<TlakTend>-</TlakTend>
+<VjetarSmjer>-</VjetarSmjer>
+<VjetarBrzina>-</VjetarBrzina>
+<Vrijeme>-</Vrijeme>
+<VrijemeZnak>-</VrijemeZnak>
+</Podatci>
+</Grad>
 <Grad autom="0">
 <GradIme>Parg-Čabar</GradIme>
 <Lat>45.594</Lat>
@@ -362,6 +482,21 @@
 <VjetarBrzina> 0.7</VjetarBrzina>
 <Vrijeme>pretežno oblačno</Vrijeme>
 <VrijemeZnak>4</VrijemeZnak>
+</Podatci>
+</Grad>
+<Grad autom="1">
+<GradIme>Plaški</GradIme>
+<Lat>45.079</Lat>
+<Lon> 15.358 </Lon>
+<Podatci>
+<Temp> 10.5</Temp>
+<Vlaga>0</Vlaga>
+<Tlak>1024.1</Tlak>
+<TlakTend>+0.1</TlakTend>
+<VjetarSmjer>S</VjetarSmjer>
+<VjetarBrzina> 3.2</VjetarBrzina>
+<Vrijeme>povjetarac</Vrijeme>
+<VrijemeZnak>-</VrijemeZnak>
 </Podatci>
 </Grad>
 <Grad autom="1">
@@ -406,6 +541,21 @@
 <VjetarSmjer>SE</VjetarSmjer>
 <VjetarBrzina> 4.9</VjetarBrzina>
 <Vrijeme>slab vjetar</Vrijeme>
+<VrijemeZnak>-</VrijemeZnak>
+</Podatci>
+</Grad>
+<Grad autom="1">
+<GradIme>Požega</GradIme>
+<Lat>45.343</Lat>
+<Lon> 17.703 </Lon>
+<Podatci>
+<Temp> -0.3</Temp>
+<Vlaga>100</Vlaga>
+<Tlak>1024.0</Tlak>
+<TlakTend>+0.2</TlakTend>
+<VjetarSmjer>SW</VjetarSmjer>
+<VjetarBrzina> 1.1</VjetarBrzina>
+<Vrijeme>lahor</Vrijeme>
 <VrijemeZnak>-</VrijemeZnak>
 </Podatci>
 </Grad>
@@ -467,6 +617,21 @@
 <VjetarBrzina> 3.3</VjetarBrzina>
 <Vrijeme>potpuno oblačno</Vrijeme>
 <VrijemeZnak>6</VrijemeZnak>
+</Podatci>
+</Grad>
+<Grad autom="1">
+<GradIme>Rašćane</GradIme>
+<Lat>43.284</Lat>
+<Lon>  17.195 </Lon>
+<Podatci>
+<Temp> 0.7</Temp>
+<Vlaga>93</Vlaga>
+<Tlak>1029.0</Tlak>
+<TlakTend>0.0</TlakTend>
+<VjetarSmjer>NW</VjetarSmjer>
+<VjetarBrzina> 0.4</VjetarBrzina>
+<Vrijeme>lahor</Vrijeme>
+<VrijemeZnak>-</VrijemeZnak>
 </Podatci>
 </Grad>
 <Grad autom="0">
@@ -604,6 +769,21 @@
 <VrijemeZnak>4</VrijemeZnak>
 </Podatci>
 </Grad>
+<Grad autom="1">
+<GradIme>Štrigova</GradIme>
+<Lat>46.494</Lat>
+<Lon> 16.299 </Lon>
+<Podatci>
+<Temp> -2.6</Temp>
+<Vlaga>97</Vlaga>
+<Tlak>1022.7</Tlak>
+<TlakTend>+0.2</TlakTend>
+<VjetarSmjer>-</VjetarSmjer>
+<VjetarBrzina>-</VjetarBrzina>
+<Vrijeme>-</Vrijeme>
+<VrijemeZnak>-</VrijemeZnak>
+</Podatci>
+</Grad>
 <Grad autom="0">
 <GradIme>Varaždin</GradIme>
 <Lat>46.283</Lat>
@@ -617,6 +797,36 @@
 <VjetarBrzina> 0.7</VjetarBrzina>
 <Vrijeme>pretežno oblačno</Vrijeme>
 <VrijemeZnak>4</VrijemeZnak>
+</Podatci>
+</Grad>
+<Grad autom="1">
+<GradIme>Virovitica</GradIme>
+<Lat>45.860</Lat>
+<Lon>17.390 </Lon>
+<Podatci>
+<Temp> 8.7</Temp>
+<Vlaga>79</Vlaga>
+<Tlak>1023.2</Tlak>
+<TlakTend>-0.3</TlakTend>
+<VjetarSmjer>SW</VjetarSmjer>
+<VjetarBrzina> 5.3</VjetarBrzina>
+<Vrijeme>slab vjetar</Vrijeme>
+<VrijemeZnak>-</VrijemeZnak>
+</Podatci>
+</Grad>
+<Grad autom="1">
+<GradIme>Vukovar-Grabovo</GradIme>
+<Lat>45.355</Lat>
+<Lon>19.001 </Lon>
+<Podatci>
+<Temp> 1.8</Temp>
+<Vlaga>99</Vlaga>
+<Tlak>1023.5</Tlak>
+<TlakTend>0.0</TlakTend>
+<VjetarSmjer>S</VjetarSmjer>
+<VjetarBrzina> 3.7</VjetarBrzina>
+<Vrijeme>slab vjetar</Vrijeme>
+<VrijemeZnak>-</VrijemeZnak>
 </Podatci>
 </Grad>
 <Grad autom="0">
@@ -707,6 +917,21 @@
 <VjetarBrzina> 7.8</VjetarBrzina>
 <Vrijeme>magla</Vrijeme>
 <VrijemeZnak>10</VrijemeZnak>
+</Podatci>
+</Grad>
+<Grad autom="1">
+<GradIme>Živogošće</GradIme>
+<Lat>43.17</Lat>
+<Lon>   17.179 </Lon>
+<Podatci>
+<Temp> 9.5</Temp>
+<Vlaga>90</Vlaga>
+<Tlak>1027.7</Tlak>
+<TlakTend>-0.2</TlakTend>
+<VjetarSmjer>E</VjetarSmjer>
+<VjetarBrzina> 2.9</VjetarBrzina>
+<Vrijeme>povjetarac</Vrijeme>
+<VrijemeZnak>-</VrijemeZnak>
 </Podatci>
 </Grad>
 </Hrvatska>
