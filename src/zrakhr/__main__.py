@@ -15,7 +15,7 @@ from typing import Any
 
 import requests
 
-from zrakhr import archive, db, live
+from zrakhr import archive, db, live, matching, quality
 from zrakhr.cities import CITIES, City
 from zrakhr.collectors import (
     AzoCollector,
@@ -135,6 +135,7 @@ def collect_dhmz(args: argparse.Namespace) -> int:
         path = args.raw_dir / f"{collector.source}_{utc_stamp(snapshot.observed_at)}.xml"
         path.write_bytes(xml)
         stored = archive.store_dhmz(conn, snapshot)
+        matching.match_stations(conn)
         db.finish_run(conn, run, ok=True, records=stored, rejected=len(snapshot.rejected))
 
     print(f"{collector.source} {snapshot.observed_at.isoformat()}: postaje {snapshot.stations}, "
@@ -179,6 +180,7 @@ def collect_azo(args: argparse.Namespace) -> int:
             db.finish_run(conn, run, ok=False, message=f"neobradiv odgovor: {exc!r}")
             return 1
         stored = archive.store_azo(conn, snapshot)
+        matching.match_stations(conn)
         db.finish_run(conn, run, ok=not failed, records=stored, rejected=len(snapshot.rejected),
                       message=f"nedohvaćeni nizovi: {', '.join(failed)}" if failed else None)
 
@@ -212,6 +214,7 @@ def cmd_import(args: argparse.Namespace) -> int:
         return 2
     with closing(db.connect(args.db)) as conn:
         stats = archive.import_raw(conn, args.raw_dir)
+        matching.match_stations(conn)
     for source, item in stats.items():
         print(f"{source}: datoteke {item.files}, novih u bazi {item.stored}, neučitane {item.failed}")
     if not stats:
@@ -242,22 +245,70 @@ def cmd_check(args: argparse.Namespace) -> int:
 
 
 def cmd_stations(args: argparse.Namespace) -> int:
-    """Ispisuje postaje iz baze, po izvoru i nazivu; postaje se upisuju pri prikupljanju."""
-    query = "SELECT source, external_id, name, city, lat, lon FROM stations"
+    """Ispisuje postaje iz baze, po izvoru i nazivu, a uz AZO-ove i pridruženu DHMZ-ovu postaju."""
+    query = """
+        SELECT s.source, s.external_id, s.name, s.city, s.lat, s.lon, w.name, w.lat, w.lon
+        FROM stations AS s LEFT JOIN stations AS w ON w.id = s.weather_station_id
+    """
     params: tuple[str, ...] = ()
     if args.source:
-        query += " WHERE source = ?"
+        query += " WHERE s.source = ?"
         params = (args.source,)
     with closing(db.connect(args.db)) as conn:
-        rows = conn.execute(query + " ORDER BY source, name", params).fetchall()
+        rows = conn.execute(query + " ORDER BY s.source, s.name", params).fetchall()
     if not rows:
         print(f"u bazi {args.db} nema postaja; upisuju se pri prikupljanju (zrakhr collect, zrakhr fetch)")
         return 0
-    print(f"{'izvor':<22}  {'oznaka':<25}  {'naziv':<25}  {'grad':<15}  {'lat':>9}  {'lon':>9}")
-    for source, external_id, name, city, lat, lon in rows:
-        coords = f"{lat:>9.4f}  {lon:>9.4f}" if lat is not None and lon is not None else ""
-        print(f"{source:<22}  {external_id:<25}  {name or '':<25}  {city or '':<15}  {coords}".rstrip())
+    print(f"{'izvor':<22}  {'oznaka':<25}  {'naziv':<25}  {'grad':<15}  {'lat':>9}  {'lon':>9}  DHMZ-ova postaja")
+    for source, external_id, name, city, lat, lon, w_name, w_lat, w_lon in rows:
+        coords = f"{lat:>9.4f}  {lon:>9.4f}" if lat is not None and lon is not None else " " * 20
+        weather = ""
+        if w_name is not None:
+            weather = f"{w_name} ({matching.distance_km(lat, lon, w_lat, w_lon):.1f} km)"
+        print(f"{source:<22}  {external_id:<25}  {name or '':<25}  {city or '':<15}  {coords}  {weather}".rstrip())
     print(f"postaje: {len(rows)}")
+    return 0
+
+
+def cmd_quality(args: argparse.Namespace) -> int:
+    """Ispisuje sate bez mjerenja i sumnjive vrijednosti po postaji za dane od --from do --to (UTC)."""
+    yesterday = datetime.now(timezone.utc).date() - timedelta(days=1)
+    first, last = args.start or yesterday, args.end or args.start or yesterday
+    if first > last:
+        logger.error("--from %s je nakon --to %s", first, last)
+        return 2
+    start = datetime(first.year, first.month, first.day, tzinfo=timezone.utc)
+    end = datetime(last.year, last.month, last.day, tzinfo=timezone.utc) + timedelta(days=1)
+    with closing(db.connect(args.db)) as conn:
+        report = quality.quality_report(conn, start, end, args.source)
+
+    print(f"kvaliteta {first} do {last} (UTC): postaje {len(report)}")
+    for item in report:
+        line = f"{item.source} {item.name}" + (f" ({item.city})" if item.city else "")
+        line += f": sati {item.present}/{item.hours}, sumnjive vrijednosti {len(item.flags)}"
+        if item.gaps:
+            # Praznina od punog sata do punog sata (bez njega), npr. 2026-12-13T03–2026-12-13T06
+            line += ", praznine " + ", ".join(f"{gap_start[:13]}–{gap_end[:13]}" for gap_start, gap_end in item.gaps)
+        print(line)
+        for flag in item.flags:
+            print(f"  {flag.metric} {flag.observed_at} = {flag.value:g} ({flag.reason})")
+    present = sum(item.present for item in report)
+    expected = sum(item.hours for item in report)
+    share = f" ({present / expected:.1%})" if expected else ""
+    print(f"ukupno: sati s mjerenjima {present}/{expected}{share}, "
+          f"sumnjive vrijednosti {sum(len(item.flags) for item in report)}")
+    return 0
+
+
+def cmd_serve(args: argparse.Namespace) -> int:
+    """Pokreće REST API nad bazom; dokumentacija je na http://<host>:<port>/docs."""
+    import uvicorn  # samo ova naredba treba poslužitelj
+
+    from zrakhr.api import create_app
+
+    # Otvorene /events veze ne smiju zauvijek zadržati gašenje poslužitelja
+    uvicorn.run(create_app(args.db), host=args.host, port=args.port, timeout_graceful_shutdown=5,
+                log_level="info" if args.verbose else "warning")
     return 0
 
 
@@ -308,6 +359,22 @@ def build_parser() -> argparse.ArgumentParser:
     snapshot.add_argument("--out", type=Path, default=Path("data/live/latest.json"),
                           help="izlazna datoteka (zadano: data/live/latest.json)")
     snapshot.set_defaults(func=cmd_live)
+
+    report = commands.add_parser("quality", parents=[common],
+                                 help="sati bez mjerenja i sumnjive vrijednosti po postaji")
+    report.add_argument("--from", dest="start", type=date.fromisoformat,
+                        help="prvi dan u UTC-u, npr. 2026-12-01 (zadano: jučer)")
+    report.add_argument("--to", dest="end", type=date.fromisoformat,
+                        help="zadnji dan, uključen (zadano: isti kao --from)")
+    report.add_argument("--source", choices=[n for n, k in db.SOURCES.items() if k == "measurement"],
+                        help="samo postaje ovog izvora")
+    report.set_defaults(func=cmd_quality)
+
+    serve = commands.add_parser("serve", parents=[common], help="pokreni REST API (dokumentacija na /docs)")
+    serve.add_argument("--host", default="127.0.0.1",
+                       help="adresa poslužitelja; 0.0.0.0 za pristup s drugih računala (zadano: 127.0.0.1)")
+    serve.add_argument("--port", type=int, default=8000, help="port (zadano: 8000)")
+    serve.set_defaults(func=cmd_serve)
 
     stations = commands.add_parser("stations", parents=[common], help="ispiši postaje poznate bazi")
     stations.add_argument("--source", choices=db.SOURCES, help="samo postaje ovog izvora")

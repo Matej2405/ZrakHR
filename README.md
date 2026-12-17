@@ -56,7 +56,7 @@ HNB-ova tečajna lista izbačena je iz projekta.
 Skriptni dio je središnji dio projekta: prikupljanje, čišćenje, pohrana i analiza podataka
 napisani su u Pythonu i Bashu.
 
-- **Python 3.10+**: kolektori (`requests`), čišćenje i normalizacija, pohrana u SQLite, REST API
+- **Python 3.11+**: kolektori (`requests`), čišćenje i normalizacija, pohrana u SQLite, REST API
   (FastAPI) i SSE, analitika
 - **Bash i PowerShell**: skripte za pokretanje i periodičko izvršavanje (`scripts/collect.sh` za
   cron i GitHub Actions)
@@ -94,7 +94,7 @@ koje ne prođu provjeru (npr. vlažnost 0 %) odbacuju se i bilježe s razlogom.
 | `src/zrakhr/`        | Python paket: kolektori (`collectors/`), gradovi, naredbeni redak |
 | `scripts/`           | Bash skripte za prikupljanje i pokretanje                         |
 | `tests/`             | pytest testovi i primjeri stvarnih podataka (`tests/fixtures/`)   |
-| `api/`               | REST API i SSE                                                    |
+| `src/zrakhr/api.py`  | REST API (FastAPI), pokreće ga `zrakhr serve`                     |
 | `web/`               | web dashboard                                                     |
 | `docs/`              | izvješća za kontrolne točke i dokumentacija                       |
 | `.github/workflows/` | provjere, satno prikupljanje i objava dashboarda                  |
@@ -113,7 +113,7 @@ Tiketi po iteracijama i njihovo stanje su na [GitHub Projectu](https://github.co
 
 ## Pokretanje
 
-Potreban je Python 3.10 ili noviji (provjera: `python3 --version`).
+Potreban je Python 3.11 ili noviji (provjera: `python3 --version`).
 
 macOS / Linux (Bash):
 
@@ -155,6 +155,8 @@ zrakhr fetch --city "Slavonski Brod"
 zrakhr stations                  # postaje u bazi; --source dhmz|azo|... za jedan izvor
 zrakhr import --raw-dir data/raw # učitava arhivu sirovih odgovora u bazu
 zrakhr check                     # jesu li jučer u bazi svi sati mjerenja i sve prognoze
+zrakhr quality --from 2026-12-01 --to 2026-12-07   # praznine i sumnjive vrijednosti po postaji
+zrakhr serve                     # REST API na http://127.0.0.1:8000, dokumentacija na /docs
 zrakhr live                      # snimka zadnjih mjerenja za dashboard, data/live/latest.json
 ```
 
@@ -174,6 +176,32 @@ AZO kolektor dohvaća PM10, PM2.5, NO₂ i O₃ s 11 postaja državne mreže u g
 pa se odbacuju vrijednosti izvan mogućeg raspona (npr. negativne koncentracije). Između upita
 kolektor čeka 2 s, jer portal odbija prečeste upite, pa jedno prikupljanje traje oko minutu i pol.
 
+Kvaliteta zraka i vrijeme mjere se na različitim postajama, pa se svakoj AZO-ovoj postaji
+pridružuje DHMZ-ova postaja (`stations.weather_station_id`): najbliža unutar 15 km koja je u
+zadnjih 14 dana javila barem 90 % sati. Dio DHMZ-ovih postaja javlja se samo u klimatološkim
+terminima (npr. Zagreb-Grič u oko pola sati, Bilje u 11 %), a mjerenja zraka su satna, pa bi
+najbliža postaja često bila bez vremena. Bez dana povijesti u bazi bira se jednostavno najbliža.
+DHMZ-ove postaje unutar 10 km od središta grada dobivaju grad (`stations.city`), kao krugovi na
+karti. Parovi se računaju nakon svakog prikupljanja i učitavanja arhive, a ispisuje ih
+`zrakhr stations --source azo`. Parovi iz arhive za prosinac 2026.:
+
+| Grad           | AZO-ova postaja  | DHMZ-ova postaja | Udaljenost |
+| -------------- | ---------------- | ---------------- | ---------: |
+| Zagreb         | ZAGREB-1         | Zagreb-Maksimir  |     5,2 km |
+| Zagreb         | ZAGREB-2         | Zagreb-Maksimir  |     0,2 km |
+| Zagreb         | ZAGREB-3         | Zagreb-aerodrom  |     5,4 km |
+| Zagreb         | ZAGREB-4         | Zagreb-Maksimir  |     9,6 km |
+| Rijeka         | RIJEKA-2         | Rijeka           |     3,6 km |
+| Split          | SPLIT-2          | Split-Marjan     |     1,7 km |
+| Split          | SPLIT-3          | Split-Marjan     |     2,2 km |
+| Osijek         | OSIJEK-1         | RC Osijek-Čepin  |    12,4 km |
+| Osijek         | OSIJEK-2         | RC Osijek-Čepin  |    14,6 km |
+| Slavonski Brod | SLAVONSKI BROD-1 | Slavonski Brod   |     0,1 km |
+| Slavonski Brod | SLAVONSKI BROD-2 | Slavonski Brod   |     2,5 km |
+
+Osijek nema DHMZ-ovu postaju koja javlja svaki sat bliže od Čepina. DHMZ istu postaju Split-Marjan
+u nekim satima naziva Split-Marjan-Marjan; kolektor oba naziva sprema kao Split-Marjan.
+
 `fetch` sprema sirove odgovore u `data/raw/<izvor>_<grad>_<vrijeme dohvata>.json`, a prognozu
 vremena (iste veličine koje mjeri DHMZ, vjetar u m/s) i CAMS prognozu PM10 i PM2.5 u tablicu
 `forecasts` kao novo pokretanje prognoze. Vrijeme izdavanja je puni sat dohvata, a uz svaku
@@ -188,6 +216,52 @@ pytest
 ```
 
 Virtualno okruženje se isključuje naredbom `deactivate`.
+
+### Kvaliteta mjerenja
+
+`zrakhr quality` za dane od `--from` do `--to` (UTC, zadano jučer) ispisuje po postaji koliko sati
+ima mjerenja, praznine (sate bez ijednog mjerenja) i sumnjive vrijednosti. Sumnjiva je vrijednost
+izvan fizičkog raspona metrike ili ona koja od prethodna 24 sata iste postaje i metrike odstupa
+za više od 4 standardne devijacije (z-vrijednost). Z-vrijednost se računa tek uz barem 18
+vrijednosti u prethodna 24 sata, raspršenje je najmanje 1 % raspona metrike (da mala promjena
+mirne vrijednosti ne bude sumnjiva), a smjer vjetra se ne ocjenjuje jer je kružan. Isto vraća
+`GET /quality` za stranicu stanja.
+
+Praznine DHMZ-ovih postaja većinom nisu greške prikupljanja: feed u svakom satu ima istih oko 61
+postaje, a dodatne postaje samo u klimatološkim terminima (oko 86 u 06 UTC, 78 u 12 UTC i 72 u
+20 UTC), pa npr. Zagreb-Grič ima mjerenja za oko pola sati u danu.
+
+### REST API
+
+`zrakhr serve` pokreće REST API nad bazom (zadano `data/zrakhr.db`, `--port` i `--host` za
+drugu adresu). Interaktivna dokumentacija (OpenAPI) je na `/docs`, a shema na `/openapi.json`.
+Sva vremena su u UTC-u (`2026-12-01T06:00:00Z`), a `from` i `to` moraju imati vremensku zonu.
+
+| Endpoint                                                  | Što vraća                                                                     |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `GET /stations?source=&city=`                             | postaje s gradom i, za AZO, najbližom DHMZ-ovom postajom (`weather_station_id`) |
+| `GET /cities`                                             | gradovi projekta sa središtem                                                 |
+| `GET /measurements?station=\|city=&metric=&from=&to=`     | mjerenja postaje ili svih postaja grada, u stranicama (`limit`, `offset`)    |
+| `GET /measurements.csv?...`                               | isti upit kao CSV, s izvorom i nazivom postaje                                |
+| `GET /forecasts?city=&metric=&issued=`                    | jedno pokretanje prognoze za grad, zadano zadnje                              |
+| `GET /search?q=`                                          | gradovi i postaje po dijelu naziva, bez obzira na dijakritike (`gric`)       |
+| `GET /health`                                             | po izvoru zadnje i zadnje uspješno prikupljanje te uspješnost u zadnja 24 h   |
+| `GET /quality?from=&to=&source=`                          | po postaji sati s mjerenjima, praznine i sumnjive vrijednosti (kao `quality`) |
+| `GET /events`                                             | Server-Sent Events: događaj `collection` po završenom prikupljanju            |
+
+Bez `from` i `to` mjerenja su za zadnja 24 sata. API samo čita bazu; puni je prikupljanje ili
+`zrakhr import`.
+
+`/health` čita tablicu `collection_runs`, u koju svako prikupljanje upisuje početak, kraj, status,
+broj novih zapisa i grešku. Zato pokazuje stanje samo kad API i prikupljanje koriste istu bazu
+(npr. cron na istom računalu); baza izgrađena s `zrakhr import` nema pokretanja. Pokretanje koje
+nije završilo ni nakon sat vremena broji se kao neuspjelo.
+
+`/events` je tok za `EventSource` u pregledniku: nekoliko sekundi nakon svakog prikupljanja koje
+piše u bazu API-ja stiže događaj `collection` s retkom iz `collection_runs` (izvor, status, broj
+novih zapisa), pa dashboard zna kad treba osvježiti podatke. Nakon prekida preglednik se sam
+spaja ponovno i dobiva propuštene događaje (`Last-Event-ID`), a svakih 15 s stiže komentar da
+veza ostane otvorena.
 
 ## Prikupljanje podataka
 
@@ -283,7 +357,7 @@ Svaki pull request pokreće provjere za dio repozitorija koji mijenja:
 
 | Workflow | Provjere                                                            |
 | -------- | ------------------------------------------------------------------- |
-| Python   | pytest na Pythonu 3.10 do 3.15                                      |
+| Python   | pytest na Pythonu 3.11 do 3.15                                      |
 | Web      | lint, provjera tipova, testovi s pokrivenošću i build               |
 | Scripts  | ShellCheck za Bash skripte i actionlint za same workflowe           |
 | PR title | naslov PR-a prati Conventional Commits (`feat:`, `fix:`, `docs:` …) |

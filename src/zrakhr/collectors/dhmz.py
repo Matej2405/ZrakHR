@@ -58,6 +58,10 @@ CALM = "C"
 
 MISSING = {"", "-"}
 
+# Ista postaja pod drugim nazivom u nekim satima (ista mjesta, nikad oba naziva u istom satu)
+# shortcut: utvrđeno u arhivi za prosinac 2026.; nove takve parove treba dodati ovdje
+ALIASES = {"Split-Marjan-Marjan": "Split-Marjan"}
+
 
 @dataclass
 class DhmzSnapshot:
@@ -102,6 +106,7 @@ class DhmzCollector(HttpSource):
 
         for station in stations:
             name = (station.findtext("GradIme") or "").strip()
+            name = ALIASES.get(name, name)
             data = station.find("Podatci")
             if not name or data is None:
                 continue
