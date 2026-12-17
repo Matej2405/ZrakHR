@@ -36,6 +36,18 @@ svakoj izmjeni koda.
 | `npm run typecheck`      | provjera tipova (`tsc -b`)                                        |
 | `npm run lint`           | ESLint; ne prolazi ni uz jedno upozorenje                         |
 | `npm run format`         | formatira kod Prettierom; `npm run format:check` samo provjerava  |
+| `npm run api:types`      | tipovi API-ja (`src/api/schema.d.ts`) iz OpenAPI sheme; uz venv   |
+
+## REST API
+
+Dashboard API poziva preko tipiziranog klijenta u `src/api/client.ts` (openapi-fetch). Putanje,
+parametri i odgovori su tipovi generirani iz OpenAPI sheme API-ja, pa provjera tipova javlja
+promjenu API-ja koja ne odgovara sučelju. Nakon promjene API-ja tipovi se obnavljaju naredbom
+`npm run api:types`, s aktiviranim venvom iz korijena repozitorija, jer shemu izvozi
+`scripts/export_openapi.py`.
+
+Zadana adresa je javni API, https://zrakhr-api.fly.dev. Za lokalni API (`zrakhr serve`) adresa se
+mijenja varijablom `VITE_API_URL`, npr. `VITE_API_URL=http://127.0.0.1:8000 npm run dev`.
 
 ## CI i objava
 
