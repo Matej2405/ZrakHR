@@ -232,7 +232,9 @@ odgovor `202` nosi `id` posla, a `GET /backfill/{id}` stanje (`queued`, `running
 `failed`) i ishod. Odjednom radi najviše jedan posao (dok traje, novi zahtjev dobiva `409` s
 `id`-om tog posla), razdoblje je najviše 92 dana, a popis poslova se čuva samo dok poslužitelj radi.
 Iz preglednika API prima zahtjeve samo sa stranica dashboarda (GitHub Pages te `localhost:5173` i
-`localhost:4173` za lokalni razvoj).
+`localhost:4173` za lokalni razvoj). Kad je postavljena varijabla okoline `ZRAKHR_BACKFILL_TOKEN`
+(na javnom poslužitelju), `POST /backfill` traži zaglavlje `Authorization: Bearer <token>`;
+lokalno, bez nje, token nije potreban.
 
 ### Kvaliteta mjerenja
 
@@ -291,6 +293,7 @@ pokreće API i raspored prikupljanja ([`deploy/crontab`](deploy/crontab): DHMZ s
 svaka 3 sata i prognoze svakih 6 sati, 10 do 15 minuta nakon GitHub Actionsa). To prikupljanje
 piše u bazu API-ja, pa `/health` i `/events` pokazuju njegova pokretanja. Baza i sirovi odgovori
 su na trajnom disku (`/data`, 1 GB), a jednom dnevno baza se dopunjuje arhivom iz grane `data`.
+Token za `POST /backfill` je Fly secret `ZRAKHR_BACKFILL_TOKEN`.
 
 Deploy (potrebni su [flyctl](https://fly.io/docs/flyctl/) i pristup aplikaciji `zrakhr-api`):
 

@@ -145,11 +145,23 @@ def test_only_one_backfill_at_a_time(tmp_path: Path, monkeypatch: pytest.MonkeyP
     ("https://primjer.com", False),
 ])
 def test_only_the_dashboard_may_start_a_backfill_from_a_browser(tmp_path: Path, origin: str, allowed: bool) -> None:
-    """Druga stranica otvorena u pregledniku ne smije pokrenuti dohvat na lokalnom poslužitelju."""
+    """Druga stranica otvorena u pregledniku ne smije pokrenuti dohvat; dashboard smije poslati i token."""
     preflight = TestClient(create_app(tmp_path / "zrakhr.db")).options("/backfill", headers={
-        "Origin": origin, "Access-Control-Request-Method": "POST", "Access-Control-Request-Headers": "Content-Type"})
+        "Origin": origin, "Access-Control-Request-Method": "POST",
+        "Access-Control-Request-Headers": "Content-Type, Authorization"})
 
+    assert preflight.status_code == (200 if allowed else 400)
     assert preflight.headers.get("access-control-allow-origin") == (origin if allowed else None)
+
+
+def test_backfill_needs_the_token_when_one_is_set(tmp_path: Path) -> None:
+    """Na javnom poslužitelju posao pokreće samo tko zna token; nepoznat grad (404) znači da je token prošao."""
+    client = TestClient(create_app(tmp_path / "zrakhr.db", backfill_token="tajna"))
+    body = {"city": "Pula", "from": "2026-11-01"}
+
+    assert client.post("/backfill", json=body).status_code == 401
+    assert client.post("/backfill", json=body, headers={"Authorization": "Bearer kriva"}).status_code == 401
+    assert client.post("/backfill", json=body, headers={"Authorization": "Bearer tajna"}).status_code == 404
 
 
 @pytest.mark.parametrize("body", [
