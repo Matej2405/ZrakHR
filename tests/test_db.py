@@ -42,6 +42,20 @@ def test_init_is_idempotent_and_sets_schema_version(conn: sqlite3.Connection) ->
     assert conn.execute("PRAGMA user_version").fetchone()[0] == db.SCHEMA_VERSION
 
 
+def test_reads_are_not_blocked_while_another_connection_writes(tmp_path: Path) -> None:
+    """API čita bazu dok uvoz ili prikupljanje piše, umjesto da nakon čekanja dobije 'database is locked'."""
+    path = tmp_path / "test.db"
+    writer = db.connect(path)
+    writer.execute("BEGIN EXCLUSIVE")
+    writer.execute("INSERT INTO collection_runs (source, started_at, status) VALUES ('dhmz', '2026-12-17T15:00:00Z', 'running')")
+    reader = sqlite3.connect(path, timeout=0.1)
+
+    assert reader.execute("SELECT count(*) FROM collection_runs").fetchone() == (0,)
+    writer.rollback()
+    reader.close()
+    writer.close()
+
+
 def test_newer_schema_is_refused(conn: sqlite3.Connection) -> None:
     """Stariji kod ne smije pisati u bazu novije sheme."""
     conn.execute(f"PRAGMA user_version = {db.SCHEMA_VERSION + 1}")

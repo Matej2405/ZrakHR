@@ -97,6 +97,8 @@ def connect(path: Path = DEFAULT_PATH) -> sqlite3.Connection:
     path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
+    # WAL: API čita bazu i dok prikupljanje ili uvoz pišu; postavka ostaje zapisana u datoteci baze
+    conn.execute("PRAGMA journal_mode = WAL")
     conn.execute("PRAGMA foreign_keys = ON")
     init_db(conn)
     return conn
