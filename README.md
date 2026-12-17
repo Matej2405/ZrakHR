@@ -281,6 +281,26 @@ novih zapisa), pa dashboard zna kad treba osvježiti podatke. Nakon prekida preg
 spaja ponovno i dobiva propuštene događaje (`Last-Event-ID`), a svakih 15 s stiže komentar da
 veza ostane otvorena.
 
+### Javni API (Fly.io)
+
+API je javno dostupan na **https://zrakhr-api.fly.dev** (dokumentacija na
+[`/docs`](https://zrakhr-api.fly.dev/docs)). Radi na jednom stroju na Fly.io (Frankfurt), iz
+istog repozitorija: [`Dockerfile`](Dockerfile) pakira paket i skripte, a
+[`deploy/start.sh`](deploy/start.sh) pri prvom pokretanju uvozi povijest iz grane `data` te
+pokreće API i raspored prikupljanja ([`deploy/crontab`](deploy/crontab): DHMZ svaki sat, AZO
+svaka 3 sata i prognoze svakih 6 sati, 10 do 15 minuta nakon GitHub Actionsa). To prikupljanje
+piše u bazu API-ja, pa `/health` i `/events` pokazuju njegova pokretanja. Baza i sirovi odgovori
+su na trajnom disku (`/data`, 1 GB), a jednom dnevno baza se dopunjuje arhivom iz grane `data`.
+
+Deploy (potrebni su [flyctl](https://fly.io/docs/flyctl/) i pristup aplikaciji `zrakhr-api`):
+
+```bash
+fly deploy --ha=false   # jedan stroj, jer disk s bazom može biti spojen samo na jedan
+```
+
+Ako mreža ne propušta Flyjev builder Depot (npr. korporativni proxy koji pregledava TLS), dodaj
+`--depot=false`.
+
 ## Prikupljanje podataka
 
 Podatke prikuplja workflow [Collect](.github/workflows/collect.yml) na GitHub Actionsu. Sirovi
