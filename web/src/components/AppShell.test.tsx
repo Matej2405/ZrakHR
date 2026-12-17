@@ -3,13 +3,14 @@ import { createMemoryRouter, RouterProvider } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
 
 import { routes } from '../router'
+import { QueryWrapper } from '../test/query'
 
 // Test provjerava okvir i navigaciju, pa karta (Leaflet i dohvat postaja) nije potrebna
 vi.mock('../pages/MapPage', () => ({ MapPage: () => <h1>Karta postaja</h1> }))
 
 function renderAt(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
-  render(<RouterProvider router={router} />)
+  render(<RouterProvider router={router} />, { wrapper: QueryWrapper })
   return screen.getByRole('navigation', { name: 'Glavna navigacija' })
 }
 

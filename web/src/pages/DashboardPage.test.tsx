@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { LIVE_URL } from '../api/live'
 import { STATIONS_URL } from '../api/stations'
 import { LIVE_SNAPSHOT, STATIONS_EXPORT } from '../test/fixtures'
+import { QueryWrapper } from '../test/query'
 import { DashboardPage } from './DashboardPage'
 
 const stations = {
@@ -59,7 +60,7 @@ function renderAt(path = '/') {
   const router = createMemoryRouter([{ path: '/', element: <DashboardPage /> }], {
     initialEntries: [path],
   })
-  render(<RouterProvider router={router} />)
+  render(<RouterProvider router={router} />, { wrapper: QueryWrapper })
   return router
 }
 

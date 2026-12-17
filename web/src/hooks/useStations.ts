@@ -1,34 +1,21 @@
-import { useEffect, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
 
 import { fetchStations, type StationsExport } from '../api/stations'
+import { type QueryState, useQueryState } from './useQueryState'
 
-export type StationsState =
-  | { status: 'loading' }
-  | { status: 'error'; message: string }
-  | { status: 'ready'; data: StationsExport }
+export type StationsState = QueryState<StationsExport>
 
-/** Učitava popis postaja pri prvom prikazu; dohvat se prekida ako komponenta nestane prije kraja. */
+/**
+ * Popis postaja; učitava se jednom i dijele ga sve stranice (karta, pregled, detalj postaje).
+ * Dohvat se prekida ako ga nijedna komponenta više ne čeka.
+ */
 export function useStations(): StationsState {
-  const [state, setState] = useState<StationsState>({ status: 'loading' })
-
-  useEffect(() => {
-    const controller = new AbortController()
-    fetchStations(controller.signal).then(
-      (data) => {
-        setState({ status: 'ready', data })
-      },
-      (error: unknown) => {
-        if (controller.signal.aborted) return
-        setState({
-          status: 'error',
-          message: error instanceof Error ? error.message : 'Nepoznata greška',
-        })
-      },
-    )
-    return () => {
-      controller.abort()
-    }
-  }, [])
-
-  return state
+  return useQueryState(
+    useQuery({
+      queryKey: ['stations'],
+      queryFn: ({ signal }) => fetchStations(signal),
+      // Izvoz se mijenja tek novim deployem, pa ga nema smisla ponovno dohvaćati
+      staleTime: Infinity,
+    }),
+  )
 }
