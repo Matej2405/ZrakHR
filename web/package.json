@@ -12,11 +12,14 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "api:types": "python ../scripts/export_openapi.py --out src/api/openapi.json && npx --yes openapi-typescript@7.13.0 src/api/openapi.json -o src/api/schema.d.ts"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.0",
+    "@tanstack/react-query": "^5.108.8",
     "leaflet": "^1.9.4",
+    "openapi-fetch": "^0.17.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-leaflet": "^5.0.0",

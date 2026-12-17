@@ -2,3 +2,5 @@
 node_modules/
 dist/
 coverage/
+# Međukorak npm run api:types: shema iz scripts/export_openapi.py, iz koje nastaje src/api/schema.d.ts
+src/api/openapi.json

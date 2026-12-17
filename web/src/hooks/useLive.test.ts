@@ -2,6 +2,7 @@ import { act, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { LIVE_SNAPSHOT } from '../test/fixtures'
+import { QueryWrapper } from '../test/query'
 import { LIVE_REFRESH_MS, useLive } from './useLive'
 
 const NEWER = { ...LIVE_SNAPSHOT, generated_at: '2026-11-24T09:05:00Z' }
@@ -38,7 +39,7 @@ describe('useLive', () => {
 
   it('svakih 10 minuta zamjenjuje snimku novom', async () => {
     serve(json(LIVE_SNAPSHOT), json(NEWER))
-    const { result } = renderHook(() => useLive())
+    const { result } = renderHook(() => useLive(), { wrapper: QueryWrapper })
     await advance(0)
     expect(result.current).toEqual({ status: 'ready', data: LIVE_SNAPSHOT })
 
@@ -49,7 +50,7 @@ describe('useLive', () => {
 
   it('kad osvježavanje ne uspije, zadržava zadnju dobru snimku', async () => {
     const fetch = serve(json(LIVE_SNAPSHOT), missing)
-    const { result } = renderHook(() => useLive())
+    const { result } = renderHook(() => useLive(), { wrapper: QueryWrapper })
     await advance(0)
 
     await advance(LIVE_REFRESH_MS)
@@ -60,7 +61,7 @@ describe('useLive', () => {
 
   it('bez ijedne dobre snimke javlja grešku', async () => {
     serve(missing)
-    const { result } = renderHook(() => useLive())
+    const { result } = renderHook(() => useLive(), { wrapper: QueryWrapper })
 
     await advance(0)
 
@@ -72,7 +73,7 @@ describe('useLive', () => {
 
   it('nakon uklanjanja prekida dohvat i više ne osvježava', async () => {
     const fetch = serve(json(LIVE_SNAPSHOT))
-    const { unmount } = renderHook(() => useLive())
+    const { unmount } = renderHook(() => useLive(), { wrapper: QueryWrapper })
 
     unmount()
     await advance(LIVE_REFRESH_MS)

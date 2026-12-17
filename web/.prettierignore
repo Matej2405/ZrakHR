@@ -1,3 +1,5 @@
 package-lock.json
 # Generira scripts/export_stations.py
 public/data/
+# Generira npm run api:types
+src/api/schema.d.ts
