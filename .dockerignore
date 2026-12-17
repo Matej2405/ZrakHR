@@ -1,0 +1,12 @@
+# U image ide samo ono što trebaju API i prikupljanje (Dockerfile)
+.git
+.github
+.venv
+.pytest_cache
+**/__pycache__
+**/*.egg-info
+data
+docs
+graphify-out
+tests
+web

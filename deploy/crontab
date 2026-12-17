@@ -1,0 +1,8 @@
+# Raspored prikupljanja na poslužitelju (UTC; pokreće ga supercronic iz deploy/start.sh). Isti poslovi
+# idu i u GitHub Actionsu (cron-job.org u :00, :05 i :35); ovdje su pomaknuti za 10 do 15 minuta, da
+# AZO-ov portal ne dobije dva prikupljanja istodobno.
+10 * * * *    cd /app && scripts/collect.sh dhmz /data
+20 */3 * * *  cd /app && scripts/collect.sh azo /data
+50 */6 * * *  cd /app && scripts/collect.sh forecasts /data
+# Jednom dnevno baza se dopunjuje arhivom iz grane data, npr. za sate dok poslužitelj nije radio
+30 4 * * *    cd /app && git -C /data/archive pull --quiet && python -m zrakhr import --raw-dir /data/archive/raw --db /data/zrakhr.db
