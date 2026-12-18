@@ -13,6 +13,12 @@ import type { QueryState } from './useQueryState'
 
 const HOUR_MS = 60 * 60 * 1000
 
+export interface CitySeriesView {
+  cities: CitySeries[]
+  /** Kad su mjerenja zadnji put stigla s API-ja (ms); 0 dok za tekući sat još nisu stigla */
+  updatedAt: number
+}
+
 function iso(timestamp: number): string {
   return new Date(timestamp).toISOString().replace('.000Z', 'Z')
 }
@@ -25,7 +31,7 @@ export function useCitySeries(
   cities: readonly string[],
   metric: ChartMetric,
   hours: number,
-): QueryState<CitySeries[]> {
+): QueryState<CitySeriesView> {
   const queryClient = useQueryClient()
   const { first, last } = hourWindow(useCurrentHour(), hours)
   return useQueries({
@@ -45,7 +51,7 @@ export function useCitySeries(
         ]),
       refetchInterval: LIVE_REFRESH_MS,
     })),
-    combine: (results): QueryState<CitySeries[]> => {
+    combine: (results): QueryState<CitySeriesView> => {
       const failed = results.find((result) => result.data === undefined && result.error !== null)
       if (failed?.error) return { status: 'error', message: failed.error.message }
       const series: CitySeries[] = []
@@ -53,7 +59,8 @@ export function useCitySeries(
         if (result.data === undefined) return { status: 'loading' }
         series.push({ city: cities[index] ?? '', points: cityPoints(result.data, last, hours) })
       }
-      return { status: 'ready', data: series }
+      const updatedAt = Math.max(0, ...results.map((result) => result.dataUpdatedAt))
+      return { status: 'ready', data: { cities: series, updatedAt } }
     },
   })
 }

@@ -24,6 +24,7 @@ import {
 } from '../features/explore/filters'
 import { searchPlaces } from '../features/explore/search'
 import { useCitySeries } from '../hooks/useCitySeries'
+import { type LiveConnection, useLiveUpdates } from '../hooks/useLiveUpdates'
 import { useStations } from '../hooks/useStations'
 import styles from './DashboardPage.module.css'
 
@@ -35,6 +36,13 @@ const RANGE_LABELS: Record<TimeRangeHours, string> = {
   48: 'Zadnjih 48 sati',
   168: 'Zadnjih 7 dana',
   720: 'Zadnjih 30 dana',
+}
+const LIVE_LABELS: Record<LiveConnection, string> = {
+  open: 'Uživo: graf se osvježi čim stignu nova mjerenja.',
+  // Proxy koji zadržava tok događaja ostavlja vezu u ovom stanju, pa tekst kaže i što vrijedi dotad
+  connecting:
+    'Spajam se na obavijesti o novim mjerenjima; dotad se graf osvježava svakih 10 minuta.',
+  offline: 'Obavijesti o novim mjerenjima nisu dostupne, pa se graf osvježava svakih 10 minuta.',
 }
 
 function metricName(metric: ChartMetric): string {
@@ -72,6 +80,7 @@ export function DashboardPage() {
     stations.status === 'ready' ? stations.data.cities.map((city) => city.name) : []
   const filters = parseDashboardFilters(params, availableCities)
   const series = useCitySeries(filters.cities, filters.metric, filters.hours)
+  const connection = useLiveUpdates()
 
   function toggleCity(city: string) {
     const selected = filters.cities.includes(city)
@@ -109,7 +118,8 @@ export function DashboardPage() {
   const label = metricName(filters.metric)
   const unit = METRIC_UNITS[filters.metric]
   const source = filters.metric === 'pm10' || filters.metric === 'pm2_5' ? 'AZO' : 'DHMZ'
-  const cityData = series.status === 'ready' ? series.data : []
+  const cityData = series.status === 'ready' ? series.data.cities : []
+  const updatedAt = series.status === 'ready' ? series.data.updatedAt : 0
   const chartSeries: ChartSeries[] = cityData.map(({ city, points }) => ({
     id: city,
     label: city,
@@ -189,6 +199,11 @@ export function DashboardPage() {
           <div>
             <h2 id="chart-title">{label} po gradovima</h2>
             <p className={styles.hint}>Satni prosjek dostupnih {source} postaja u svakom gradu.</p>
+            <p className={styles.live} data-connection={connection}>
+              {LIVE_LABELS[connection]}
+              {updatedAt > 0 &&
+                ` Zadnje osvježeno: ${formatShortTime(new Date(updatedAt).toISOString())}.`}
+            </p>
           </div>
           <button
             className={styles.exportButton}
@@ -216,8 +231,8 @@ export function DashboardPage() {
           />
         )}
         <p className={styles.sourceNote}>
-          Satna mjerenja DHMZ-a i AZO-a s javnog API-ja ZrakHR-a osvježavaju se svakih 10 minuta.
-          AZO objavljuje izvorna, još nevalidirana mjerenja.
+          Satna mjerenja DHMZ-a i AZO-a s javnog API-ja ZrakHR-a. AZO objavljuje izvorna, još
+          nevalidirana mjerenja.
         </p>
       </section>
 
