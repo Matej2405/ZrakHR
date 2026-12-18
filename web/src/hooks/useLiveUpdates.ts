@@ -42,7 +42,10 @@ export function useLiveUpdates(): LiveConnection {
         missed = true
         if (events.readyState === EventSource.CLOSED) {
           setConnection('offline')
-          timer = window.setTimeout(connect, RECONNECT_MS)
+          timer = window.setTimeout(() => {
+            setConnection('connecting')
+            connect()
+          }, RECONNECT_MS)
         } else {
           setConnection('connecting')
         }

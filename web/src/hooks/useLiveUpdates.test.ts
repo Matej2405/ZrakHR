@@ -86,6 +86,7 @@ describe('useLiveUpdates', () => {
     })
 
     expect(FakeEventSource.instances).toHaveLength(2)
+    expect(result.current).toBe('connecting')
     unmount()
     expect(connection().readyState).toBe(FakeEventSource.CLOSED)
   })
