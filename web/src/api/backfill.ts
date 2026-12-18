@@ -27,6 +27,11 @@ export async function startBackfill(range: BackfillRange, token: string): Promis
   if (result.response.status === 401) {
     throw new Error('Token za dohvat povijesti nije ispravan.')
   }
+  if (result.response.status === 409) {
+    throw new Error(
+      'Na poslužitelju već traje drugi dohvat povijesti. Pokušajte ponovno za nekoliko minuta.',
+    )
+  }
   return unwrap(result)
 }
 

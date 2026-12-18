@@ -61,6 +61,14 @@ describe('backfill', () => {
     ).rejects.toThrow('Token za dohvat povijesti nije ispravan.')
   })
 
+  it('dok traje drugi posao, javlja da treba pričekati', async () => {
+    serve(json({ detail: 'backfill abc još nije završio; stanje daje GET /backfill/abc' }, 409))
+
+    await expect(
+      startBackfill({ city: 'Split', from: '2026-11-01', to: '2026-11-30' }, 'tajna'),
+    ).rejects.toThrow('Na poslužitelju već traje drugi dohvat povijesti.')
+  })
+
   it('stanje posla traži po njegovoj oznaci', async () => {
     const fetch = serve(json({ ...JOB, status: 'running' }))
 
