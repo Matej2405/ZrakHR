@@ -1,58 +1,55 @@
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { LIVE_URL } from '../api/live'
+import { API_URL } from '../api/client'
+import type { Measurement } from '../api/measurements'
 import { STATIONS_URL } from '../api/stations'
-import { LIVE_SNAPSHOT, STATIONS_EXPORT } from '../test/fixtures'
+import { STATIONS_EXPORT } from '../test/fixtures'
 import { QueryWrapper } from '../test/query'
 import { DashboardPage } from './DashboardPage'
 
-const stations = {
-  ...STATIONS_EXPORT,
-  stations: STATIONS_EXPORT.stations.map((station) => {
-    if (station.source === 'azo' && station.external_id === '155')
-      return { ...station, city: 'Zagreb' }
-    if (station.source === 'azo' && station.external_id === '299')
-      return { ...station, city: 'Osijek' }
-    return station
-  }),
-}
+const measurement = (
+  station_id: number,
+  metric: string,
+  observed_at: string,
+  value: number,
+  unit: string,
+): Measurement => ({ station_id, metric, observed_at, value, unit })
 
-const live = {
-  ...LIVE_SNAPSHOT,
-  stations: [
-    ...LIVE_SNAPSHOT.stations,
-    {
-      source: 'azo',
-      external_id: '155',
-      values: {
-        pm10: { value: 18.5, unit: 'μg/m³', observed_at: '2026-11-24T07:00:00Z' },
-      },
-      trends: {
-        pm10: [
-          ['2026-11-24T06:00:00Z', 20],
-          ['2026-11-24T07:00:00Z', 18.5],
-        ],
-        pm2_5: [['2026-11-24T07:00:00Z', 12.3]],
-      },
-    },
+/** Mjerenja po gradu i metrici, kao s API-ja; ostali upiti dobivaju praznu stranicu */
+const MEASUREMENTS: Record<string, Measurement[]> = {
+  'Zagreb:pm10': [
+    measurement(1, 'pm10', '2026-11-24T06:00:00Z', 20, 'μg/m³'),
+    measurement(1, 'pm10', '2026-11-24T07:00:00Z', 18.5, 'μg/m³'),
   ],
+  'Zagreb:temperature_2m': [measurement(5, 'temperature_2m', '2026-11-24T08:00:00Z', 4.2, '°C')],
 }
 
-function serve(liveResponse: Response = new Response(JSON.stringify(live))) {
+function page(items: Measurement[]): Response {
+  return new Response(JSON.stringify({ total: items.length, limit: 10_000, offset: 0, items }), {
+    headers: { 'Content-Type': 'application/json' },
+  })
+}
+
+function byCityAndMetric(url: URL): Response {
+  const key = `${url.searchParams.get('city') ?? ''}:${url.searchParams.get('metric') ?? ''}`
+  return page(MEASUREMENTS[key] ?? [])
+}
+
+function serve(api: (url: URL) => Response = byCityAndMetric) {
   vi.stubGlobal(
     'fetch',
-    vi.fn((url: string) =>
-      Promise.resolve(
-        url === STATIONS_URL
-          ? new Response(JSON.stringify(stations))
-          : url === LIVE_URL
-            ? liveResponse.clone()
-            : new Response('', { status: 404 }),
-      ),
-    ),
+    vi.fn((input: RequestInfo | URL) => {
+      if (input === STATIONS_URL) {
+        return Promise.resolve(new Response(JSON.stringify(STATIONS_EXPORT)))
+      }
+      if (input instanceof Request && input.url.startsWith(`${API_URL}/measurements`)) {
+        return Promise.resolve(api(new URL(input.url)))
+      }
+      return Promise.resolve(new Response('', { status: 404 }))
+    }),
   )
 }
 
@@ -65,19 +62,27 @@ function renderAt(path = '/') {
 }
 
 describe('DashboardPage', () => {
+  beforeEach(() => {
+    // Raspon grafa završava tekućim satom; samo sat je lažan, a ostali timeri rade normalno
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-11-24T08:25:00Z'))
+  })
+
   afterEach(() => {
+    vi.useRealTimers()
     vi.unstubAllGlobals()
   })
 
-  it('prikazuje stvarni PM10 iz snimke i jasno navodi ograničenje izvora', async () => {
+  it('prikazuje PM10 s API-ja i navodi izvor mjerenja', async () => {
     serve()
     renderAt()
 
     expect(
-      await screen.findByRole('img', { name: 'Satni PM10 po odabranim gradovima' }),
+      await screen.findByRole('img', { name: 'PM10 po satima za odabrane gradove' }),
     ).toBeInTheDocument()
     const summary = screen.getByRole('region', { name: 'Zadnje vrijednosti po gradu' })
     expect(within(summary).getByText('18,5 μg/m³')).toBeInTheDocument()
+    expect(screen.getByText(/dostupnih AZO postaja/)).toBeInTheDocument()
     expect(screen.getByText(/još nevalidirana mjerenja/)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Izvezi prikaz u CSV' })).toBeEnabled()
   })
@@ -96,22 +101,23 @@ describe('DashboardPage', () => {
         'Zagreb',
       ])
     })
-    await user.selectOptions(screen.getByRole('combobox', { name: 'Razdoblje' }), '48')
-    expect(new URLSearchParams(router.state.location.search).get('hours')).toBe('48')
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Razdoblje' }), '168')
+    expect(new URLSearchParams(router.state.location.search).get('hours')).toBe('168')
   })
 
-  it('prebacuje graf na PM2,5 i pamti metriku u URL-u', async () => {
+  it('prikazuje temperaturu s DHMZ-ovih postaja u °C', async () => {
     serve()
     const user = userEvent.setup()
-    const router = renderAt('/?metric=pm2_5')
+    const router = renderAt('/?metric=temperature_2m')
 
     expect(
-      await screen.findByRole('img', { name: 'Satni PM2,5 po odabranim gradovima' }),
+      await screen.findByRole('img', { name: 'Temperatura po satima za odabrane gradove' }),
     ).toBeInTheDocument()
     const summary = screen.getByRole('region', { name: 'Zadnje vrijednosti po gradu' })
-    expect(within(summary).getByText('12,3 μg/m³')).toBeInTheDocument()
-    await user.selectOptions(screen.getByRole('combobox', { name: 'Metrika' }), 'pm10')
-    expect(new URLSearchParams(router.state.location.search).get('metric')).toBe('pm10')
+    expect(within(summary).getByText('4,2 °C')).toBeInTheDocument()
+    expect(screen.getByText(/dostupnih DHMZ postaja/)).toBeInTheDocument()
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Metrika' }), 'wind_speed_10m')
+    expect(new URLSearchParams(router.state.location.search).get('metric')).toBe('wind_speed_10m')
   })
 
   it('pretražuje postaje i daje poveznicu na detalj', async () => {
@@ -129,10 +135,11 @@ describe('DashboardPage', () => {
     )
   })
 
-  it('objašnjava grešku izvora umjesto praznog grafa', async () => {
-    serve(new Response('', { status: 503 }))
+  it('grešku API-ja javlja u grafu, a filtri ostaju dostupni', async () => {
+    serve(() => new Response('', { status: 503 }))
     renderAt()
 
     expect(await screen.findByRole('alert')).toHaveTextContent('HTTP 503')
+    expect(screen.getByRole('combobox', { name: 'Razdoblje' })).toBeInTheDocument()
   })
 })

@@ -1,8 +1,10 @@
-import type { ChartMetric } from './citySeries'
+import { CHART_METRICS, type ChartMetric } from './citySeries'
 
 export const MAX_CITIES = 3
 
-export type TimeRangeHours = 24 | 48
+/** Rasponi grafa u satima: 24 h, 48 h, 7 dana i 30 dana */
+export const TIME_RANGES = [24, 48, 168, 720] as const
+export type TimeRangeHours = (typeof TIME_RANGES)[number]
 
 export interface DashboardFilters {
   cities: string[]
@@ -25,8 +27,8 @@ export function parseDashboardFilters(
 
   return {
     cities,
-    hours: params.get('hours') === '24' ? 24 : 48,
-    metric: params.get('metric') === 'pm2_5' ? 'pm2_5' : 'pm10',
+    hours: TIME_RANGES.find((range) => String(range) === params.get('hours')) ?? 48,
+    metric: CHART_METRICS.find((metric) => metric === params.get('metric')) ?? 'pm10',
   }
 }
 

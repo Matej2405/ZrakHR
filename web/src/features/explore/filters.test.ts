@@ -24,6 +24,12 @@ describe('filtri pregleda', () => {
     })
   })
 
+  it('prihvaća raspone do 30 dana i metrike vremena', () => {
+    expect(
+      parseDashboardFilters(new URLSearchParams('hours=720&metric=wind_speed_10m'), CITIES),
+    ).toEqual({ cities: ['Zagreb'], hours: 720, metric: 'wind_speed_10m' })
+  })
+
   it('nepoznate vrijednosti zamjenjuje zadanim filtrom', () => {
     expect(parseDashboardFilters(new URLSearchParams('city=x&hours=7&metric=no2'), CITIES)).toEqual(
       {
