@@ -1,6 +1,6 @@
-import { useQueries } from '@tanstack/react-query'
+import { useQueries, useQueryClient } from '@tanstack/react-query'
 
-import { fetchCityMeasurements } from '../api/measurements'
+import { fetchCityMeasurements, type Measurement } from '../api/measurements'
 import {
   type ChartMetric,
   cityPoints,
@@ -26,12 +26,23 @@ export function useCitySeries(
   metric: ChartMetric,
   hours: number,
 ): QueryState<CitySeries[]> {
+  const queryClient = useQueryClient()
   const { first, last } = hourWindow(useCurrentHour(), hours)
   return useQueries({
     queries: cities.map((city) => ({
-      queryKey: ['measurements', city, metric, first, last],
+      queryKey: ['measurements', city, metric, hours, last],
       queryFn: ({ signal }: { signal: AbortSignal }) =>
         fetchCityMeasurements({ city, metric, from: iso(first), to: iso(last + HOUR_MS) }, signal),
+      // S novim satom prikaz ostaje na mjerenjima prethodnog sata istog prikaza dok stižu nova;
+      // za drugi grad, metriku ili raspon takvih podataka nema, pa se prikazuje učitavanje
+      placeholderData: () =>
+        queryClient.getQueryData<Measurement[]>([
+          'measurements',
+          city,
+          metric,
+          hours,
+          last - HOUR_MS,
+        ]),
       refetchInterval: LIVE_REFRESH_MS,
     })),
     combine: (results): QueryState<CitySeries[]> => {
