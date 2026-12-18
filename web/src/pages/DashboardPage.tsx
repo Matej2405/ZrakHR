@@ -38,7 +38,9 @@ const RANGE_LABELS: Record<TimeRangeHours, string> = {
 }
 const LIVE_LABELS: Record<LiveConnection, string> = {
   open: 'Uživo: graf se osvježi čim stignu nova mjerenja.',
-  connecting: 'Spajam se na obavijesti o novim mjerenjima…',
+  // Proxy koji zadržava tok događaja ostavlja vezu u ovom stanju, pa tekst kaže i što vrijedi dotad
+  connecting:
+    'Spajam se na obavijesti o novim mjerenjima; dotad se graf osvježava svakih 10 minuta.',
   offline: 'Obavijesti o novim mjerenjima nisu dostupne, pa se graf osvježava svakih 10 minuta.',
 }
 
