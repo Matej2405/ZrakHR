@@ -29,7 +29,7 @@ from fastapi.responses import Response, StreamingResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, ConfigDict, Field
 
-from zrakhr import backfill, db, quality
+from zrakhr import backfill, db, live, quality
 from zrakhr.cities import CITIES
 from zrakhr.collectors.azo import TIMEZONE as AZO_TIMEZONE
 
@@ -273,6 +273,33 @@ def measurements_csv(conn: Conn, station: StationParam = None, city: CityParam =
     writer.writerows(tuple(row) for row in rows)
     return Response(out.getvalue(), media_type="text/csv; charset=utf-8",
                     headers={"Content-Disposition": 'attachment; filename="zrakhr-mjerenja.csv"'})
+
+
+class LiveValue(Model):
+    value: float
+    unit: str
+    observed_at: str
+    """Vrijeme mjerenja u UTC-u; kod AZO-a je to kraj satnog intervala."""
+
+
+class LiveStation(Model):
+    source: Literal["dhmz", "azo"]
+    external_id: str
+    values: dict[str, LiveValue]
+    """Zadnja vrijednost po metrici, ne starija od 24 sata."""
+    trends: dict[str, list[tuple[str, float]]]
+    """Satni parovi [vrijeme, vrijednost] za zadnjih 48 sati, za PM10 i PM2.5."""
+
+
+class LiveSnapshot(Model):
+    generated_at: str
+    stations: list[LiveStation]
+
+
+@router.get("/live", response_model=LiveSnapshot, tags=["mjerenja"])
+def live_snapshot(conn: Conn) -> dict[str, Any]:
+    """Zadnja mjerenja svih postaja odjednom, za kartu; isti oblik kao live/latest.json u grani data."""
+    return live.build_snapshot(conn, datetime.now(timezone.utc))
 
 
 @router.get("/forecasts", response_model=ForecastRun, tags=["prognoze"])

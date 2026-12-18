@@ -160,3 +160,21 @@ def test_default_range_is_the_last_day(tmp_path: Path) -> None:
     page = TestClient(create_app(path)).get("/measurements", params={"city": "Zagreb"}).json()
 
     assert page["total"] == 2
+
+
+def test_live_has_latest_values_of_every_station(client: TestClient, tmp_path: Path) -> None:
+    """Karta: zadnja vrijednost po postaji i metrici i niz PM10 za oblačić, za sve postaje odjednom."""
+    hour = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0)
+    with closing(db.connect(tmp_path / "zrakhr.db")) as conn:
+        db.insert_measurements(conn, [
+            record("azo", "155", "pm10", (hour - timedelta(hours=h)).isoformat(), 30.0 - h, "μg/m³") for h in (2, 1)
+        ] + [record("dhmz", "Zagreb-Grič", "temperature_2m", hour.isoformat(), 4.0, "°C")])
+
+    snapshot = client.get("/live").json()
+
+    stations = {(s["source"], s["external_id"]): s for s in snapshot["stations"]}
+    assert stations[("azo", "155")]["values"]["pm10"]["value"] == 29.0
+    assert [value for _, value in stations[("azo", "155")]["trends"]["pm10"]] == [28.0, 29.0]
+    assert stations[("dhmz", "Zagreb-Grič")]["values"]["temperature_2m"]["value"] == 4.0
+    # SPLIT-2 ima samo mjerenje od 1. 12., starije od 24 sata
+    assert ("azo", "304") not in stations
