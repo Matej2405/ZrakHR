@@ -30,9 +30,31 @@
 
 .hint,
 .sourceNote,
-.noValue {
+.noValue,
+.live {
   color: var(--color-ink-muted);
   font-size: var(--text-sm);
+}
+
+.live {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+/* Točka je siva dok obavijesti ne stižu, a u boji kad je veza otvorena */
+.live::before {
+  content: '';
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-ink-muted);
+}
+
+.live[data-connection='open']::before {
+  background: var(--color-dhmz);
 }
 
 .cityOptions {
