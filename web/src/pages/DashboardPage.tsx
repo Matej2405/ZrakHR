@@ -2,14 +2,14 @@ import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 
 import { TimeSeriesChart, type ChartSeries } from '../components/charts/TimeSeriesChart'
-import { formatCount, formatDateTime, formatShortTime, formatValue } from '../components/map/format'
+import { formatCount, formatShortTime, formatValue } from '../components/map/format'
 import { METRIC_LABELS } from '../components/map/metricLabels'
 import { Page } from '../components/Page'
 import {
-  buildCitySeries,
   CHART_METRICS,
   type ChartMetric,
   type CityPoint,
+  METRIC_UNITS,
 } from '../features/explore/citySeries'
 import { buildCitySeriesCsv } from '../features/explore/csv'
 import {
@@ -18,16 +18,23 @@ import {
   MAX_CITIES,
   metricParams,
   parseDashboardFilters,
+  TIME_RANGES,
   type TimeRangeHours,
 } from '../features/explore/filters'
 import { searchPlaces } from '../features/explore/search'
-import { useLive } from '../hooks/useLive'
+import { useCitySeries } from '../hooks/useCitySeries'
 import { useStations } from '../hooks/useStations'
 import styles from './DashboardPage.module.css'
 
-const UNIT = 'μg/m³'
+const LEDE = 'Kvaliteta zraka i vrijeme u Zagrebu, Rijeci, Splitu, Osijeku i Slavonskom Brodu.'
 const STATION_FORMS = { one: 'postaja', few: 'postaje', other: 'postaja' }
 const METRIC_NAMES = new Map(METRIC_LABELS)
+const RANGE_LABELS: Record<TimeRangeHours, string> = {
+  24: 'Zadnja 24 sata',
+  48: 'Zadnjih 48 sati',
+  168: 'Zadnjih 7 dana',
+  720: 'Zadnjih 30 dana',
+}
 
 function metricName(metric: ChartMetric): string {
   return METRIC_NAMES.get(metric) ?? metric
@@ -42,7 +49,7 @@ function latestPoint(points: readonly CityPoint[]): CityPoint | undefined {
 }
 
 function downloadCsv(csv: string, metric: ChartMetric, hours: TimeRangeHours): void {
-  const blob = new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8' })
+  const blob = new Blob(['﻿', csv], { type: 'text/csv;charset=utf-8' })
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
   link.href = url
@@ -57,13 +64,13 @@ function downloadCsv(csv: string, metric: ChartMetric, hours: TimeRangeHours): v
 
 export function DashboardPage() {
   const stations = useStations()
-  const live = useLive()
   const [params, setParams] = useSearchParams()
   const [query, setQuery] = useState('')
 
   const availableCities =
     stations.status === 'ready' ? stations.data.cities.map((city) => city.name) : []
   const filters = parseDashboardFilters(params, availableCities)
+  const series = useCitySeries(filters.cities, filters.metric, filters.hours)
 
   function toggleCity(city: string) {
     const selected = filters.cities.includes(city)
@@ -80,34 +87,28 @@ export function DashboardPage() {
     setQuery('')
   }
 
-  if (stations.status === 'loading' || live.status === 'loading') {
+  if (stations.status === 'loading') {
     return (
-      <Page title="Pregled" lede="Satni PM10 i PM2,5 u hrvatskim gradovima.">
-        <p role="status">Učitavam mjerenja i popis postaja…</p>
+      <Page title="Pregled" lede={LEDE}>
+        <p role="status">Učitavam popis gradova i postaja…</p>
       </Page>
     )
   }
 
-  if (stations.status === 'error' || live.status === 'error') {
-    const message =
-      stations.status === 'error' ? stations.message : live.status === 'error' ? live.message : ''
+  if (stations.status === 'error') {
     return (
-      <Page title="Pregled" lede="Satni PM10 i PM2,5 u hrvatskim gradovima.">
+      <Page title="Pregled" lede={LEDE}>
         <p className={styles.error} role="alert">
-          {message} Pokušajte ponovno učitati stranicu.
+          {stations.message} Pokušajte ponovno učitati stranicu.
         </p>
       </Page>
     )
   }
 
   const label = metricName(filters.metric)
-  const cityData = buildCitySeries(
-    stations.data,
-    live.data,
-    filters.cities,
-    filters.hours,
-    filters.metric,
-  )
+  const unit = METRIC_UNITS[filters.metric]
+  const source = filters.metric === 'pm10' || filters.metric === 'pm2_5' ? 'AZO' : 'DHMZ'
+  const cityData = series.status === 'ready' ? series.data : []
   const chartSeries: ChartSeries[] = cityData.map(({ city, points }) => ({
     id: city,
     label: city,
@@ -115,13 +116,9 @@ export function DashboardPage() {
   }))
   const hasData = cityData.some(({ points }) => points.some(({ value }) => value !== null))
   const searchResults = searchPlaces(stations.data, query)
-  const generated = Date.parse(live.data.generated_at)
 
   return (
-    <Page
-      title="Pregled"
-      lede="Kretanje koncentracije PM10 i PM2,5 u Zagrebu, Rijeci, Splitu, Osijeku i Slavonskom Brodu."
-    >
+    <Page title="Pregled" lede={LEDE}>
       <section className={styles.controls} aria-label="Filtri prikaza">
         <fieldset className={styles.cityFieldset}>
           <legend>Gradovi</legend>
@@ -161,8 +158,11 @@ export function DashboardPage() {
               setParams(hoursParams(params, Number(event.target.value) as TimeRangeHours))
             }}
           >
-            <option value={24}>Zadnja 24 sata</option>
-            <option value={48}>Zadnjih 48 sati</option>
+            {TIME_RANGES.map((hours) => (
+              <option key={hours} value={hours}>
+                {RANGE_LABELS[hours]}
+              </option>
+            ))}
           </select>
         </div>
         <div className={styles.selectField}>
@@ -187,55 +187,62 @@ export function DashboardPage() {
         <div className={styles.sectionHeader}>
           <div>
             <h2 id="chart-title">{label} po gradovima</h2>
-            <p className={styles.hint}>Satni prosjek dostupnih AZO postaja u svakom gradu.</p>
+            <p className={styles.hint}>Satni prosjek dostupnih {source} postaja u svakom gradu.</p>
           </div>
           <button
             className={styles.exportButton}
             type="button"
             disabled={!hasData}
             onClick={() => {
-              downloadCsv(buildCitySeriesCsv(cityData, label, UNIT), filters.metric, filters.hours)
+              downloadCsv(buildCitySeriesCsv(cityData, label, unit), filters.metric, filters.hours)
             }}
           >
             Izvezi prikaz u CSV
           </button>
         </div>
-        <TimeSeriesChart
-          title={`Satni ${label} po odabranim gradovima`}
-          description="Praznina u crti znači da za taj sat nema mjerenja. Prosjek uključuje samo postaje koje su javile vrijednost."
-          unit={UNIT}
-          series={chartSeries}
-        />
+        {series.status === 'loading' && <p role="status">Učitavam mjerenja…</p>}
+        {series.status === 'error' && (
+          <p className={styles.error} role="alert">
+            {series.message} Nova provjera je za nekoliko minuta.
+          </p>
+        )}
+        {series.status === 'ready' && (
+          <TimeSeriesChart
+            title={`${label} po satima za odabrane gradove`}
+            description="Praznina u crti znači da za taj sat nema mjerenja. Prosjek uključuje samo postaje koje su javile vrijednost."
+            unit={unit}
+            series={chartSeries}
+          />
+        )}
         <p className={styles.sourceNote}>
-          AZO objavljuje izvorna, još nevalidirana mjerenja. Snimka je stvorena{' '}
-          {Number.isFinite(generated)
-            ? formatDateTime(live.data.generated_at)
-            : 'u nepoznato vrijeme'}
-          . Dostupno je zadnjih 48 sati PM10 i PM2,5; temperatura, vjetar i dulja povijest čekaju
-          API.
+          Satna mjerenja DHMZ-a i AZO-a s javnog API-ja ZrakHR-a osvježavaju se svakih 10 minuta.
+          AZO objavljuje izvorna, još nevalidirana mjerenja.
         </p>
       </section>
 
-      <section className={styles.summary} aria-label="Zadnje vrijednosti po gradu">
-        {cityData.map(({ city, points }) => {
-          const point = latestPoint(points)
-          return (
-            <article key={city} className={styles.summaryCard}>
-              <h3>{city}</h3>
-              {point?.value === undefined || point.value === null ? (
-                <p className={styles.noValue}>Nema mjerenja u odabranom razdoblju.</p>
-              ) : (
-                <>
-                  <strong className={styles.value}>{formatValue(point.value, UNIT)}</strong>
-                  <p className={styles.hint}>
-                    {formatShortTime(point.time)} · {formatCount(point.stationCount, STATION_FORMS)}
-                  </p>
-                </>
-              )}
-            </article>
-          )
-        })}
-      </section>
+      {series.status === 'ready' && (
+        <section className={styles.summary} aria-label="Zadnje vrijednosti po gradu">
+          {cityData.map(({ city, points }) => {
+            const point = latestPoint(points)
+            return (
+              <article key={city} className={styles.summaryCard}>
+                <h3>{city}</h3>
+                {point?.value === undefined || point.value === null ? (
+                  <p className={styles.noValue}>Nema mjerenja u odabranom razdoblju.</p>
+                ) : (
+                  <>
+                    <strong className={styles.value}>{formatValue(point.value, unit)}</strong>
+                    <p className={styles.hint}>
+                      {formatShortTime(point.time)} ·{' '}
+                      {formatCount(point.stationCount, STATION_FORMS)}
+                    </p>
+                  </>
+                )}
+              </article>
+            )
+          })}
+        </section>
+      )}
 
       <section className={styles.searchSection} aria-labelledby="search-title">
         <div className={styles.sectionHeader}>
