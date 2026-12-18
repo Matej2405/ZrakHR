@@ -1,23 +1,34 @@
-import { render, screen, within } from '@testing-library/react'
+import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
 import type { StationSource } from '../../api/stations'
 import type { LiveState } from '../../hooks/useLive'
+import type { LiveConnection } from '../../hooks/useLiveUpdates'
 import { LIVE_SNAPSHOT, STATIONS } from '../../test/fixtures'
 import { StationPanel } from './StationPanel'
 
 interface PanelOptions {
   visibleSources?: ReadonlySet<StationSource>
   live?: LiveState
+  connection?: LiveConnection
 }
 
 function renderPanel({
   visibleSources = new Set(['dhmz', 'azo']),
   live = { status: 'ready', data: LIVE_SNAPSHOT },
+  connection = 'open',
 }: PanelOptions = {}) {
   const handlers = { onToggleSource: vi.fn(), onSelectCity: vi.fn(), onShowCroatia: vi.fn() }
-  render(<StationPanel data={STATIONS} live={live} visibleSources={visibleSources} {...handlers} />)
+  render(
+    <StationPanel
+      data={STATIONS}
+      live={live}
+      connection={connection}
+      visibleSources={visibleSources}
+      {...handlers}
+    />,
+  )
   return handlers
 }
 
@@ -58,6 +69,17 @@ describe('StationPanel', () => {
     renderPanel()
 
     expect(screen.getByText(/dolaze s javnog API-ja ZrakHR-a/)).toBeInTheDocument()
+  })
+
+  it('navodi kako se karta osvježava, ovisno o vezi s obavijestima', () => {
+    renderPanel()
+    expect(
+      screen.getByText(/Karta se osvježi čim poslužitelj spremi nova mjerenja/),
+    ).toBeInTheDocument()
+    cleanup()
+
+    renderPanel({ connection: 'connecting' })
+    expect(screen.getByText(/Karta se osvježava svakih 10 minuta/)).toBeInTheDocument()
   })
 
   it('uz mjerenja navodi vrijeme snimke i legendu razreda PM10', () => {

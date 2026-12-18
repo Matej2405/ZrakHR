@@ -4,6 +4,7 @@ import { useId } from 'react'
 
 import type { City, StationList, StationSource } from '../../api/stations'
 import type { LiveState } from '../../hooks/useLive'
+import type { LiveConnection } from '../../hooks/useLiveUpdates'
 import { CITY_RADIUS_M, SOURCE_LABELS, SOURCES } from './constants'
 import { formatCount, formatDateTime } from './format'
 import { EU_DAILY_LIMIT, PM10_BANDS } from './pm10'
@@ -18,7 +19,7 @@ function AzoSymbol({ band }: { band?: number }) {
   return <span className={classes.join(' ')} aria-hidden="true" />
 }
 
-function LiveSection({ live }: { live: LiveState }) {
+function LiveSection({ live, connection }: { live: LiveState; connection: LiveConnection }) {
   const headingId = useId()
 
   return (
@@ -35,8 +36,10 @@ function LiveSection({ live }: { live: LiveState }) {
       {live.status === 'ready' && (
         <>
           <p className={styles.secondary}>
-            Snimka od {formatDateTime(live.data.generated_at)}. Nova stiže svaki sat, bez ponovnog
-            učitavanja stranice.
+            Snimka od {formatDateTime(live.data.generated_at)}.{' '}
+            {connection === 'open'
+              ? 'Karta se osvježi čim poslužitelj spremi nova mjerenja.'
+              : 'Karta se osvježava svakih 10 minuta.'}
           </p>
           <p>PM10 na AZO postajama, μg/m³</p>
           <ul className={styles.legend}>
@@ -64,6 +67,8 @@ function LiveSection({ live }: { live: LiveState }) {
 interface StationPanelProps {
   data: StationList
   live: LiveState
+  /** Stanje veze s obavijestima o novim mjerenjima (useLiveUpdates) */
+  connection: LiveConnection
   visibleSources: ReadonlySet<StationSource>
   onToggleSource: (source: StationSource) => void
   onSelectCity: (city: City) => void
@@ -74,6 +79,7 @@ interface StationPanelProps {
 export function StationPanel({
   data,
   live,
+  connection,
   visibleSources,
   onToggleSource,
   onSelectCity,
@@ -121,7 +127,7 @@ export function StationPanel({
         ))}
       </fieldset>
 
-      <LiveSection live={live} />
+      <LiveSection live={live} connection={connection} />
 
       <section className={styles.section} aria-labelledby={citiesHeadingId}>
         <h2 id={citiesHeadingId} className={styles.heading}>
