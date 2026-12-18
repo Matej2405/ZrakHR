@@ -10,6 +10,7 @@ import { StationMap } from '../components/map/StationMap'
 import { StationPanel } from '../components/map/StationPanel'
 import { Page } from '../components/Page'
 import { useLive } from '../hooks/useLive'
+import { useLiveUpdates } from '../hooks/useLiveUpdates'
 import { useStations } from '../hooks/useStations'
 import styles from './MapPage.module.css'
 
@@ -22,6 +23,7 @@ export function MapPage() {
   const stations = useStations()
   // Mjerenja su dodatak: bez njih karta i dalje prikazuje postaje
   const live = useLive()
+  const connection = useLiveUpdates()
   const liveStations = useMemo(
     () => (live.status === 'ready' ? liveIndex(live.data) : NO_LIVE),
     [live],
@@ -38,10 +40,7 @@ export function MapPage() {
   if (stations.status === 'error') {
     return (
       <Page title="Karta postaja" lede={stations.message}>
-        <p>
-          Izvoz ponovno stvara naredba <code>python scripts/export_stations.py</code> iz korijena
-          repozitorija; nakon nje osvježite stranicu.
-        </p>
+        <p>Popis postaja dolazi s javnog API-ja; pokušajte ponovno učitati stranicu.</p>
       </Page>
     )
   }
@@ -78,6 +77,7 @@ export function MapPage() {
         <StationPanel
           data={data}
           live={live}
+          connection={connection}
           visibleSources={visibleSources}
           onToggleSource={toggleSource}
           onSelectCity={showCity}

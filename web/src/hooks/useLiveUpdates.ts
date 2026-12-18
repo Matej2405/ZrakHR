@@ -10,8 +10,9 @@ export type LiveConnection = 'connecting' | 'open' | 'offline'
 export const RECONNECT_MS = 30_000
 
 /**
- * Prati GET /events: kad prikupljanje spremi nova mjerenja, grafovi ih odmah dohvaćaju. Nakon
- * prekida se preglednik sam ponovno spaja, a mjerenja se tada dohvaćaju i za propušteno vrijeme.
+ * Prati GET /events: kad prikupljanje spremi nova mjerenja, grafovi i karta ih odmah dohvaćaju.
+ * Nakon prekida se preglednik sam ponovno spaja, a mjerenja se tada dohvaćaju i za propušteno
+ * vrijeme.
  */
 export function useLiveUpdates(): LiveConnection {
   const queryClient = useQueryClient()
@@ -23,8 +24,10 @@ export function useLiveUpdates(): LiveConnection {
     // Dok veza nije radila, obavijesti su se mogle izgubiti
     let missed = false
 
+    // Ponovno se dohvaćaju samo upiti koje otvorena stranica prikazuje (grafovi ili karta)
     const refresh = () => {
       void queryClient.invalidateQueries({ queryKey: ['measurements'] })
+      void queryClient.invalidateQueries({ queryKey: ['live'] })
     }
 
     function connect() {

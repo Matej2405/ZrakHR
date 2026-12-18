@@ -21,20 +21,19 @@ function renderPopupFor(stations: Station[], live?: ReadonlyMap<string, LiveStat
 }
 
 describe('StationPopup', () => {
-  it('za postaje na istoj lokaciji navodi svaku s mrežom, a koordinate jednom', () => {
+  it('za postaje na istoj lokaciji navodi svaku s izvorom, a koordinate jednom', () => {
     renderPopupFor([OSIJEK_2, OSIJEK_2_PM25])
 
     expect(screen.getByText('OSIJEK-2')).toBeInTheDocument()
     expect(screen.getByText('OSIJEK-2 PPI PM2,5')).toBeInTheDocument()
-    expect(screen.getAllByText(OSIJEK_2.network)).toHaveLength(2)
+    expect(screen.getAllByText('AZO, kvaliteta zraka')).toHaveLength(2)
     expect(screen.getByText('45,5577° N, 18,7309° E')).toBeInTheDocument()
   })
 
-  it('za DHMZ postaju navodi izvor i vrstu postaje', () => {
+  it('za DHMZ postaju navodi izvor', () => {
     renderPopupFor([MAKSIMIR])
 
     expect(screen.getByText('DHMZ, vrijeme')).toBeInTheDocument()
-    expect(screen.getByText('postaja s motriteljem')).toBeInTheDocument()
   })
 
   it('uz AZO postaju navodi zadnja mjerenja, granicu EU i raspon PM10 za 48 sati', () => {

@@ -5,9 +5,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { API_URL } from '../api/client'
 import type { Measurement } from '../api/measurements'
-import { STATIONS_URL } from '../api/stations'
 import { FakeEventSource } from '../test/eventSource'
-import { STATIONS_EXPORT } from '../test/fixtures'
+import { STATIONS } from '../test/fixtures'
 import { QueryWrapper } from '../test/query'
 import { DashboardPage } from './DashboardPage'
 
@@ -45,8 +44,11 @@ function isMeasurements(input: RequestInfo | URL): input is Request {
 
 function serve(api: (url: URL) => Response = byCityAndMetric) {
   const fetch = vi.fn((input: RequestInfo | URL) => {
-    if (input === STATIONS_URL) {
-      return Promise.resolve(new Response(JSON.stringify(STATIONS_EXPORT)))
+    if (input instanceof Request && input.url === `${API_URL}/stations`) {
+      return Promise.resolve(new Response(JSON.stringify(STATIONS.stations)))
+    }
+    if (input instanceof Request && input.url === `${API_URL}/cities`) {
+      return Promise.resolve(new Response(JSON.stringify(STATIONS.cities)))
     }
     if (isMeasurements(input)) {
       return Promise.resolve(api(new URL(input.url)))

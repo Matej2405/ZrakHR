@@ -51,6 +51,7 @@ describe('useLiveUpdates', () => {
       connection().emit('collection', run('azo', 12))
     })
     expect(invalidate).toHaveBeenCalledWith({ queryKey: ['measurements'] })
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: ['live'] })
   })
 
   it('nakon prekida se spaja ponovno i dohvaća ono što je propustio', () => {

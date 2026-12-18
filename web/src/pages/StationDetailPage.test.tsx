@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { useLive } from '../hooks/useLive'
 import { useStations } from '../hooks/useStations'
-import { LIVE_SNAPSHOT, STATIONS_EXPORT } from '../test/fixtures'
+import { LIVE_SNAPSHOT, STATIONS } from '../test/fixtures'
 import { StationDetailPage } from './StationDetailPage'
 
 vi.mock('../hooks/useLive', () => ({ useLive: vi.fn() }))
@@ -24,7 +24,7 @@ function renderAt(path: string) {
 }
 
 beforeEach(() => {
-  vi.mocked(useStations).mockReturnValue({ status: 'ready', data: STATIONS_EXPORT })
+  vi.mocked(useStations).mockReturnValue({ status: 'ready', data: STATIONS })
   vi.mocked(useLive).mockReturnValue({ status: 'ready', data: LIVE_SNAPSHOT })
 })
 

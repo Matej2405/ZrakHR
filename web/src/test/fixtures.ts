@@ -1,51 +1,49 @@
 import type { LiveSnapshot } from '../api/live'
-import type { AzoStation, DhmzStation, StationsExport } from '../api/stations'
+import type { Station, StationList } from '../api/stations'
 
-const STATE_NETWORK = 'Državna mreža za trajno praćenje kvalitete zraka'
 const UG = 'μg/m³'
 
-// Oznake postaja su stvarne AZO-ove oznake, iste kao u izvozu postaja i u bazi
-export const OSIJEK_2: AzoStation = {
+// Oznake postaja su stvarne AZO-ove oznake, iste kao u bazi i na API-ju
+export const OSIJEK_2: Station = {
+  id: 3,
   source: 'azo',
   external_id: '299',
   name: 'OSIJEK-2',
   lat: 45.557722,
   lon: 18.730861,
-  network: STATE_NETWORK,
+  city: 'Osijek',
 }
 
 /** Postaja na istim koordinatama kao OSIJEK-2, kao u stvarnom AZO-ovu popisu */
-export const OSIJEK_2_PM25: AzoStation = {
+export const OSIJEK_2_PM25: Station = {
   ...OSIJEK_2,
+  id: 4,
   external_id: '300',
   name: 'OSIJEK-2 PPI PM2,5',
 }
 
-export const ZAGREB_1: AzoStation = {
+export const ZAGREB_1: Station = {
+  id: 2,
   source: 'azo',
   external_id: '155',
   name: 'ZAGREB-1',
   lat: 45.800492,
   lon: 15.974278,
-  network: STATE_NETWORK,
+  city: 'Zagreb',
 }
 
-export const MAKSIMIR: DhmzStation = {
+export const MAKSIMIR: Station = {
+  id: 1,
   source: 'dhmz',
   external_id: 'Zagreb-Maksimir',
   name: 'Zagreb-Maksimir',
   lat: 45.822,
   lon: 16.034,
-  automatic: false,
+  city: 'Zagreb',
 }
 
-/** Mali izvoz: 3 postaje AZO-a na 2 lokacije i 1 postaja DHMZ-a */
-export const STATIONS_EXPORT: StationsExport = {
-  generated_at: '2026-11-17T21:57:50+00:00',
-  sources: {
-    dhmz: 'https://vrijeme.hr/hrvatska_n.xml',
-    azo: 'https://iszz.azo.hr/iskzl/rs/postaja/koordinate',
-  },
+/** Mali popis: 3 postaje AZO-a na 2 lokacije i 1 postaja DHMZ-a */
+export const STATIONS: StationList = {
   cities: [
     { name: 'Zagreb', lat: 45.815, lon: 15.9819 },
     { name: 'Osijek', lat: 45.555, lon: 18.6955 },

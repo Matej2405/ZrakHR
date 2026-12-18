@@ -67,7 +67,7 @@ describe('useLive', () => {
 
     expect(result.current).toEqual({
       status: 'error',
-      message: 'Snimka mjerenja nije dohvaćena (HTTP 404).',
+      message: 'API nije vratio podatke (HTTP 404).',
     })
   })
 
@@ -79,6 +79,7 @@ describe('useLive', () => {
     await advance(LIVE_REFRESH_MS)
 
     expect(fetch).toHaveBeenCalledOnce()
-    expect(fetch.mock.calls[0]?.[1]?.signal?.aborted).toBe(true)
+    const [request] = fetch.mock.calls[0] ?? []
+    expect(request instanceof Request && request.signal.aborted).toBe(true)
   })
 })

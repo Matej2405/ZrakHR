@@ -84,6 +84,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/live": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Live Snapshot
+         * @description Zadnja mjerenja svih postaja odjednom, za kartu; isti oblik kao live/latest.json u grani data.
+         */
+        get: operations["live_snapshot_live_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/forecasts": {
         parameters: {
             query?: never;
@@ -408,6 +428,52 @@ export interface components {
             /** Sources */
             sources: components["schemas"]["SourceHealth"][];
         };
+        /** LiveSnapshot */
+        LiveSnapshot: {
+            /** Generated At */
+            generated_at: string;
+            /** Stations */
+            stations: components["schemas"]["LiveStation"][];
+        };
+        /** LiveStation */
+        LiveStation: {
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "dhmz" | "azo";
+            /** External Id */
+            external_id: string;
+            /**
+             * Values
+             * @description Zadnja vrijednost po metrici, ne starija od 24 sata.
+             */
+            values: {
+                [key: string]: components["schemas"]["LiveValue"];
+            };
+            /**
+             * Trends
+             * @description Satni parovi [vrijeme, vrijednost] za zadnjih 48 sati, za PM10 i PM2.5.
+             */
+            trends: {
+                [key: string]: [
+                    string,
+                    number
+                ][];
+            };
+        };
+        /** LiveValue */
+        LiveValue: {
+            /** Value */
+            value: number;
+            /** Unit */
+            unit: string;
+            /**
+             * Observed At
+             * @description Vrijeme mjerenja u UTC-u; kod AZO-a je to kraj satnog intervala.
+             */
+            observed_at: string;
+        };
         /** MeasurementOut */
         MeasurementOut: {
             /** Station Id */
@@ -687,6 +753,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    live_snapshot_live_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LiveSnapshot"];
                 };
             };
         };
