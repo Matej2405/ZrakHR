@@ -1,84 +1,61 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { fetchStations, parseStationsExport, STATIONS_URL } from './stations'
+import { API_URL } from './client'
+import { fetchStations } from './stations'
 
-const AZO = {
-  source: 'azo',
-  external_id: '160',
-  name: 'ZAGREB-1',
-  lat: 45.800556,
-  lon: 15.977778,
-  network: 'Državna mreža za trajno praćenje kvalitete zraka',
-  city: 'Zagreb',
-}
-
-const DHMZ = {
+const MAKSIMIR = {
+  id: 1,
   source: 'dhmz',
   external_id: 'Zagreb-Maksimir',
   name: 'Zagreb-Maksimir',
   lat: 45.822,
   lon: 16.034,
-  automatic: false,
+  city: 'Zagreb',
 }
-
-const EXPORT = {
-  generated_at: '2026-11-17T21:57:50+00:00',
-  sources: {
-    dhmz: 'https://vrijeme.hr/hrvatska_n.xml',
-    azo: 'https://iszz.azo.hr/iskzl/rs/postaja/koordinate',
-  },
-  cities: [{ name: 'Zagreb', lat: 45.815, lon: 15.9819 }],
-  stations: [AZO, DHMZ],
+const ZAGREB_1 = {
+  id: 2,
+  source: 'azo',
+  external_id: '155',
+  name: 'ZAGREB-1',
+  lat: 45.800492,
+  lon: 15.974278,
+  city: 'Zagreb',
+  weather_station_id: 1,
 }
+/** Točka prognoze Open-Meteo nije mjerna postaja */
+const FORECAST = { ...MAKSIMIR, id: 3, source: 'open-meteo-air-quality', external_id: 'Zagreb' }
+const NO_COORDINATES = { ...MAKSIMIR, id: 4, external_id: 'Bez-koordinata', lat: null, lon: null }
+const CITIES = [{ name: 'Zagreb', lat: 45.815, lon: 15.9819 }]
 
-describe('parseStationsExport', () => {
-  it('prihvaća ispravan izvoz', () => {
-    expect(parseStationsExport(EXPORT)).toEqual(EXPORT)
-  })
-
-  it('odbija nepoznat izvor i navodi gdje je greška', () => {
-    const data = { ...EXPORT, stations: [{ ...AZO, source: 'hnb' }] }
-
-    expect(() => parseStationsExport(data)).toThrow('stations[0].source')
-  })
-
-  it('odbija postaju bez koordinata', () => {
-    const data = { ...EXPORT, stations: [AZO, { ...DHMZ, lat: null }] }
-
-    expect(() => parseStationsExport(data)).toThrow('stations[1].lat')
-  })
-
-  it('grad AZO postaje može izostati, ali mora biti tekst kad je naveden', () => {
-    expect(
-      parseStationsExport({ ...EXPORT, stations: [{ ...AZO, city: undefined }] }).stations[0],
-    ).not.toHaveProperty('city')
-    expect(() => parseStationsExport({ ...EXPORT, stations: [{ ...AZO, city: 42 }] })).toThrow(
-      'stations[0].city',
-    )
-  })
-
-  it('odbija izvoz bez popisa postaja', () => {
-    expect(() => parseStationsExport({ ...EXPORT, stations: undefined })).toThrow('stations')
-  })
-})
+const json = (data: unknown) =>
+  new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json' } })
 
 describe('fetchStations', () => {
   afterEach(() => {
     vi.unstubAllGlobals()
   })
 
-  it('dohvaća izvoz s putanje aplikacije', async () => {
-    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify(EXPORT)))
-    vi.stubGlobal('fetch', fetchMock)
+  it('daje gradove i mjerne postaje s koordinatama', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((request: Request) =>
+        Promise.resolve(
+          request.url === `${API_URL}/cities`
+            ? json(CITIES)
+            : json([MAKSIMIR, ZAGREB_1, FORECAST, NO_COORDINATES]),
+        ),
+      ),
+    )
 
-    await expect(fetchStations()).resolves.toEqual(EXPORT)
-    expect(STATIONS_URL).toBe('/data/stations.json')
-    expect(fetchMock).toHaveBeenCalledWith(STATIONS_URL, expect.anything())
+    expect(await fetchStations()).toEqual({ cities: CITIES, stations: [MAKSIMIR, ZAGREB_1] })
   })
 
-  it('javlja HTTP status kad izvoz ne postoji', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('', { status: 404 })))
+  it('grešku API-ja javlja s HTTP statusom', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => Promise.resolve(new Response('', { status: 503 }))),
+    )
 
-    await expect(fetchStations()).rejects.toThrow('HTTP 404')
+    await expect(fetchStations()).rejects.toThrow('API nije vratio podatke (HTTP 503).')
   })
 })

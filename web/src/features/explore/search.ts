@@ -1,4 +1,4 @@
-import type { City, Station, StationsExport } from '../../api/stations'
+import type { City, Station, StationList } from '../../api/stations'
 
 export type PlaceResult = { kind: 'city'; city: City } | { kind: 'station'; station: Station }
 
@@ -7,7 +7,7 @@ function fold(value: string): string {
 }
 
 /** Lokalna pretraga mjesta u trenutačnom izvozu, bez dodatnog zahtjeva izvorima. */
-export function searchPlaces(data: StationsExport, query: string, limit = 8): PlaceResult[] {
+export function searchPlaces(data: StationList, query: string, limit = 8): PlaceResult[] {
   const term = fold(query.trim())
   if (!term) return []
 

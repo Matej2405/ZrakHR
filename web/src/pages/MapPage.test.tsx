@@ -4,9 +4,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { API_URL } from '../api/client'
 import type { LiveStation } from '../api/live'
-import { STATIONS_URL } from '../api/stations'
 import type { StationLocation } from '../components/map/locations'
-import { LIVE_SNAPSHOT, STATIONS_EXPORT } from '../test/fixtures'
+import { LIVE_SNAPSHOT, STATIONS } from '../test/fixtures'
 import { QueryWrapper } from '../test/query'
 import { MapPage } from './MapPage'
 
@@ -31,9 +30,10 @@ const json = (data: unknown) => () => new Response(JSON.stringify(data))
 const missing = () => new Response('', { status: 404 })
 
 /** Odgovara na dohvat izvoza postaja i snimke mjerenja; tijelo odgovora čita se samo jednom */
-function serve({ stations = json(STATIONS_EXPORT), live = json(LIVE_SNAPSHOT) } = {}) {
+function serve({ stations = json(STATIONS.stations), live = json(LIVE_SNAPSHOT) } = {}) {
   const routes = new Map([
-    [STATIONS_URL, stations],
+    [`${API_URL}/stations`, stations],
+    [`${API_URL}/cities`, json(STATIONS.cities)],
     [`${API_URL}/live`, live],
   ])
   vi.stubGlobal(
@@ -69,12 +69,12 @@ describe('MapPage', () => {
     expect(screen.getByRole('status', { name: 'Oznake na karti' })).toHaveTextContent(/^2$/)
   })
 
-  it('kad izvoz nije dostupan, kaže kako ga ponovno stvoriti', async () => {
+  it('kad popis postaja nije dostupan, javlja grešku API-ja', async () => {
     serve({ stations: missing })
     render(<MapPage />, { wrapper: QueryWrapper })
 
     expect(await screen.findByText(/HTTP 404/)).toBeInTheDocument()
-    expect(screen.getByText(/scripts\/export_stations\.py/)).toBeInTheDocument()
+    expect(screen.getByText(/pokušajte ponovno učitati stranicu/)).toBeInTheDocument()
   })
 
   it('mjerenja iz snimke šalje karti i navodi vrijeme snimke', async () => {

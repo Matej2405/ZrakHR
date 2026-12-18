@@ -69,9 +69,9 @@ npx vite preview --base /ZrakHR/
 ```
 web/
 ├── public/            statične datoteke (favicon)
-│   └── data/          izvoz postaja za kartu (generira ga skripta, ne uređuje se ručno)
+│   └── data/          stari izvoz postaja (scripts/export_stations.py), aplikacija ga ne čita
 └── src/
-    ├── api/           dohvat i provjera podataka (zasad izvoz postaja, kasnije REST API)
+    ├── api/           tipizirani klijent za REST API i dohvat podataka
     ├── components/    dijelovi koje dijele stranice (okvir aplikacije, prekidač teme)
     │   └── map/       karta postaja: Leaflet, oznake, ploča s kontrolama
     ├── hooks/         React hookovi
@@ -93,18 +93,11 @@ globalnim klasama s prefiksom `zr-` u `src/components/map/map.css`.
 
 ## Karta postaja
 
-Dok REST API ne postoji, karta čita statički izvoz `public/data/stations.json`. Izvoz stvara
-Python skripta iz korijena repozitorija (s aktiviranim venvom):
-
-```bash
-python scripts/export_stations.py
-```
-
-Skripta dohvaća DHMZ-ov XML trenutnog vremena i AZO-ov popis koordinata postaja, provjerava jesu
-li koordinate unutar Hrvatske i dodaje pet gradova projekta iz `zrakhr.cities`. DHMZ objavljuje
-samo postaje koje su javile podatke u tekućem satu, pa skripta zadržava postaje iz prethodnog
-izvoza koje u tom satu nedostaju. Aplikacija pri učitavanju provjerava oblik izvoza i javlja
-točno polje koje ne odgovara.
+Karta, pregled i detalj postaje čitaju postaje i gradove s API-ja (`GET /stations` i
+`GET /cities`), a karta zadnja mjerenja s `GET /live`. Na karti su postaje koje API poznaje:
+DHMZ-ove postaje i AZO-ove postaje pet gradova projekta, jedine s mjerenjima. Statički izvoz
+`public/data/stations.json` (skripta `scripts/export_stations.py`, sa svim AZO-ovim postajama u
+Hrvatskoj) karta je čitala prije API-ja; aplikacija ga više ne koristi.
 
 Karta se učitava tek kad je korisnik otvori (zaseban JavaScript paket), a podloga je
 OpenStreetMap, prigušena CSS filterom, odnosno invertirana u tamnoj temi.

@@ -38,10 +38,7 @@ export function MapPage() {
   if (stations.status === 'error') {
     return (
       <Page title="Karta postaja" lede={stations.message}>
-        <p>
-          Izvoz ponovno stvara naredba <code>python scripts/export_stations.py</code> iz korijena
-          repozitorija; nakon nje osvježite stranicu.
-        </p>
+        <p>Popis postaja dolazi s javnog API-ja; pokušajte ponovno učitati stranicu.</p>
       </Page>
     )
   }

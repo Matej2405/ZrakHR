@@ -2,7 +2,7 @@ import './map.css'
 
 import { useId } from 'react'
 
-import type { City, StationsExport, StationSource } from '../../api/stations'
+import type { City, StationList, StationSource } from '../../api/stations'
 import type { LiveState } from '../../hooks/useLive'
 import { CITY_RADIUS_M, SOURCE_LABELS, SOURCES } from './constants'
 import { formatCount, formatDateTime } from './format'
@@ -62,7 +62,7 @@ function LiveSection({ live }: { live: LiveState }) {
 }
 
 interface StationPanelProps {
-  data: StationsExport
+  data: StationList
   live: LiveState
   visibleSources: ReadonlySet<StationSource>
   onToggleSource: (source: StationSource) => void
@@ -150,8 +150,7 @@ export function StationPanel({
       </section>
 
       <p className={styles.secondary}>
-        Popis postaja izvezen je {formatDateTime(data.generated_at)} iz podataka{' '}
-        <a href={data.sources.dhmz}>DHMZ-a</a> i <a href={data.sources.azo}>AZO-a</a>.
+        Postaje i mjerenja dolaze s javnog API-ja ZrakHR-a, iz podataka DHMZ-a i AZO-a.
       </p>
     </div>
   )

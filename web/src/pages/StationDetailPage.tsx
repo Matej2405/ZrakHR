@@ -57,16 +57,6 @@ function StationMetadata({ station }: { station: Station }) {
           <dt>Koordinate</dt>
           <dd>{formatCoordinates(station.lat, station.lon)}</dd>
         </div>
-        <div>
-          <dt>{station.source === 'azo' ? 'Mjerna mreža' : 'Vrsta'}</dt>
-          <dd>
-            {station.source === 'azo'
-              ? station.network
-              : station.automatic
-                ? 'automatska postaja'
-                : 'postaja s motriteljem'}
-          </dd>
-        </div>
       </dl>
     </section>
   )

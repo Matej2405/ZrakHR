@@ -5,8 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { API_URL } from '../api/client'
 import type { Measurement } from '../api/measurements'
-import { STATIONS_URL } from '../api/stations'
-import { STATIONS_EXPORT } from '../test/fixtures'
+import { STATIONS } from '../test/fixtures'
 import { QueryWrapper } from '../test/query'
 import { DashboardPage } from './DashboardPage'
 
@@ -42,8 +41,11 @@ function serve(api: (url: URL) => Response = byCityAndMetric) {
   vi.stubGlobal(
     'fetch',
     vi.fn((input: RequestInfo | URL) => {
-      if (input === STATIONS_URL) {
-        return Promise.resolve(new Response(JSON.stringify(STATIONS_EXPORT)))
+      if (input instanceof Request && input.url === `${API_URL}/stations`) {
+        return Promise.resolve(new Response(JSON.stringify(STATIONS.stations)))
+      }
+      if (input instanceof Request && input.url === `${API_URL}/cities`) {
+        return Promise.resolve(new Response(JSON.stringify(STATIONS.cities)))
       }
       if (input instanceof Request && input.url.startsWith(`${API_URL}/measurements`)) {
         return Promise.resolve(api(new URL(input.url)))

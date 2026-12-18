@@ -50,7 +50,7 @@ interface StationPopupProps {
   live?: ReadonlyMap<string, LiveStation>
 }
 
-/** Sadržaj oblačića: svaka postaja na lokaciji s izvorom, mrežom ili vrstom i zadnjim mjerenjima. */
+/** Sadržaj oblačića: svaka postaja na lokaciji s izvorom i zadnjim mjerenjima. */
 export function StationPopup({ location, live = NO_LIVE }: StationPopupProps) {
   return (
     <div className="zr-popup">
@@ -64,17 +64,6 @@ export function StationPopup({ location, live = NO_LIVE }: StationPopupProps) {
               <dd>
                 {SOURCE_LABELS[station.source].name}, {SOURCE_LABELS[station.source].measures}
               </dd>
-              {station.source === 'azo' ? (
-                <>
-                  <dt>Mreža</dt>
-                  <dd>{station.network}</dd>
-                </>
-              ) : (
-                <>
-                  <dt>Vrsta</dt>
-                  <dd>{station.automatic ? 'automatska postaja' : 'postaja s motriteljem'}</dd>
-                </>
-              )}
             </dl>
             {measured && <LiveValues live={measured} />}
             <Link
