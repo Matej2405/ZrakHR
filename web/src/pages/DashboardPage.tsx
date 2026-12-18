@@ -230,8 +230,8 @@ export function DashboardPage() {
           />
         )}
         <p className={styles.sourceNote}>
-          Satna mjerenja DHMZ-a i AZO-a s javnog API-ja ZrakHR-a, koji ih prikuplja svakih 10
-          minuta. AZO objavljuje izvorna, još nevalidirana mjerenja.
+          Satna mjerenja DHMZ-a i AZO-a s javnog API-ja ZrakHR-a. AZO objavljuje izvorna, još
+          nevalidirana mjerenja.
         </p>
       </section>
 
