@@ -1,66 +1,48 @@
 import { useQueries } from '@tanstack/react-query'
 
-import { fetchCityMeasurements, type Measurement } from '../api/measurements'
+import { fetchCityMeasurements } from '../api/measurements'
 import {
   type ChartMetric,
   cityPoints,
   type CitySeries,
   hourWindow,
 } from '../features/explore/citySeries'
+import { useCurrentHour } from './useCurrentHour'
 import { LIVE_REFRESH_MS } from './useLive'
 import type { QueryState } from './useQueryState'
 
 const HOUR_MS = 60 * 60 * 1000
-
-/** Mjerenja grada i zadnji sat raspona za koji su dohvaćena */
-interface CityWindow {
-  last: number
-  measurements: Measurement[]
-}
 
 function iso(timestamp: number): string {
   return new Date(timestamp).toISOString().replace('.000Z', 'Z')
 }
 
 /**
- * Satni nizovi odabranih gradova s API-ja, po upit za grad. Raspon se računa pri dohvatu, a ne pri
- * prikazu, pa svako osvježavanje (svakih 10 minuta, kao i snimka) donese i raspon do tekućeg sata.
+ * Satni nizovi odabranih gradova s API-ja, po upit za grad. Sat je dio upita, pa s novim satom
+ * svi gradovi dobiju isti, pomaknuti raspon; podaci se osvježavaju svakih 10 minuta, kao i snimka.
  */
 export function useCitySeries(
   cities: readonly string[],
   metric: ChartMetric,
   hours: number,
 ): QueryState<CitySeries[]> {
+  const { first, last } = hourWindow(useCurrentHour(), hours)
   return useQueries({
     queries: cities.map((city) => ({
-      queryKey: ['measurements', city, metric, hours],
-      queryFn: async ({ signal }: { signal: AbortSignal }): Promise<CityWindow> => {
-        const { first, last } = hourWindow(Date.now(), hours)
-        const measurements = await fetchCityMeasurements(
-          { city, metric, from: iso(first), to: iso(last + HOUR_MS) },
-          signal,
-        )
-        return { last, measurements }
-      },
+      queryKey: ['measurements', city, metric, first, last],
+      queryFn: ({ signal }: { signal: AbortSignal }) =>
+        fetchCityMeasurements({ city, metric, from: iso(first), to: iso(last + HOUR_MS) }, signal),
       refetchInterval: LIVE_REFRESH_MS,
     })),
     combine: (results): QueryState<CitySeries[]> => {
       const failed = results.find((result) => result.data === undefined && result.error !== null)
       if (failed?.error) return { status: 'error', message: failed.error.message }
-      const windows: CityWindow[] = []
-      for (const result of results) {
+      const series: CitySeries[] = []
+      for (const [index, result] of results.entries()) {
         if (result.data === undefined) return { status: 'loading' }
-        windows.push(result.data)
+        series.push({ city: cities[index] ?? '', points: cityPoints(result.data, last, hours) })
       }
-      // Dohvati na granici sata mogu završiti u različitim satima; gradovi dijele isti raspon
-      const last = Math.max(...windows.map((window) => window.last))
-      return {
-        status: 'ready',
-        data: windows.map((window, index) => ({
-          city: cities[index] ?? '',
-          points: cityPoints(window.measurements, last, hours),
-        })),
-      }
+      return { status: 'ready', data: series }
     },
   })
 }
