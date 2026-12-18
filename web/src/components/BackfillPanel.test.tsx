@@ -102,6 +102,27 @@ describe('BackfillPanel', () => {
     expect(screen.getByRole('button', { name: 'Dohvati povijest' })).toBeEnabled()
   })
 
+  it('neuspio novi pokušaj ne ostavlja poruku prethodnog posla', async () => {
+    const posts = [json(job('queued'), 202), json({ detail: 'POST /backfill traži token' }, 401)]
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((request: Request) =>
+        Promise.resolve(request.method === 'POST' ? (posts.shift() ?? json({}, 500)) : json(DONE)),
+      ),
+    )
+    const user = userEvent.setup()
+    renderPanel()
+
+    await user.click(screen.getByRole('button', { name: 'Dohvati povijest' }))
+    expect(await screen.findByText('Gotovo: 720 novih zapisa za Split.')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Dohvati povijest' }))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Token za dohvat povijesti nije ispravan.',
+    )
+    expect(screen.queryByText(/Gotovo/)).not.toBeInTheDocument()
+  })
+
   it('odbijen token javlja razumljivom porukom', async () => {
     serve(json({ detail: 'POST /backfill traži token: Authorization: Bearer <token>' }, 401))
     const user = userEvent.setup()
