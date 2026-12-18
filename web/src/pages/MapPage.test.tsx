@@ -2,7 +2,8 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { LIVE_URL, type LiveStation } from '../api/live'
+import { API_URL } from '../api/client'
+import type { LiveStation } from '../api/live'
 import { STATIONS_URL } from '../api/stations'
 import type { StationLocation } from '../components/map/locations'
 import { LIVE_SNAPSHOT, STATIONS_EXPORT } from '../test/fixtures'
@@ -33,11 +34,14 @@ const missing = () => new Response('', { status: 404 })
 function serve({ stations = json(STATIONS_EXPORT), live = json(LIVE_SNAPSHOT) } = {}) {
   const routes = new Map([
     [STATIONS_URL, stations],
-    [LIVE_URL, live],
+    [`${API_URL}/live`, live],
   ])
   vi.stubGlobal(
     'fetch',
-    vi.fn((url: string) => Promise.resolve((routes.get(url) ?? missing)())),
+    vi.fn((input: string | Request) => {
+      const url = typeof input === 'string' ? input : input.url
+      return Promise.resolve((routes.get(url) ?? missing)())
+    }),
   )
 }
 
