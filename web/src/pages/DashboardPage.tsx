@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 
+import { BackfillPanel } from '../components/BackfillPanel'
 import { TimeSeriesChart, type ChartSeries } from '../components/charts/TimeSeriesChart'
 import { formatCount, formatShortTime, formatValue } from '../components/map/format'
 import { METRIC_LABELS } from '../components/map/metricLabels'
@@ -243,6 +244,8 @@ export function DashboardPage() {
           })}
         </section>
       )}
+
+      <BackfillPanel cities={availableCities} defaultCity={filters.cities[0]} />
 
       <section className={styles.searchSection} aria-labelledby="search-title">
         <div className={styles.sectionHeader}>

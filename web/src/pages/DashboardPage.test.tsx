@@ -94,6 +94,8 @@ describe('DashboardPage', () => {
 
     expect(await screen.findByRole('checkbox', { name: 'Osijek' })).toBeChecked()
     expect(screen.getByRole('combobox', { name: 'Razdoblje' })).toHaveValue('24')
+    // Dohvat povijesti nudi prvi odabrani grad
+    expect(screen.getByRole('combobox', { name: 'Grad' })).toHaveValue('Osijek')
     await user.click(screen.getByRole('checkbox', { name: 'Zagreb' }))
     await waitFor(() => {
       expect(new URLSearchParams(router.state.location.search).getAll('city')).toEqual([
