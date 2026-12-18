@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { API_URL } from '../api/client'
 import type { Measurement } from '../api/measurements'
 import { STATIONS_URL } from '../api/stations'
+import { FakeEventSource } from '../test/eventSource'
 import { STATIONS_EXPORT } from '../test/fixtures'
 import { QueryWrapper } from '../test/query'
 import { DashboardPage } from './DashboardPage'
@@ -38,19 +39,22 @@ function byCityAndMetric(url: URL): Response {
   return page(MEASUREMENTS[key] ?? [])
 }
 
+function isMeasurements(input: RequestInfo | URL): input is Request {
+  return input instanceof Request && input.url.startsWith(`${API_URL}/measurements`)
+}
+
 function serve(api: (url: URL) => Response = byCityAndMetric) {
-  vi.stubGlobal(
-    'fetch',
-    vi.fn((input: RequestInfo | URL) => {
-      if (input === STATIONS_URL) {
-        return Promise.resolve(new Response(JSON.stringify(STATIONS_EXPORT)))
-      }
-      if (input instanceof Request && input.url.startsWith(`${API_URL}/measurements`)) {
-        return Promise.resolve(api(new URL(input.url)))
-      }
-      return Promise.resolve(new Response('', { status: 404 }))
-    }),
-  )
+  const fetch = vi.fn((input: RequestInfo | URL) => {
+    if (input === STATIONS_URL) {
+      return Promise.resolve(new Response(JSON.stringify(STATIONS_EXPORT)))
+    }
+    if (isMeasurements(input)) {
+      return Promise.resolve(api(new URL(input.url)))
+    }
+    return Promise.resolve(new Response('', { status: 404 }))
+  })
+  vi.stubGlobal('fetch', fetch)
+  return fetch
 }
 
 function renderAt(path = '/') {
@@ -133,6 +137,38 @@ describe('DashboardPage', () => {
       'href',
       '/postaja/azo/155',
     )
+  })
+
+  it('osvježava graf kad poslužitelj javi nova mjerenja', async () => {
+    const fetch = serve()
+    renderAt()
+    await screen.findByRole('img', { name: 'PM10 po satima za odabrane gradove' })
+    const requests = () => fetch.mock.calls.filter(([input]) => isMeasurements(input)).length
+    const before = requests()
+    const events = FakeEventSource.instances.at(-1)
+
+    act(() => {
+      events?.open()
+    })
+    expect(screen.getByText(/Uživo: graf se osvježi čim stignu nova mjerenja/)).toHaveTextContent(
+      'Zadnje osvježeno: 24. 11. 09:25.',
+    )
+    act(() => {
+      events?.emit('collection', {
+        id: 1,
+        source: 'azo',
+        status: 'ok',
+        started_at: '2026-11-24T08:20:02Z',
+        finished_at: '2026-11-24T08:20:09Z',
+        records: 12,
+        rejected: 0,
+        message: null,
+      })
+    })
+
+    await waitFor(() => {
+      expect(requests()).toBeGreaterThan(before)
+    })
   })
 
   it('grešku API-ja javlja u grafu, a filtri ostaju dostupni', async () => {
