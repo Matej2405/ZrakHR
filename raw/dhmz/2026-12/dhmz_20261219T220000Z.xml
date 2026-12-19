@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Hrvatska>
+<DatumTermin>
+<Datum>19.12.2026</Datum>
+<Termin>23</Termin>
+</DatumTermin>
+<Grad autom="0">
+<GradIme>Dubrovnik-aerodrom</GradIme>
+<Lat>42.563</Lat>
+<Lon>18.270 </Lon>
+<Podatci>
+<Temp> 13.6</Temp>
+<Vlaga>94</Vlaga>
+<Tlak>1016.2</Tlak>
+<TlakTend>+0.2</TlakTend>
+<VjetarSmjer>E</VjetarSmjer>
+<VjetarBrzina> 6</VjetarBrzina>
+<Vrijeme>potpuno oblačno</Vrijeme>
+<VrijemeZnak>6</VrijemeZnak>
+</Podatci>
+</Grad>
+<Grad autom="0">
+<GradIme>Pula-aerodrom</GradIme>
+<Lat>44.896</Lat>
+<Lon>13.932 </Lon>
+<Podatci>
+<Temp> 12.8</Temp>
+<Vlaga>91</Vlaga>
+<Tlak>1007.2</Tlak>
+<TlakTend>-0.9</TlakTend>
+<VjetarSmjer>SE</VjetarSmjer>
+<VjetarBrzina> 4</VjetarBrzina>
+<Vrijeme>potpuno oblačno</Vrijeme>
+<VrijemeZnak>6</VrijemeZnak>
+</Podatci>
+</Grad>
+<Grad autom="0">
+<GradIme>Rijeka-aerodrom</GradIme>
+<Lat>45.224</Lat>
+<Lon>14.582 </Lon>
+<Podatci>
+<Temp> 11.7</Temp>
+<Vlaga>88</Vlaga>
+<Tlak>1007.8</Tlak>
+<TlakTend>-0.7</TlakTend>
+<VjetarSmjer>E</VjetarSmjer>
+<VjetarBrzina> 3</VjetarBrzina>
+<Vrijeme>potpuno oblačno</Vrijeme>
+<VrijemeZnak>6</VrijemeZnak>
+</Podatci>
+</Grad>
+<Grad autom="0">
+<GradIme>Split-aerodrom</GradIme>
+<Lat>43.539</Lat>
+<Lon>16.301 </Lon>
+<Podatci>
+<Temp> 15.6</Temp>
+<Vlaga>79</Vlaga>
+<Tlak>1011.5</Tlak>
+<TlakTend>-0.1</TlakTend>
+<VjetarSmjer>SE</VjetarSmjer>
+<VjetarBrzina> 5</VjetarBrzina>
+<Vrijeme>potpuno oblačno</Vrijeme>
+<VrijemeZnak>6</VrijemeZnak>
+</Podatci>
+</Grad>
+<Grad autom="0">
+<GradIme>Zadar-aerodrom</GradIme>
+<Lat>44.097</Lat>
+<Lon>15.363 </Lon>
+<Podatci>
+<Temp> 13.0</Temp>
+<Vlaga>89</Vlaga>
+<Tlak>1009.1</Tlak>
+<TlakTend>-1.0</TlakTend>
+<VjetarSmjer>SE</VjetarSmjer>
+<VjetarBrzina> 5</VjetarBrzina>
+<Vrijeme>potpuno oblačno</Vrijeme>
+<VrijemeZnak>6</VrijemeZnak>
+</Podatci>
+</Grad>
+<Grad autom="0">
+<GradIme>Zagreb-aerodrom</GradIme>
+<Lat>45.729</Lat>
+<Lon>16.054 </Lon>
+<Podatci>
+<Temp>  6.2</Temp>
+<Vlaga>88</Vlaga>
+<Tlak>1007.8</Tlak>
+<TlakTend>-0.1</TlakTend>
+<VjetarSmjer>NW</VjetarSmjer>
+<VjetarBrzina> 1</VjetarBrzina>
+<Vrijeme>vedro</Vrijeme>
+<VrijemeZnak>1n</VrijemeZnak>
+</Podatci>
+</Grad>
+</Hrvatska>

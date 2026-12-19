@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T22:01:45Z",
+ "generated_at": "2026-12-19T22:15:52Z",
  "trend_metric": "pm10",
  "stations": [
   {
@@ -6280,34 +6280,34 @@
    "external_id": "Dubrovnik-aerodrom",
    "values": {
     "pressure_msl": {
-     "value": 1016.1,
+     "value": 1016.2,
      "unit": "hPa",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     },
     "pressure_tendency": {
-     "value": 0.5,
+     "value": 0.2,
      "unit": "hPa",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 91.0,
+     "value": 94.0,
      "unit": "%",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     },
     "temperature_2m": {
-     "value": 13.3,
+     "value": 13.6,
      "unit": "°C",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     },
     "wind_direction_10m": {
      "value": 90.0,
      "unit": "°",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 7.0,
+     "value": 6.0,
      "unit": "m/s",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     }
    },
    "trends": {},
@@ -7632,34 +7632,34 @@
    "external_id": "Pula-aerodrom",
    "values": {
     "pressure_msl": {
-     "value": 1007.9,
+     "value": 1007.2,
      "unit": "hPa",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.2,
+     "value": -0.9,
      "unit": "hPa",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     },
     "relative_humidity_2m": {
      "value": 91.0,
      "unit": "%",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     },
     "temperature_2m": {
-     "value": 13.1,
+     "value": 12.8,
      "unit": "°C",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     },
     "wind_direction_10m": {
      "value": 135.0,
      "unit": "°",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 3.0,
+     "value": 4.0,
      "unit": "m/s",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     }
    },
    "trends": {},
@@ -8002,34 +8002,34 @@
    "external_id": "Rijeka-aerodrom",
    "values": {
     "pressure_msl": {
-     "value": 1008.4,
+     "value": 1007.8,
      "unit": "hPa",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.1,
+     "value": -0.7,
      "unit": "hPa",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 90.0,
+     "value": 88.0,
      "unit": "%",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     },
     "temperature_2m": {
      "value": 11.7,
      "unit": "°C",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     },
     "wind_direction_10m": {
-     "value": 0.0,
+     "value": 90.0,
      "unit": "°",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 1.0,
+     "value": 3.0,
      "unit": "m/s",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     }
    },
    "trends": {},
@@ -8261,34 +8261,34 @@
    "external_id": "Split-aerodrom",
    "values": {
     "pressure_msl": {
-     "value": 1011.4,
+     "value": 1011.5,
      "unit": "hPa",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.2,
+     "value": -0.1,
      "unit": "hPa",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 80.0,
+     "value": 79.0,
      "unit": "%",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     },
     "temperature_2m": {
-     "value": 15.4,
+     "value": 15.6,
      "unit": "°C",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     },
     "wind_direction_10m": {
      "value": 135.0,
      "unit": "°",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 6.0,
+     "value": 5.0,
      "unit": "m/s",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     }
    },
    "trends": {},
@@ -8517,34 +8517,34 @@
    "external_id": "Zadar-aerodrom",
    "values": {
     "pressure_msl": {
-     "value": 1009.5,
+     "value": 1009.1,
      "unit": "hPa",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.8,
+     "value": -1.0,
      "unit": "hPa",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 91.0,
+     "value": 89.0,
      "unit": "%",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     },
     "temperature_2m": {
-     "value": 12.7,
+     "value": 13.0,
      "unit": "°C",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     },
     "wind_direction_10m": {
      "value": 135.0,
      "unit": "°",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 4.0,
+     "value": 5.0,
      "unit": "m/s",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     }
    },
    "trends": {},
@@ -8631,34 +8631,34 @@
    "external_id": "Zagreb-aerodrom",
    "values": {
     "pressure_msl": {
-     "value": 1007.7,
+     "value": 1007.8,
      "unit": "hPa",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     },
     "pressure_tendency": {
-     "value": -0.2,
+     "value": -0.1,
      "unit": "hPa",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 86.0,
+     "value": 88.0,
      "unit": "%",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     },
     "temperature_2m": {
-     "value": 5.8,
+     "value": 6.2,
      "unit": "°C",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     },
     "wind_direction_10m": {
-     "value": 270.0,
+     "value": 315.0,
      "unit": "°",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 2.0,
+     "value": 1.0,
      "unit": "m/s",
-     "observed_at": "2026-12-19T21:00:00Z"
+     "observed_at": "2026-12-19T22:00:00Z"
     }
    },
    "trends": {},
