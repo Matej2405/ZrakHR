@@ -769,6 +769,21 @@
 <VrijemeZnak>6</VrijemeZnak>
 </Podatci>
 </Grad>
+<Grad autom="0">
+<GradIme>Poreč</GradIme>
+<Lat>45.222</Lat>
+<Lon> 13.604 </Lon>
+<Podatci>
+<Temp> 15.8</Temp>
+<Vlaga>78</Vlaga>
+<Tlak>-</Tlak>
+<TlakTend>-</TlakTend>
+<VjetarSmjer>SE</VjetarSmjer>
+<VjetarBrzina> 7</VjetarBrzina>
+<Vrijeme>potpuno oblačno</Vrijeme>
+<VrijemeZnak>6</VrijemeZnak>
+</Podatci>
+</Grad>
 <Grad autom="1">
 <GradIme>Porer - svjetionik</GradIme>
 <Lat>44.758</Lat>
