@@ -739,21 +739,6 @@
 <VrijemeZnak>-</VrijemeZnak>
 </Podatci>
 </Grad>
-<Grad autom="0">
-<GradIme>Požega</GradIme>
-<Lat>45.343</Lat>
-<Lon> 17.703 </Lon>
-<Podatci>
-<Temp> 17.6</Temp>
-<Vlaga>-</Vlaga>
-<Tlak>-</Tlak>
-<TlakTend>-</TlakTend>
-<VjetarSmjer>S</VjetarSmjer>
-<VjetarBrzina> 4</VjetarBrzina>
-<Vrijeme>potpuno oblačno</Vrijeme>
-<VrijemeZnak>6</VrijemeZnak>
-</Podatci>
-</Grad>
 <Grad autom="1">
 <GradIme>Požega</GradIme>
 <Lat>45.343</Lat>
