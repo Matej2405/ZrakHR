@@ -868,3 +868,7 @@
 2026-12-20T12:01:07Z azo 2026-12-19 do 2026-12-20: nizovi 39, zapisi 1267, odbačene vrijednosti 11, novih u bazi 1267
 2026-12-20T12:02:04Z dhmz 2026-12-20T12:00:00+01:00: postaje 63, zapisi 368, odbačene vrijednosti 4, novih u bazi 368
 2026-12-20T12:45:06Z open-meteo: prognoze za gradove 5, neuspjelih 0
+2026-12-20T12:51:48Z dhmz 2026-12-19: sati 24/24, zapisi 8114
+2026-12-20T12:51:48Z azo 2026-12-19: sati 24/24, zapisi 862
+2026-12-20T12:51:48Z open-meteo-weather 2026-12-19: pokretanja prognoze 6/4, zapisi 32795
+2026-12-20T12:51:48Z open-meteo-air-quality 2026-12-19: pokretanja prognoze 6/4, zapisi 6290
