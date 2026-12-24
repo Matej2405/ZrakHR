@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Hrvatska>
+<DatumTermin>
+<Datum>24.12.2026</Datum>
+<Termin>23</Termin>
+</DatumTermin>
+<Grad autom="0">
+<GradIme>Dubrovnik-aerodrom</GradIme>
+<Lat>42.563</Lat>
+<Lon>18.270 </Lon>
+<Podatci>
+<Temp> 10.5</Temp>
+<Vlaga>40</Vlaga>
+<Tlak>1015.5</Tlak>
+<TlakTend>-0.6</TlakTend>
+<VjetarSmjer>NE</VjetarSmjer>
+<VjetarBrzina> 8</VjetarBrzina>
+<Vrijeme>potpuno oblačno, vjetrovito</Vrijeme>
+<VrijemeZnak>6</VrijemeZnak>
+</Podatci>
+</Grad>
+<Grad autom="0">
+<GradIme>Pula-aerodrom</GradIme>
+<Lat>44.896</Lat>
+<Lon>13.932 </Lon>
+<Podatci>
+<Temp>  6.4</Temp>
+<Vlaga>90</Vlaga>
+<Tlak>1020.2</Tlak>
+<TlakTend>0.0</TlakTend>
+<VjetarSmjer>NW</VjetarSmjer>
+<VjetarBrzina> 2</VjetarBrzina>
+<Vrijeme>potpuno oblačno</Vrijeme>
+<VrijemeZnak>6</VrijemeZnak>
+</Podatci>
+</Grad>
+<Grad autom="0">
+<GradIme>Rijeka-aerodrom</GradIme>
+<Lat>45.224</Lat>
+<Lon>14.582 </Lon>
+<Podatci>
+<Temp>  5.9</Temp>
+<Vlaga>75</Vlaga>
+<Tlak>1019.7</Tlak>
+<TlakTend>-0.1</TlakTend>
+<VjetarSmjer>N</VjetarSmjer>
+<VjetarBrzina> 1</VjetarBrzina>
+<Vrijeme>vedro</Vrijeme>
+<VrijemeZnak>1n</VrijemeZnak>
+</Podatci>
+</Grad>
+<Grad autom="0">
+<GradIme>Split-aerodrom</GradIme>
+<Lat>43.539</Lat>
+<Lon>16.301 </Lon>
+<Podatci>
+<Temp> 10.6</Temp>
+<Vlaga>46</Vlaga>
+<Tlak>1018.1</Tlak>
+<TlakTend>-0.2</TlakTend>
+<VjetarSmjer>SE</VjetarSmjer>
+<VjetarBrzina> 2</VjetarBrzina>
+<Vrijeme>vedro</Vrijeme>
+<VrijemeZnak>1n</VrijemeZnak>
+</Podatci>
+</Grad>
+<Grad autom="0">
+<GradIme>Zadar-aerodrom</GradIme>
+<Lat>44.097</Lat>
+<Lon>15.363 </Lon>
+<Podatci>
+<Temp>  4.2</Temp>
+<Vlaga>95</Vlaga>
+<Tlak>1019.7</Tlak>
+<TlakTend>+0.1</TlakTend>
+<VjetarSmjer>C</VjetarSmjer>
+<VjetarBrzina> 0</VjetarBrzina>
+<Vrijeme>potpuno oblačno</Vrijeme>
+<VrijemeZnak>6</VrijemeZnak>
+</Podatci>
+</Grad>
+<Grad autom="0">
+<GradIme>Zagreb-aerodrom</GradIme>
+<Lat>45.729</Lat>
+<Lon>16.054 </Lon>
+<Podatci>
+<Temp>  0.4</Temp>
+<Vlaga>100</Vlaga>
+<Tlak>1021.3</Tlak>
+<TlakTend>+0.5</TlakTend>
+<VjetarSmjer>C</VjetarSmjer>
+<VjetarBrzina> 0</VjetarBrzina>
+<Vrijeme>magla</Vrijeme>
+<VrijemeZnak>10</VrijemeZnak>
+</Podatci>
+</Grad>
+</Hrvatska>
