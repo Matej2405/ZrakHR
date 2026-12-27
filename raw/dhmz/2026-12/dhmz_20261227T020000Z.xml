@@ -99,12 +99,12 @@
 <Lat>42.645</Lat>
 <Lon>18.085 </Lon>
 <Podatci>
-<Temp>  9.2</Temp>
-<Vlaga>43</Vlaga>
-<Tlak>1020.0</Tlak>
-<TlakTend>-1.5</TlakTend>
-<VjetarSmjer>-</VjetarSmjer>
-<VjetarBrzina> 5.8</VjetarBrzina>
+<Temp> 9.3</Temp>
+<Vlaga>41</Vlaga>
+<Tlak>1019.7</Tlak>
+<TlakTend>-1.4</TlakTend>
+<VjetarSmjer>N</VjetarSmjer>
+<VjetarBrzina> 6.1</VjetarBrzina>
 <Vrijeme>umjeren vjetar</Vrijeme>
 <VrijemeZnak>-</VrijemeZnak>
 </Podatci>
@@ -129,27 +129,27 @@
 <Lat>44.551</Lat>
 <Lon> 15.373 </Lon>
 <Podatci>
-<Temp> -3.5</Temp>
-<Vlaga>99</Vlaga>
-<Tlak>1026.2</Tlak>
+<Temp> -3.7</Temp>
+<Vlaga>97</Vlaga>
+<Tlak>1026.7</Tlak>
 <TlakTend>-2.4</TlakTend>
 <VjetarSmjer>W</VjetarSmjer>
-<VjetarBrzina> 0.8</VjetarBrzina>
+<VjetarBrzina> 0.7</VjetarBrzina>
 <Vrijeme>lahor</Vrijeme>
 <VrijemeZnak>-</VrijemeZnak>
 </Podatci>
 </Grad>
 <Grad autom="1">
-<GradIme>Gorice (kod Nove Gradiške)</GradIme>
+<GradIme>RC Gorice (kod Nove Gradiške)</GradIme>
 <Lat>45.224</Lat>
 <Lon> 17.278 </Lon>
 <Podatci>
-<Temp>  1.6</Temp>
-<Vlaga>99</Vlaga>
-<Tlak>1024.8</Tlak>
+<Temp> 1.6</Temp>
+<Vlaga>100</Vlaga>
+<Tlak>1024.5</Tlak>
 <TlakTend>-2.5</TlakTend>
 <VjetarSmjer>SE</VjetarSmjer>
-<VjetarBrzina> 2.5</VjetarBrzina>
+<VjetarBrzina> 2.2</VjetarBrzina>
 <Vrijeme>povjetarac</Vrijeme>
 <VrijemeZnak>-</VrijemeZnak>
 </Podatci>
@@ -159,12 +159,12 @@
 <Lat>45.159</Lat>
 <Lon>  18.704 </Lon>
 <Podatci>
-<Temp>  0.8</Temp>
-<Vlaga>99</Vlaga>
-<Tlak>1025.3</Tlak>
-<TlakTend>-2.3</TlakTend>
+<Temp> 1.1</Temp>
+<Vlaga>100</Vlaga>
+<Tlak>1025.5</Tlak>
+<TlakTend>-2.2</TlakTend>
 <VjetarSmjer>S</VjetarSmjer>
-<VjetarBrzina> 2.5</VjetarBrzina>
+<VjetarBrzina> 3.0</VjetarBrzina>
 <Vrijeme>povjetarac</Vrijeme>
 <VrijemeZnak>-</VrijemeZnak>
 </Podatci>
@@ -219,12 +219,12 @@
 <Lat>44.041</Lat>
 <Lon>16.207 </Lon>
 <Podatci>
-<Temp>  1.7</Temp>
-<Vlaga>75</Vlaga>
-<Tlak>1022.1</Tlak>
-<TlakTend>-2.4</TlakTend>
+<Temp> 1.8</Temp>
+<Vlaga>72</Vlaga>
+<Tlak>1022.2</Tlak>
+<TlakTend>-2.3</TlakTend>
 <VjetarSmjer>N</VjetarSmjer>
-<VjetarBrzina> 1.0</VjetarBrzina>
+<VjetarBrzina> 1.2</VjetarBrzina>
 <Vrijeme>lahor</Vrijeme>
 <VrijemeZnak>-</VrijemeZnak>
 </Podatci>
@@ -264,12 +264,12 @@
 <Lat>46.029</Lat>
 <Lon> 16.554 </Lon>
 <Podatci>
-<Temp>  3.4</Temp>
-<Vlaga>99</Vlaga>
-<Tlak>1024.0</Tlak>
-<TlakTend>-2.8</TlakTend>
+<Temp> 3.4</Temp>
+<Vlaga>100</Vlaga>
+<Tlak>1024.3</Tlak>
+<TlakTend>-2.7</TlakTend>
 <VjetarSmjer>SE</VjetarSmjer>
-<VjetarBrzina> 1.1</VjetarBrzina>
+<VjetarBrzina> 1.2</VjetarBrzina>
 <Vrijeme>lahor</Vrijeme>
 <VrijemeZnak>-</VrijemeZnak>
 </Podatci>
@@ -279,13 +279,13 @@
 <Lat>45.424</Lat>
 <Lon>17.876 </Lon>
 <Podatci>
-<Temp>  0.0</Temp>
-<Vlaga>99</Vlaga>
-<Tlak>1026.8</Tlak>
+<Temp> -1.6</Temp>
+<Vlaga>97</Vlaga>
+<Tlak>1025.4</Tlak>
 <TlakTend>-2.3</TlakTend>
-<VjetarSmjer>C</VjetarSmjer>
-<VjetarBrzina> 0.0</VjetarBrzina>
-<Vrijeme>-</Vrijeme>
+<VjetarSmjer>SE</VjetarSmjer>
+<VjetarBrzina> 0.8</VjetarBrzina>
+<Vrijeme>lahor</Vrijeme>
 <VrijemeZnak>-</VrijemeZnak>
 </Podatci>
 </Grad>
@@ -399,13 +399,13 @@
 <Lat>45.263</Lat>
 <Lon>15.222 </Lon>
 <Podatci>
-<Temp>  4.2</Temp>
-<Vlaga>92</Vlaga>
-<Tlak>1024.5</Tlak>
-<TlakTend>-2.7</TlakTend>
-<VjetarSmjer>-</VjetarSmjer>
-<VjetarBrzina> 0.0</VjetarBrzina>
-<Vrijeme>-</Vrijeme>
+<Temp> 4.2</Temp>
+<Vlaga>91</Vlaga>
+<Tlak>1024.6</Tlak>
+<TlakTend>-2.8</TlakTend>
+<VjetarSmjer>SE</VjetarSmjer>
+<VjetarBrzina> 0.6</VjetarBrzina>
+<Vrijeme>lahor</Vrijeme>
 <VrijemeZnak>-</VrijemeZnak>
 </Podatci>
 </Grad>
@@ -429,12 +429,12 @@
 <Lat>45.503</Lat>
 <Lon> 18.561 </Lon>
 <Podatci>
-<Temp>  0.0</Temp>
-<Vlaga>99</Vlaga>
-<Tlak>1025.2</Tlak>
-<TlakTend>-2.4</TlakTend>
+<Temp> 0.0</Temp>
+<Vlaga>100</Vlaga>
+<Tlak>1025.3</Tlak>
+<TlakTend>-2.3</TlakTend>
 <VjetarSmjer>SW</VjetarSmjer>
-<VjetarBrzina> 1.0</VjetarBrzina>
+<VjetarBrzina> 1.5</VjetarBrzina>
 <Vrijeme>lahor</Vrijeme>
 <VrijemeZnak>-</VrijemeZnak>
 </Podatci>
@@ -714,12 +714,12 @@
 <Lat>45.159</Lat>
 <Lon>17.995 </Lon>
 <Podatci>
-<Temp> -0.3</Temp>
-<Vlaga>92</Vlaga>
+<Temp> -0.8</Temp>
+<Vlaga>100</Vlaga>
 <Tlak>1025.5</Tlak>
-<TlakTend>-2.3</TlakTend>
+<TlakTend>-2.4</TlakTend>
 <VjetarSmjer>W</VjetarSmjer>
-<VjetarBrzina> 0.4</VjetarBrzina>
+<VjetarBrzina> 0.5</VjetarBrzina>
 <Vrijeme>lahor</Vrijeme>
 <VrijemeZnak>-</VrijemeZnak>
 </Podatci>
@@ -864,12 +864,12 @@
 <Lat>45.822</Lat>
 <Lon>16.034 </Lon>
 <Podatci>
-<Temp>  4.0</Temp>
-<Vlaga>91</Vlaga>
-<Tlak>1024.3</Tlak>
+<Temp> 4.0</Temp>
+<Vlaga>99</Vlaga>
+<Tlak>1024.4</Tlak>
 <TlakTend>-2.7</TlakTend>
-<VjetarSmjer>NW</VjetarSmjer>
-<VjetarBrzina> 0.3</VjetarBrzina>
+<VjetarSmjer>N</VjetarSmjer>
+<VjetarBrzina> 0.6</VjetarBrzina>
 <Vrijeme>lahor</Vrijeme>
 <VrijemeZnak>-</VrijemeZnak>
 </Podatci>
@@ -894,13 +894,13 @@
 <Lat>44.815</Lat>
 <Lon> 14.975 </Lon>
 <Podatci>
-<Temp>  0.4</Temp>
-<Vlaga>99</Vlaga>
-<Tlak> 842.9*</Tlak>
-<TlakTend>-</TlakTend>
-<VjetarSmjer>NW</VjetarSmjer>
-<VjetarBrzina> 5.7</VjetarBrzina>
-<Vrijeme>umjeren vjetar</Vrijeme>
+<Temp> -0.1</Temp>
+<Vlaga>38</Vlaga>
+<Tlak>841.4*</Tlak>
+<TlakTend>-2.0</TlakTend>
+<VjetarSmjer>E</VjetarSmjer>
+<VjetarBrzina> 2.2</VjetarBrzina>
+<Vrijeme>povjetarac</Vrijeme>
 <VrijemeZnak>-</VrijemeZnak>
 </Podatci>
 </Grad>
