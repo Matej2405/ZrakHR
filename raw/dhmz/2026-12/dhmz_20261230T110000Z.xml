@@ -28,8 +28,8 @@
 <Vlaga>81</Vlaga>
 <Tlak>1021.8</Tlak>
 <TlakTend>-0.7</TlakTend>
-<VjetarSmjer>S</VjetarSmjer>
-<VjetarBrzina> 1</VjetarBrzina>
+<VjetarSmjer>SW</VjetarSmjer>
+<VjetarBrzina> 0.9</VjetarBrzina>
 <Vrijeme>pretežno oblačno</Vrijeme>
 <VrijemeZnak>4</VrijemeZnak>
 </Podatci>
@@ -57,10 +57,10 @@
 <Temp> 10.9</Temp>
 <Vlaga>85</Vlaga>
 <Tlak>1023.0</Tlak>
-<TlakTend>-</TlakTend>
-<VjetarSmjer>-</VjetarSmjer>
-<VjetarBrzina>-</VjetarBrzina>
-<Vrijeme>-</Vrijeme>
+<TlakTend>-0.4</TlakTend>
+<VjetarSmjer>NW</VjetarSmjer>
+<VjetarBrzina> 0.3</VjetarBrzina>
+<Vrijeme>lahor</Vrijeme>
 <VrijemeZnak>-</VrijemeZnak>
 </Podatci>
 </Grad>
@@ -89,7 +89,7 @@
 <Tlak>1020.9</Tlak>
 <TlakTend>-0.6</TlakTend>
 <VjetarSmjer>S</VjetarSmjer>
-<VjetarBrzina> 2</VjetarBrzina>
+<VjetarBrzina> 2.2</VjetarBrzina>
 <Vrijeme>potpuno oblačno</Vrijeme>
 <VrijemeZnak>6</VrijemeZnak>
 </Podatci>
@@ -104,7 +104,7 @@
 <Tlak>1025.0</Tlak>
 <TlakTend>+0.6</TlakTend>
 <VjetarSmjer>SE</VjetarSmjer>
-<VjetarBrzina> 6</VjetarBrzina>
+<VjetarBrzina> 5.5</VjetarBrzina>
 <Vrijeme>pretežno vedro</Vrijeme>
 <VrijemeZnak>2</VrijemeZnak>
 </Podatci>
@@ -134,7 +134,7 @@
 <Tlak>1021.7</Tlak>
 <TlakTend>-0.1</TlakTend>
 <VjetarSmjer>SW</VjetarSmjer>
-<VjetarBrzina> 4</VjetarBrzina>
+<VjetarBrzina> 3.7</VjetarBrzina>
 <Vrijeme>umjereno oblačno</Vrijeme>
 <VrijemeZnak>3</VrijemeZnak>
 </Podatci>
@@ -149,7 +149,7 @@
 <Tlak>1020.8</Tlak>
 <TlakTend>-0.6</TlakTend>
 <VjetarSmjer>NE</VjetarSmjer>
-<VjetarBrzina> 2</VjetarBrzina>
+<VjetarBrzina> 2.2</VjetarBrzina>
 <Vrijeme>pretežno oblačno</Vrijeme>
 <VrijemeZnak>4</VrijemeZnak>
 </Podatci>
@@ -163,8 +163,8 @@
 <Vlaga>67</Vlaga>
 <Tlak>1021.6</Tlak>
 <TlakTend>-0.9</TlakTend>
-<VjetarSmjer>SW</VjetarSmjer>
-<VjetarBrzina> 2</VjetarBrzina>
+<VjetarSmjer>S</VjetarSmjer>
+<VjetarBrzina> 2.2</VjetarBrzina>
 <Vrijeme>umjereno oblačno</Vrijeme>
 <VrijemeZnak>3</VrijemeZnak>
 </Podatci>
@@ -194,7 +194,7 @@
 <Tlak>1023.0</Tlak>
 <TlakTend>-0.9</TlakTend>
 <VjetarSmjer>E</VjetarSmjer>
-<VjetarBrzina> 4</VjetarBrzina>
+<VjetarBrzina> 4.0</VjetarBrzina>
 <Vrijeme>pretežno oblačno</Vrijeme>
 <VrijemeZnak>4</VrijemeZnak>
 </Podatci>
@@ -223,8 +223,8 @@
 <Vlaga>65</Vlaga>
 <Tlak>1023.4</Tlak>
 <TlakTend>-1.0</TlakTend>
-<VjetarSmjer>W</VjetarSmjer>
-<VjetarBrzina> 2</VjetarBrzina>
+<VjetarSmjer>SW</VjetarSmjer>
+<VjetarBrzina> 1.4</VjetarBrzina>
 <Vrijeme>pretežno oblačno</Vrijeme>
 <VrijemeZnak>4</VrijemeZnak>
 </Podatci>
@@ -283,8 +283,8 @@
 <Vlaga>83</Vlaga>
 <Tlak>1020.9</Tlak>
 <TlakTend>-1.0</TlakTend>
-<VjetarSmjer>SW</VjetarSmjer>
-<VjetarBrzina> 1</VjetarBrzina>
+<VjetarSmjer>W</VjetarSmjer>
+<VjetarBrzina> 1.7</VjetarBrzina>
 <Vrijeme>potpuno oblačno</Vrijeme>
 <VrijemeZnak>6</VrijemeZnak>
 </Podatci>
@@ -297,9 +297,9 @@
 <Temp>  5.0</Temp>
 <Vlaga>93</Vlaga>
 <Tlak>1022.9</Tlak>
-<TlakTend>-</TlakTend>
-<VjetarSmjer>-</VjetarSmjer>
-<VjetarBrzina>-</VjetarBrzina>
+<TlakTend>-0.9</TlakTend>
+<VjetarSmjer>SE</VjetarSmjer>
+<VjetarBrzina> 0.1</VjetarBrzina>
 <Vrijeme>-</Vrijeme>
 <VrijemeZnak>-</VrijemeZnak>
 </Podatci>
@@ -313,8 +313,8 @@
 <Vlaga>71</Vlaga>
 <Tlak>1023.9</Tlak>
 <TlakTend>+0.3</TlakTend>
-<VjetarSmjer>S</VjetarSmjer>
-<VjetarBrzina> 4</VjetarBrzina>
+<VjetarSmjer>SE</VjetarSmjer>
+<VjetarBrzina> 2.8</VjetarBrzina>
 <Vrijeme>pretežno oblačno</Vrijeme>
 <VrijemeZnak>4</VrijemeZnak>
 </Podatci>
@@ -342,10 +342,10 @@
 <Temp> 10.4</Temp>
 <Vlaga>89</Vlaga>
 <Tlak>1022.8</Tlak>
-<TlakTend>-</TlakTend>
-<VjetarSmjer>-</VjetarSmjer>
-<VjetarBrzina>-</VjetarBrzina>
-<Vrijeme>-</Vrijeme>
+<TlakTend>-0.2</TlakTend>
+<VjetarSmjer>N</VjetarSmjer>
+<VjetarBrzina> 0.4</VjetarBrzina>
+<Vrijeme>lahor</Vrijeme>
 <VrijemeZnak>-</VrijemeZnak>
 </Podatci>
 </Grad>
@@ -372,10 +372,10 @@
 <Temp> 13.4</Temp>
 <Vlaga>73</Vlaga>
 <Tlak>1022.7</Tlak>
-<TlakTend>-</TlakTend>
-<VjetarSmjer>-</VjetarSmjer>
-<VjetarBrzina>-</VjetarBrzina>
-<Vrijeme>-</Vrijeme>
+<TlakTend>-0.6</TlakTend>
+<VjetarSmjer>SW</VjetarSmjer>
+<VjetarBrzina> 4.3</VjetarBrzina>
+<Vrijeme>slab vjetar</Vrijeme>
 <VrijemeZnak>-</VrijemeZnak>
 </Podatci>
 </Grad>
@@ -419,7 +419,7 @@
 <Tlak>1020.4</Tlak>
 <TlakTend>-0.3</TlakTend>
 <VjetarSmjer>W</VjetarSmjer>
-<VjetarBrzina> 2</VjetarBrzina>
+<VjetarBrzina> 1.9</VjetarBrzina>
 <Vrijeme>pretežno oblačno</Vrijeme>
 <VrijemeZnak>4</VrijemeZnak>
 </Podatci>
@@ -432,10 +432,10 @@
 <Temp>  9.5</Temp>
 <Vlaga>90</Vlaga>
 <Tlak>1020.4</Tlak>
-<TlakTend>-</TlakTend>
-<VjetarSmjer>-</VjetarSmjer>
-<VjetarBrzina>-</VjetarBrzina>
-<Vrijeme>-</Vrijeme>
+<TlakTend>0.0</TlakTend>
+<VjetarSmjer>NE</VjetarSmjer>
+<VjetarBrzina> 0.9</VjetarBrzina>
+<Vrijeme>lahor</Vrijeme>
 <VrijemeZnak>-</VrijemeZnak>
 </Podatci>
 </Grad>
@@ -449,7 +449,7 @@
 <Tlak>1021.0</Tlak>
 <TlakTend>-0.9</TlakTend>
 <VjetarSmjer>SE</VjetarSmjer>
-<VjetarBrzina> 2</VjetarBrzina>
+<VjetarBrzina> 1.6</VjetarBrzina>
 <Vrijeme>pretežno oblačno</Vrijeme>
 <VrijemeZnak>4</VrijemeZnak>
 </Podatci>
@@ -522,10 +522,10 @@
 <Temp>  9.6</Temp>
 <Vlaga>61</Vlaga>
 <Tlak>1021.3</Tlak>
-<TlakTend>-</TlakTend>
-<VjetarSmjer>-</VjetarSmjer>
-<VjetarBrzina>-</VjetarBrzina>
-<Vrijeme>-</Vrijeme>
+<TlakTend>-0.2</TlakTend>
+<VjetarSmjer>S</VjetarSmjer>
+<VjetarBrzina> 3.9</VjetarBrzina>
+<Vrijeme>slab vjetar</Vrijeme>
 <VrijemeZnak>-</VrijemeZnak>
 </Podatci>
 </Grad>
@@ -538,8 +538,8 @@
 <Vlaga>63</Vlaga>
 <Tlak>1024.5</Tlak>
 <TlakTend>-1.1</TlakTend>
-<VjetarSmjer>E</VjetarSmjer>
-<VjetarBrzina> 2</VjetarBrzina>
+<VjetarSmjer>NE</VjetarSmjer>
+<VjetarBrzina> 1.7</VjetarBrzina>
 <Vrijeme>pretežno vedro</Vrijeme>
 <VrijemeZnak>2</VrijemeZnak>
 </Podatci>
@@ -552,10 +552,10 @@
 <Temp> 10.0</Temp>
 <Vlaga>93</Vlaga>
 <Tlak>1022.1</Tlak>
-<TlakTend>-</TlakTend>
-<VjetarSmjer>-</VjetarSmjer>
-<VjetarBrzina>-</VjetarBrzina>
-<Vrijeme>-</Vrijeme>
+<TlakTend>-0.6</TlakTend>
+<VjetarSmjer>E</VjetarSmjer>
+<VjetarBrzina> 2.5</VjetarBrzina>
+<Vrijeme>povjetarac</Vrijeme>
 <VrijemeZnak>-</VrijemeZnak>
 </Podatci>
 </Grad>
@@ -582,10 +582,10 @@
 <Temp> 12.4</Temp>
 <Vlaga>61</Vlaga>
 <Tlak>1025.5</Tlak>
-<TlakTend>-</TlakTend>
-<VjetarSmjer>-</VjetarSmjer>
-<VjetarBrzina>-</VjetarBrzina>
-<Vrijeme>-</Vrijeme>
+<TlakTend>-0.3</TlakTend>
+<VjetarSmjer>NE</VjetarSmjer>
+<VjetarBrzina> 0.9</VjetarBrzina>
+<Vrijeme>lahor</Vrijeme>
 <VrijemeZnak>-</VrijemeZnak>
 </Podatci>
 </Grad>
@@ -629,7 +629,7 @@
 <Tlak>1022.5</Tlak>
 <TlakTend>+0.3</TlakTend>
 <VjetarSmjer>SE</VjetarSmjer>
-<VjetarBrzina> 5</VjetarBrzina>
+<VjetarBrzina> 5.3</VjetarBrzina>
 <Vrijeme>pretežno oblačno</Vrijeme>
 <VrijemeZnak>4</VrijemeZnak>
 </Podatci>
@@ -687,10 +687,10 @@
 <Temp>  9.6</Temp>
 <Vlaga>90</Vlaga>
 <Tlak>1023.0</Tlak>
-<TlakTend>-</TlakTend>
-<VjetarSmjer>-</VjetarSmjer>
-<VjetarBrzina>-</VjetarBrzina>
-<Vrijeme>-</Vrijeme>
+<TlakTend>-0.5</TlakTend>
+<VjetarSmjer>SE</VjetarSmjer>
+<VjetarBrzina> 3.8</VjetarBrzina>
+<Vrijeme>slab vjetar</Vrijeme>
 <VrijemeZnak>-</VrijemeZnak>
 </Podatci>
 </Grad>
@@ -778,8 +778,8 @@
 <Vlaga>67</Vlaga>
 <Tlak>1023.0</Tlak>
 <TlakTend>-1.0</TlakTend>
-<VjetarSmjer>E</VjetarSmjer>
-<VjetarBrzina> 2</VjetarBrzina>
+<VjetarSmjer>SE</VjetarSmjer>
+<VjetarBrzina> 2.2</VjetarBrzina>
 <Vrijeme>pretežno oblačno</Vrijeme>
 <VrijemeZnak>4</VrijemeZnak>
 </Podatci>
@@ -809,7 +809,7 @@
 <Tlak>1019.1</Tlak>
 <TlakTend>-1.7</TlakTend>
 <VjetarSmjer>SW</VjetarSmjer>
-<VjetarBrzina> 1</VjetarBrzina>
+<VjetarBrzina> 1.1</VjetarBrzina>
 <Vrijeme>umjereno oblačno</Vrijeme>
 <VrijemeZnak>3</VrijemeZnak>
 </Podatci>
@@ -899,7 +899,7 @@
 <Tlak>1020.6</Tlak>
 <TlakTend>-0.9</TlakTend>
 <VjetarSmjer>SE</VjetarSmjer>
-<VjetarBrzina> 1</VjetarBrzina>
+<VjetarBrzina> 0.6</VjetarBrzina>
 <Vrijeme>pretežno oblačno</Vrijeme>
 <VrijemeZnak>4</VrijemeZnak>
 </Podatci>
