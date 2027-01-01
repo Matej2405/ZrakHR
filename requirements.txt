@@ -1,6 +1,6 @@
 requests>=2.34.2
 # REST API (zrakhr serve); httpx2 treba FastAPI-jevom TestClientu u testovima
-fastapi>=0.168.1
+fastapi>=0.170.3
 uvicorn>=0.57.0
 httpx2>=2.18.1
 pytest>=9.2.0
