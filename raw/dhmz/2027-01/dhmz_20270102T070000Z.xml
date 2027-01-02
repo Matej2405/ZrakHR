@@ -50,6 +50,21 @@
 </Podatci>
 </Grad>
 <Grad autom="1">
+<GradIme>Crikvenica</GradIme>
+<Lat>45.173</Lat>
+<Lon>14.689 </Lon>
+<Podatci>
+<Temp> 14.0</Temp>
+<Vlaga>68</Vlaga>
+<Tlak> 998.5</Tlak>
+<TlakTend>-0.3</TlakTend>
+<VjetarSmjer>S</VjetarSmjer>
+<VjetarBrzina> 7.3</VjetarBrzina>
+<Vrijeme>umjeren vjetar</Vrijeme>
+<VrijemeZnak>-</VrijemeZnak>
+</Podatci>
+</Grad>
+<Grad autom="1">
 <GradIme>Crni Lug - NP Risnjak</GradIme>
 <Lat>45.421</Lat>
 <Lon>14.692 </Lon>

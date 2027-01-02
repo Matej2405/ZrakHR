@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T07:34:37Z",
+ "generated_at": "2027-01-02T08:02:28Z",
  "trend_metric": "pm10",
  "stations": [
   {
@@ -134,34 +134,34 @@
    "external_id": "Crikvenica",
    "values": {
     "pressure_msl": {
-     "value": 998.8,
+     "value": 998.5,
      "unit": "hPa",
-     "observed_at": "2027-01-02T04:00:00Z"
+     "observed_at": "2027-01-02T07:00:00Z"
     },
     "pressure_tendency": {
-     "value": -2.2,
+     "value": -0.3,
      "unit": "hPa",
-     "observed_at": "2027-01-02T04:00:00Z"
+     "observed_at": "2027-01-02T07:00:00Z"
     },
     "relative_humidity_2m": {
-     "value": 83.0,
+     "value": 68.0,
      "unit": "%",
-     "observed_at": "2027-01-02T04:00:00Z"
+     "observed_at": "2027-01-02T07:00:00Z"
     },
     "temperature_2m": {
-     "value": 12.1,
+     "value": 14.0,
      "unit": "°C",
-     "observed_at": "2027-01-02T04:00:00Z"
+     "observed_at": "2027-01-02T07:00:00Z"
     },
     "wind_direction_10m": {
-     "value": 90.0,
+     "value": 180.0,
      "unit": "°",
-     "observed_at": "2027-01-02T04:00:00Z"
+     "observed_at": "2027-01-02T07:00:00Z"
     },
     "wind_speed_10m": {
-     "value": 4.9,
+     "value": 7.3,
      "unit": "m/s",
-     "observed_at": "2027-01-02T04:00:00Z"
+     "observed_at": "2027-01-02T07:00:00Z"
     }
    },
    "trends": {},
